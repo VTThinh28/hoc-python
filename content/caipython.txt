@@ -1,0 +1,107 @@
+> **Học trong app này thì chưa cần cài gì.** Python đã chạy sẵn trong app, kể cả lúc không có mạng. Bạn cài Python lên máy khi muốn viết chương trình của riêng mình, lưu thành tệp và làm việc với tệp thật như Excel, Word. Python miễn phí.
+
+# Cài Python trên máy tính
+
+## [win] Máy tính Windows 10, 11
+Lúc soạn hướng dẫn này (tháng 12 năm 2026), bản mới nhất là Python 3.15. Từ bản 3.14, cách cài chính thức trên Windows là dùng **Python install manager**, tức trình cài Python.
+
+1. Mở **Microsoft Store**, tìm `Python install manager`, bấm **Get** hoặc **Install**. Cách khác: vào [python.org/downloads](https://www.python.org/downloads/), tải trình cài về rồi bấm đúp để cài.
+2. Mở **Terminal**: bấm nút Start, gõ `terminal`, nhấn Enter.
+3. Gõ `py` rồi nhấn Enter. Lần đầu, trình cài tự tải bản Python mới nhất về máy. Bước này cần có mạng và mất vài phút.
+4. Thấy dấu nhắc `>>>` là Python đã chạy. Gõ `print("Xin chào")` để thử, gõ `exit()` để thoát.
+
+Muốn kiểm tra lại lúc nào cũng được, gõ lệnh dưới đây. Hiện ra số phiên bản là đã cài xong.
+```cmd
+py --version
+```
+> Nếu trình cài hỏi thêm vài thiết lập, ví dụ thêm thư mục vào `PATH`, bạn có thể đồng ý. Bỏ qua cũng không sao, lệnh `py` vẫn chạy.
+
+**Máy đã có Python từ trước?** Gõ `py --version`. Nếu hiện bản 3.12 trở lên thì bạn chưa cần cài lại.
+
+**Chỗ viết chương trình.** Python đi kèm một trình soạn thảo nhỏ tên là **IDLE**: bấm Start, gõ `IDLE`. Không thấy thì gõ `py -m idlelib` trong Terminal. Trong IDLE, chọn File, New File, viết mã, nhấn Ctrl+S để lưu thành tệp đuôi `.py`, rồi nhấn F5 để chạy.
+
+> **Cách gọn hơn cho người mới:** cài [Thonny](https://thonny.org/). Thonny là trình soạn thảo làm riêng cho người học, có sẵn Python bên trong. Cài một lần là viết và chạy được ngay, không cần các bước trên.
+
+## [mac] Máy tính Mac
+1. Vào [python.org/downloads](https://www.python.org/downloads/), tải bộ cài cho macOS (tệp đuôi `.pkg`).
+2. Bấm đúp tệp vừa tải, lần lượt bấm Continue, Agree, rồi Install. Máy sẽ hỏi mật khẩu của máy.
+3. Cài xong, mở thư mục **Python 3.15** trong Applications, bấm đúp **Install Certificates.command** một lần. Bước này giúp Python tải được thư viện từ mạng.
+4. Mở **Terminal**, gõ lệnh dưới đây. Hiện ra số phiên bản là đã cài xong.
+```cmd
+python3 --version
+```
+> Trên Mac, lệnh là `python3` chứ không phải `py`. Mac có sẵn một bản Python riêng của hệ thống, bạn đừng xóa hay sửa bản đó.
+
+**Chỗ viết chương trình.** Trong thư mục Python 3.15 có sẵn **IDLE**. Chọn File, New File, viết mã, lưu thành tệp đuôi `.py`, rồi nhấn F5 để chạy. Bạn cũng có thể cài [Thonny](https://thonny.org/) như trên Windows.
+
+# Cài Python trên điện thoại
+: Python chưa có app chính thức cho điện thoại. Các app dưới đây do nhà phát triển khác làm, đủ tốt để luyện tập và viết chương trình ngắn.
+
+## [android] Điện thoại Android
+1. Mở **CH Play**, tìm `Pydroid 3`.
+2. Chọn app **Pydroid 3 - IDE for Python 3**, bấm Cài đặt.
+3. Mở app. Lần đầu, app cần một lúc để chuẩn bị Python.
+4. Gõ `print("Xin chào")` vào ô soạn mã, rồi bấm nút chạy hình tam giác ở góc dưới.
+5. Muốn giữ lại bài, bấm biểu tượng thư mục, chọn Save và đặt tên tệp có đuôi `.py`.
+
+> Pydroid 3 miễn phí, có quảng cáo và một số tính năng trả phí. Phần miễn phí đủ để học. Muốn cài thêm thư viện, mở menu của app rồi chọn **Pip**.
+
+## [ios] iPhone, iPad
+Mở **App Store**, tìm một trong ba app sau:
+
+| App | Đặc điểm |
+| **a-Shell** | Miễn phí. Giao diện dòng lệnh: gõ `python` để vào Python, hoặc `python ten_tep.py` để chạy một tệp |
+| **Pyto** | Có trình soạn mã và nút chạy. Tải miễn phí, có mục trả phí trong app |
+| **Pythonista 3** | Trả phí một lần. Trình soạn mã gọn, nhiều người dùng |
+
+Cài xong, mở app, tạo tệp mới, gõ `print("Xin chào")` rồi bấm nút chạy.
+
+> Các app này thường dùng bản Python cũ hơn vài bản so với máy tính. Như vậy vẫn đủ để học.
+
+# Lưu ý khi dùng Python
+
+## Chỉ tải Python từ nguồn chính thức
+- Máy tính: [python.org](https://www.python.org/downloads/) hoặc Microsoft Store. Điện thoại: CH Play hoặc App Store.
+- Python miễn phí hoàn toàn. Trang nào đòi trả tiền, hoặc bắt cài kèm phần mềm khác mới cho tải Python, thì đừng dùng.
+- Cài bản mới không cần gỡ bản cũ. Nhiều bản Python nằm chung một máy được.
+
+## Hai cách dùng: gõ từng lệnh và chạy cả tệp
+- Dấu nhắc `>>>` là chế độ gõ từng lệnh, hợp để thử nhanh một ý. Thoát bằng `exit()`.
+- Chương trình muốn giữ lại thì viết vào tệp có đuôi `.py`, rồi chạy cả tệp.
+- Lệnh chạy tệp như `py bai1.py` phải gõ ở Terminal, không gõ sau dấu `>>>`. Đây là chỗ người mới hay nhầm nhất.
+
+## Đặt tên và cất tệp
+- Tạo riêng một thư mục, ví dụ `hoc-python` trong Documents, rồi để mọi bài vào đó.
+- Tên tệp viết liền, không dấu, không khoảng trắng, ví dụ `tinh_diem.py`.
+- Đừng đặt tên tệp trùng tên thư viện, như `random.py`, `math.py`, `turtle.py`. Khi đó lệnh `import random` mở nhầm tệp của bạn và báo lỗi rất khó hiểu.
+- Chạy bằng dòng lệnh thì Terminal phải đang đứng trong thư mục chứa tệp, chuyển thư mục bằng lệnh `cd`. Dùng IDLE hoặc Thonny thì chỉ cần nhấn F5.
+
+## Tiếng Việt, chữ hoa và thụt lề
+- Khi đọc hay ghi tệp có tiếng Việt, luôn thêm `encoding="utf-8"`, ví dụ `open("ds.txt", encoding="utf-8")`. Thiếu phần này, trên Windows dễ ra chữ lỗi, nhất là với các bản Python cũ.
+- Python phân biệt chữ hoa với chữ thường: `Print` khác `print`, `Diem` khác `diem`.
+- Thụt lề bằng 4 dấu cách. Đừng trộn phím Tab với dấu cách trong cùng một tệp. IDLE và Thonny tự đổi phím Tab thành 4 dấu cách giúp bạn.
+
+## Cài thêm thư viện
+Thư viện cài bằng công cụ `pip` đi kèm Python. Lệnh gõ ở Terminal, cần có mạng. Trên Windows:
+```cmd
+py -m pip install openpyxl
+```
+Trên Mac, thay `py` bằng `python3`. Trong Pydroid 3, mở menu rồi chọn Pip.
+
+- Gõ đúng từng chữ tên thư viện. Có những thư viện giả mạo đặt tên gần giống thư viện nổi tiếng để lừa người gõ nhầm.
+- Bài **Mang Python ra máy tính thật** ở chương 8 có ví dụ đọc bảng điểm từ Excel.
+
+## Khi dùng trên điện thoại
+- Màn hình nhỏ hợp để học và viết chương trình ngắn. Việc dài, như xử lý tệp Excel, nên làm trên máy tính.
+- Tệp bạn lưu thường nằm trong vùng nhớ riêng của app. Gỡ app là có thể mất tệp, nên chép bài quan trọng ra chỗ khác.
+- Nếu bàn phím tự sửa chữ hoặc tự viết hoa đầu dòng làm hỏng mã, hãy tắt tính năng tự sửa của bàn phím khi gõ mã.
+- Chỉ cần chạy thử nhanh vài dòng thì dùng luôn mục **Sân chơi** của app này, không phải cài gì.
+
+## Khi gặp trục trặc trên Windows
+- **Gõ `py` thì báo không tìm thấy lệnh.** Đóng Terminal rồi mở lại. Vẫn lỗi thì cài lại Python install manager.
+- **Gõ `python` thì máy mở Microsoft Store.** Máy chưa có Python. Cài theo hướng dẫn ở trên, sau đó dùng lệnh `py`.
+- **Gõ `pip` thì báo không tìm thấy lệnh.** Gõ đầy đủ `py -m pip install` kèm tên thư viện.
+- **Báo `ModuleNotFoundError`.** Thư viện chưa được cài, hoặc bạn gõ sai tên trong lệnh `import`.
+- **Báo `can't open file`.** Terminal đang đứng ở thư mục khác, hoặc bạn gõ sai tên tệp. Dùng lệnh `cd` để vào đúng thư mục chứa tệp.
+
+> Thông báo lỗi nên đọc từ dòng cuối lên. Bài **Đọc hiểu thông báo lỗi** ở chương 7 chỉ cách đọc.

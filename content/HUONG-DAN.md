@@ -52,3 +52,15 @@ Khi chấm, app không in lời mời của `input()`, nên người học đặ
 
 - `sotay.txt`, `meohoc.txt`: các mục `## Tiêu đề`, nội dung viết như bước `@card`.
 - `tulieu.json`: danh sách nhóm tư liệu `{group, note, items: [{name, url, desc, tags}]}`.
+
+## Mục "Bắt đầu ở đây": cài Python (`caipython.txt`)
+
+Tệp này thành trang đầu tiên trên màn hình Học. Cấu trúc:
+
+- Phần chữ trước nhóm đầu tiên là lời mở đầu.
+- `# Tên nhóm` mở một nhóm. Dòng `: ghi chú` ngay dưới là lời dẫn của nhóm.
+- `## [khóa] Tiêu đề` mở một mục gập lại được. Khóa là `win`, `mac`, `android` hoặc `ios`; app mở sẵn mục hợp với máy đang dùng. Mục không cần khóa thì viết `## Tiêu đề`.
+- Trong mục, viết như thẻ bài giảng. Lệnh gõ ở Terminal để trong khối ```` ```cmd ````, app không tô màu kiểu Python.
+
+Số phiên bản và tên app trong tệp này đổi theo thời gian, nên xem lại python.org mỗi khi sửa.
+

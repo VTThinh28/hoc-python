@@ -419,11 +419,12 @@ hint: Trả về `PhanSo(tu_moi, mau_moi)`. Hàm khởi tạo sẽ tự rút g�
 
 @card Cài Python trên máy tính
 Trong app này Python chạy ngay trong trình duyệt. Để xử lý tệp Excel, Word thật trên máy, bạn cần cài Python:
-1. Vào [python.org/downloads](https://www.python.org/downloads/) tải bản cài cho Windows hoặc macOS.
-2. Khi cài trên Windows, nhớ tích ô **Add python.exe to PATH**.
-3. Mở Command Prompt hoặc PowerShell, gõ `py --version` (trên macOS là `python3 --version`). Hiện ra số phiên bản là đã cài xong.
+1. Trên Windows: mở Microsoft Store, tìm `Python install manager` rồi cài. Trên Mac: vào [python.org/downloads](https://www.python.org/downloads/) tải bộ cài cho macOS.
+2. Trên Windows, mở Terminal và gõ `py`. Lần đầu, máy tự tải bản Python mới nhất về.
+3. Gõ `py --version` (trên Mac là `python3 --version`). Hiện ra số phiên bản là đã cài xong.
 
-Trên Windows, lệnh `py` là trình khởi chạy đi kèm bản cài từ python.org. Nó luôn tìm đúng bản Python đã cài, kể cả khi lệnh `python` không chạy.
+Trên Windows, lệnh `py` đi kèm trình cài Python. Nó luôn tìm đúng bản Python đã cài, kể cả khi lệnh `python` không chạy.
+> Hướng dẫn cài từng bước cho máy tính và điện thoại, kèm các lưu ý khi dùng, nằm ở mục **Bắt đầu ở đây** trên đầu màn hình Học.
 
 @card Viết và chạy một tệp .py
 Chương trình Python là tệp văn bản có đuôi `.py`. Ba chỗ viết phổ biến:

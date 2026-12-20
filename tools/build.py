@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dựng nội dung app Học Python.
 
-Đọc các tệp content/*.txt (bài học), content/sotay.txt, content/meohoc.txt, content/tulieu.json,
+Đọc các tệp content/*.txt (bài học), content/sotay.txt, content/meohoc.txt, content/caipython.txt, content/tulieu.json,
 chạy thử mọi đoạn mã bằng chính bộ chạy của app (docs/js/harness.py) để lấy kết quả đúng,
 rồi ghi docs/data/content.json.
 
@@ -233,6 +233,8 @@ def step_card(lesson, title, body):
             parts.append(f'<pre class="code" data-py>{html.escape(code, quote=False)}</pre>')
         elif kind == "out":
             parts.append(f'<pre class="out">{html.escape(code, quote=False)}</pre>')
+        elif kind == "cmd":
+            parts.append(f'<pre class="code cmd">{html.escape(code, quote=False)}</pre>')
         elif kind == "run":
             m_in = re.search(r"\bin=(.*)$", tag)
             stdin = m_in.group(1).split("|") if m_in else []
@@ -558,10 +560,47 @@ def parse_sections(path):
     return out
 
 
+def parse_guide(path):
+    """Tệp hướng dẫn chia nhóm (caipython.txt): phần mở đầu, rồi '# Tên nhóm', dòng ': ghi chú của nhóm',
+    và các mục '## [khóa] Tiêu đề'. Khóa (win, mac, android, ios) để app mở sẵn mục hợp với máy đang dùng."""
+    intro = []
+    groups = []
+    item = None
+    in_fence = False
+    for ln in path.read_text(encoding="utf-8").split("\n"):
+        if ln.startswith("```"):
+            in_fence = not in_fence
+        if not in_fence and ln.startswith("# "):
+            groups.append({"group": ln[2:].strip(), "note": "", "items": []})
+            item = None
+        elif not in_fence and ln.startswith("## "):
+            if not groups:
+                err(f"{path.name}: mục '{ln}' nằm trước nhóm đầu tiên")
+                continue
+            m = re.match(r"## (?:\[(\w+)\] )?(.+)$", ln)
+            item = {"key": m.group(1) or "", "title": m.group(2).strip(), "body": []}
+            groups[-1]["items"].append(item)
+        elif item is not None:
+            item["body"].append(ln)
+        elif groups and ln.startswith(": "):
+            groups[-1]["note"] = (groups[-1]["note"] + " " + ln[2:].strip()).strip()
+        elif not groups:
+            intro.append(ln)
+    where[0] = f"{path.name} / mở đầu"
+    out = {"intro": step_card("x", "", intro)["html"], "groups": []}
+    for g in groups:
+        items = []
+        for it in g["items"]:
+            where[0] = f"{path.name} / {it['title']}"
+            items.append({"key": it["key"], "title": it["title"], "html": step_card("x", it["title"], it["body"])["html"]})
+        out["groups"].append({"group": g["group"], "note": inline(g["note"]) if g["note"] else "", "items": items})
+    return out
+
+
 def main():
     check = "--check" in sys.argv
     chapters = []
-    for p in sorted(SRC.glob("c*.txt")):
+    for p in sorted(SRC.glob("c[0-9]*.txt")):
         chapters += parse_lessons(p)
     seen = {}
     counts = {}
@@ -583,6 +622,7 @@ def main():
         "cheats": parse_sections(SRC / "sotay.txt") if (SRC / "sotay.txt").exists() else [],
         "tips": parse_sections(SRC / "meohoc.txt") if (SRC / "meohoc.txt").exists() else [],
         "resources": json.loads((SRC / "tulieu.json").read_text(encoding="utf-8")) if (SRC / "tulieu.json").exists() else [],
+        "setup": parse_guide(SRC / "caipython.txt") if (SRC / "caipython.txt").exists() else {"intro": "", "groups": []},
     }
     n_lessons = sum(len(c["lessons"]) for c in chapters)
     for ch in chapters:

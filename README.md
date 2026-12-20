@@ -19,7 +19,7 @@ Mở app: https://vtthinh28.github.io/hoc-python/
 | `docs/` | App đã dựng xong. GitHub Pages phát từ nhánh `gh-pages`, là bản tách của thư mục này |
 | `docs/js/` | Mã của app; `harness.py` là bộ chạy và chấm bài dùng chung cho app và công cụ dựng |
 | `docs/pyodide/` | Pyodide tự lưu trữ, để app chạy được khi không có mạng |
-| `content/` | Bài học viết bằng văn bản thuần, xem `content/HUONG-DAN.md` |
+| `content/` | Bài học viết bằng văn bản thuần, xem `content/HUONG-DAN.md`. `caipython.txt` là mục đầu tiên: hướng dẫn cài Python và lưu ý khi dùng |
 | `tools/build.py` | Dựng `content/` thành `docs/data/content.json`, chạy kiểm mọi đoạn mã |
 | `tools/t_*.cjs` | Chạy thử app trong Chrome không giao diện |
 | `trang-claude/` | Trang lối vào đặt trong Claude: nút mở app, mã QR, cách cài. Trang trong Claude không tải được Pyodide nên không chạy app ở đó |

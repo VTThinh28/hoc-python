@@ -11,6 +11,24 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
   await p.goto(BASE);
   await p.waitForSelector('.chapter');
 
+  // Mục đầu tiên trên màn hình Học: hướng dẫn cài Python
+  const first = await p.evaluate(() => { const a = document.querySelector('.view > .sheet'); return a ? a.getAttribute('href') + ' | ' + a.querySelector('.chip').textContent : 'không có'; });
+  await p.click('.startcard');
+  await p.waitForSelector('.grouphead');
+  const guide = await p.evaluate(() => ({
+    groups: [...document.querySelectorAll('.grouphead')].map(h => h.textContent),
+    items: document.querySelectorAll('details.acc').length,
+    open: [...document.querySelectorAll('details.acc[open] > summary')].map(x => x.textContent),
+    seen: !!HP.store.get().guide
+  }));
+  await p.locator('details.acc').nth(8).locator('summary').click();
+  const cmd = await p.locator('details.acc').nth(8).locator('pre.cmd').textContent();
+  console.log('Bắt đầu ở đây: thẻ đầu', first, '| nhóm', guide.groups.length, '| mục', guide.items, '| mở sẵn', JSON.stringify(guide.open), '| lệnh mẫu:', cmd, '| đã ghi nhớ:', guide.seen);
+  if (first.indexOf('#cai-python') !== 0 || guide.groups.length !== 3 || guide.items < 10 || !guide.seen) problems.push('trang cài Python không đủ nội dung');
+  await p.click('a.btn.primary.wide');
+  await p.waitForSelector('.chapter');
+  console.log('Sau khi xem: nhãn thẻ đầu =', await p.textContent('.startcard .chip'));
+
   // Sân chơi: chạy ví dụ mặc định có input()
   await p.evaluate(() => { location.hash = '#san-choi'; });
   await p.waitForSelector('#play-code');
