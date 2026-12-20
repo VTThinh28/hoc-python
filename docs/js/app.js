@@ -447,6 +447,8 @@
       ["gioi-thieu", "Giới thiệu", "App này gồm những gì"]
     ].map(function (r) { return `<a href="#${r[0]}"><span class="grow"><strong>${r[1]}</strong><small>${r[2]}</small></span>${CARET}</a>`; }).join("");
     $view.appendChild(m);
+    // Trong Claude: nút chia sẻ của nền tảng (tự ẩn ở nơi không dùng được).
+    if (HP.platform.inClaude) $view.appendChild(el("div", "sharerow", "<claude-share></claude-share>"));
   }
 
   function tips() {

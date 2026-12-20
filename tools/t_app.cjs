@@ -8,7 +8,7 @@ const only = (process.argv[4] || '').split(',').filter(Boolean);
 const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
 fs.mkdirSync(shots, { recursive: true });
 (async () => {
-  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'], proxy: process.env.VIA_PROXY ? { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } : undefined });
   const ctx = await b.newContext(mode === 'mobile'
     ? { viewport: { width: 360, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: process.env.DARK ? 'dark' : 'light' }
     : { viewport: { width: 1366, height: 800 }, colorScheme: process.env.DARK ? 'dark' : 'light' });

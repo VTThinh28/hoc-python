@@ -1,12 +1,23 @@
 /* Học Python: luồng phụ (module worker) chạy Python thật (Pyodide) để giao diện không bị đứng.
    Nhận {type:"run", id, code, stdin, post, setup, seed, cap, echo}, trả {type:"result", id, result}. */
-import { loadPyodide } from "../pyodide/pyodide.mjs";
-
-var BASE = new URL("../pyodide/", self.location.href).href;
+/* Pyodide đi kèm app nằm ở ../pyodide/ (chạy được khi mất mạng). Nơi nào không có thư mục đó
+   (bản mở trong Claude) thì lấy đúng phiên bản ấy từ jsDelivr. */
+var LOCAL = new URL("../pyodide/", self.location.href).href;
+var CDN = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 var run = null;
 
+async function load() {
+  try {
+    var here = await import(LOCAL + "pyodide.mjs");
+    return await here.loadPyodide({ indexURL: LOCAL, stdout: function () {}, stderr: function () {} });
+  } catch (e) {
+    var far = await import(CDN + "pyodide.mjs");
+    return await far.loadPyodide({ indexURL: CDN, stdout: function () {}, stderr: function () {} });
+  }
+}
+
 async function boot() {
-  var py = await loadPyodide({ indexURL: BASE, stdout: function () {}, stderr: function () {} });
+  var py = await load();
   var src = await (await fetch(new URL("harness.py", self.location.href).href)).text();
   py.runPython(src);
   run = py.globals.get("_hp_run");
