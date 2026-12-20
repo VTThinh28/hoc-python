@@ -1,0 +1,32 @@
+// Thử chạy app khi mất mạng: mở app, chờ lưu xong, ngắt mạng, mở lại và chạy một lệnh Python.
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const ctx = await b.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage();
+  const problems = [];
+  p.on('pageerror', e => problems.push('pageerror: ' + e.message));
+  await p.goto(BASE);
+  await p.waitForSelector('.chapter');
+  const t0 = Date.now();
+  await p.waitForFunction(() => HP.platform.offlineState() === 'ready', null, { timeout: 60000 });
+  console.log('đã lưu về máy sau', Date.now() - t0, 'ms');
+  const keys = await p.evaluate(async () => { const out = {}; for (const n of await caches.keys()) out[n] = (await (await caches.open(n)).keys()).length; return out; });
+  console.log('bộ nhớ:', JSON.stringify(keys));
+  await ctx.setOffline(true);
+  await p.reload();
+  await p.waitForSelector('.chapter', { timeout: 15000 });
+  console.log('mất mạng: mở lại được trang chính');
+  const r = await p.evaluate(() => HP.runner.run({ code: 'import math\nprint(math.gcd(48, 36), sum(range(101)))', stdin: [] }, 30000));
+  console.log('mất mạng: chạy Python ->', JSON.stringify(r));
+  await p.evaluate(() => { location.hash = '#cai-app'; });
+  await p.waitForTimeout(400);
+  console.log('trang cài app:', await p.locator('.callout.good').count() ? 'báo đã lưu đủ' : 'CHƯA báo');
+  const fonts = await p.evaluate(() => document.fonts.ready.then(() => [...document.fonts].filter(f => f.status === 'loaded').length));
+  console.log('phông đã nạp khi mất mạng:', fonts);
+  const mf = await p.evaluate(() => fetch('manifest.webmanifest').then(r => r.json()).then(j => j.name + ' / ' + j.icons.length + ' icon'));
+  console.log('manifest:', mf);
+  console.log(problems.length ? 'VẤN ĐỀ:\n' + problems.join('\n') : 'Không có lỗi.');
+  await b.close();
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,387 @@
+#CHUONG c6 | Từ điển, bộ và tập hợp | Ba kiểu dữ liệu còn lại để tổ chức thông tin: tra cứu theo tên, gói giá trị cố định, loại bỏ trùng lặp.
+
+#BAI c6l1 | Từ điển: tra cứu theo khóa | 9 | Lưu dữ liệu theo cặp khóa và giá trị.
+
+@card Từ điển (dict)
+Danh sách tra theo số thứ tự. Nhưng muốn hỏi "điểm của bạn An là mấy" thì tra theo **tên** mới tiện. **Từ điển** lưu các cặp `khóa: giá trị` trong ngoặc nhọn.
+```run
+diem = {"An": 8, "Bình": 6.5, "Chi": 9}
+print(diem["An"])
+print(len(diem))
+```
+Viết `diem["An"]` để lấy giá trị ứng với khóa `"An"`, giống như tra một từ trong cuốn từ điển.
+
+@card Thêm, sửa, xóa
+Gán vào một khóa: nếu khóa chưa có thì thêm cặp mới, nếu có rồi thì thay giá trị cũ.
+```run
+diem = {"An": 8, "Bình": 6.5}
+diem["Chi"] = 9
+diem["An"] = 8.5
+del diem["Bình"]
+print(diem)
+```
+!> Mỗi khóa chỉ xuất hiện một lần trong từ điển. Khóa thường là chuỗi hoặc số, còn giá trị thì kiểu gì cũng được.
+
+@predict
+```py
+gia = {"vở": 12, "bút": 5}
+gia["thước"] = 8
+gia["bút"] = 6
+print(len(gia), gia["bút"])
+```
+- 4 6
+- 3 5
+- 2 6
+? Thêm khóa `"thước"` nên có 3 cặp. Khóa `"bút"` đã có nên chỉ bị thay giá trị thành 6.
+
+@card Khi khóa không tồn tại
+Tra một khóa không có sẽ gây lỗi `KeyError`. Có hai cách phòng: hỏi trước bằng `in`, hoặc dùng `get` kèm giá trị thay thế.
+```run
+diem = {"An": 8, "Chi": 9}
+print("Dũng" in diem)
+print(diem.get("Dũng", "chưa có điểm"))
+print(diem.get("An", "chưa có điểm"))
+```
+
+@mcq
+Cho `d = {"a": 1}`. Lệnh nào **không** gây lỗi?
++ `print(d.get("b", 0))`
+- `print(d["b"])`
+- `print(d[0])`
+- `print(d.b)`
+? `get` trả về giá trị thay thế khi không có khóa. Từ điển không tra theo số thứ tự, và cũng không dùng dấu chấm để lấy giá trị.
+
+@fill
+Tạo bảng giá, thêm một món, rồi tính tiền mua 3 quyển vở và 2 cây bút.
+```py
+gia = «{»"vở": 12000, "bút": 5000}
+gia[«"thước"»] = 8000
+tien = gia["vở"] * 3 + gia«["bút"]» * 2
+print(tien)
+```
+bank: [ ;; thước ;; ("bút") ;; .bút
+? Từ điển mở bằng ngoặc nhọn. Khóa là chuỗi nên phải có dấu ngoặc kép, và tra bằng ngoặc vuông.
+
+@code
+Cho sẵn từ điển sĩ số các lớp. Nhập tên một lớp. Nếu lớp có trong từ điển thì in sĩ số theo mẫu `Lớp 6A có 42 học sinh`, nếu không thì in `Không có lớp 9Z` (với tên lớp vừa nhập).
+```starter
+si_so = {"6A": 42, "6B": 40, "7A": 38, "8A": 41}
+lop = input("Tên lớp: ")
+# Kiểm tra lớp có trong từ điển không rồi in kết quả
+
+```
+```solution
+si_so = {"6A": 42, "6B": 40, "7A": 38, "8A": 41}
+lop = input("Tên lớp: ")
+if lop in si_so:
+    print(f"Lớp {lop} có {si_so[lop]} học sinh")
+else:
+    print(f"Không có lớp {lop}")
+```
+test: 6A
+test: 7A
+test: 9Z
+hint: `if lop in si_so:` kiểm tra khóa có tồn tại không.
+hint: Sĩ số của lớp là `si_so[lop]`.
+? Khóa không nhất thiết phải viết cứng. Ở đây khóa nằm trong biến `lop` do người dùng nhập.
+
+#BAI c6l2 | Duyệt từ điển và đếm tần số | 9 | items, keys, values và bài toán lập bảng tần số.
+
+@card Duyệt qua từ điển
+`for` trên từ điển cho ra lần lượt các **khóa**. Muốn có cả khóa lẫn giá trị thì dùng `items()`.
+```run
+diem = {"An": 8, "Bình": 6.5, "Chi": 9}
+for ten in diem:
+    print(ten)
+
+for ten, d in diem.items():
+    print(f"{ten}: {d}")
+```
+| Cách viết | Cho ra |
+| `d.keys()` | các khóa |
+| `d.values()` | các giá trị |
+| `d.items()` | các cặp khóa, giá trị |
+
+@predict
+```py
+gia = {"vở": 12, "bút": 5, "tẩy": 3}
+print(sum(gia.values()))
+```
+- 3
+- vở bút tẩy
+- 12 5 3
+? `values()` cho các giá trị 12, 5, 3. Tổng của chúng là 20.
+
+@card Lập bảng tần số
+Bài toán quen thuộc của Thống kê: mỗi giá trị xuất hiện bao nhiêu lần. Dùng từ điển với khóa là giá trị, còn giá trị là số lần đếm được.
+```run
+diem = [7, 8, 7, 10, 8, 7, 5]
+tan_so = {}
+for d in diem:
+    tan_so[d] = tan_so.get(d, 0) + 1
+print(tan_so)
+```
+Dòng mấu chốt: `tan_so.get(d, 0)` lấy số lần đã đếm, nếu chưa gặp bao giờ thì coi là 0, rồi cộng thêm 1.
+
+@predict
+```py
+dem = {}
+for ch in "banana":
+    dem[ch] = dem.get(ch, 0) + 1
+print(dem["a"], dem["n"])
+```
+- 2 3
+- 1 1
+- 3 3
+? Trong "banana" có 3 chữ a và 2 chữ n.
+
+@fill
+Tìm tên học sinh có điểm cao nhất.
+```py
+diem = {"An": 8, "Bình": 9.5, "Chi": 9}
+cao = max(diem.«values»())
+for ten, d in diem.«items»():
+    if d «==» cao:
+        print(ten)
+```
+bank: keys | = | get
+? Lấy điểm cao nhất từ các giá trị, rồi duyệt các cặp để tìm xem tên nào ứng với điểm đó.
+
+@parsons
+Xếp thành chương trình in bảng tần số theo thứ tự điểm tăng dần.
+```py
+diem = [8, 5, 8, 10, 5, 8]
+tan_so = {}
+for d in diem:
+    tan_so[d] = tan_so.get(d, 0) + 1
+for d in sorted(tan_so):
+    print(d, tan_so[d])
+```
+extra: tan_so = []
+? `sorted(tan_so)` cho danh sách các khóa đã sắp xếp. Từ điển rỗng viết là `{}`, còn `[]` là danh sách rỗng.
+
+@code
+Nhập các điểm kiểm tra (số nguyên) trên một dòng, cách nhau bởi dấu cách. In bảng tần số theo thứ tự điểm tăng dần, mỗi dòng theo mẫu:
+```out
+Điểm 5: 2 bài
+Điểm 8: 3 bài
+```
+```starter
+dong = input("Các điểm: ")
+diem = [int(x) for x in dong.split()]
+tan_so = {}
+# Đếm số lần xuất hiện của từng điểm
+
+# In theo thứ tự điểm tăng dần
+
+```
+```solution
+dong = input("Các điểm: ")
+diem = [int(x) for x in dong.split()]
+tan_so = {}
+for d in diem:
+    tan_so[d] = tan_so.get(d, 0) + 1
+for d in sorted(tan_so):
+    print(f"Điểm {d}: {tan_so[d]} bài")
+```
+test: 8 5 8 10 5 8
+test: 7
+test: 10 9 8 7 6 5 5 6 7 8 9 10 10
+hint: Đếm: `tan_so[d] = tan_so.get(d, 0) + 1` trong vòng `for d in diem:`.
+hint: In: `for d in sorted(tan_so):` rồi `print(f"Điểm {d}: {tan_so[d]} bài")`.
+? Bảng tần số của Thống kê lớp 7, lập bằng 4 dòng lệnh. Dù lớp có 40 hay 400 bài, chương trình vẫn không đổi.
+
+#BAI c6l3 | Bộ và tập hợp | 8 | Tuple cho dữ liệu cố định, set cho dữ liệu không trùng.
+
+@card Bộ (tuple)
+**Bộ** giống danh sách nhưng viết trong ngoặc tròn và **không sửa được** sau khi tạo. Bộ hợp với những nhóm giá trị luôn đi cùng nhau, như tọa độ một điểm.
+```run
+A = (3, 4)
+print(A[0], A[1])
+x, y = A
+print(x * x + y * y)
+```
+Phép gán `x, y = A` gọi là **tách bộ**: mỗi biến nhận một phần tử. Đây cũng chính là cách hàm trả về nhiều giá trị ở chương trước.
+
+@predict
+```py
+diem = [("An", 8), ("Bình", 6.5)]
+for ten, d in diem:
+    print(ten, d + 1)
+```
+- An 8\nBình 6.5
+- ("An", 9)\n("Bình", 7.5)
+- An\nBình
+? Mỗi phần tử của danh sách là một bộ gồm tên và điểm. Vòng `for` tách bộ đó thành hai biến.
+
+@card Tập hợp (set)
+**Tập hợp** viết trong ngoặc nhọn, không có cặp khóa và giá trị. Giống tập hợp trong Toán học: **không có phần tử trùng nhau** và không có thứ tự.
+```run
+A = {1, 2, 3, 4}
+B = {3, 4, 5}
+print(A | B)
+print(A & B)
+print(A - B)
+print(3 in A)
+```
+| Phép toán | Python | Toán học |
+| Hợp | `A \| B` | A ∪ B |
+| Giao | `A & B` | A ∩ B |
+| Hiệu | `A - B` | A \ B |
+
+@card Loại bỏ phần tử trùng
+Đổi một danh sách thành tập hợp bằng `set(...)` là cách nhanh nhất để bỏ các giá trị lặp lại.
+```run
+lop = ["6A", "7B", "6A", "8C", "7B", "6A"]
+khac_nhau = set(lop)
+print(len(khac_nhau))
+print(sorted(khac_nhau))
+```
+
+@predict
+```py
+a = [2, 3, 2, 5, 3, 2]
+print(len(set(a)))
+```
+- 6
+- 2
+- 5
+? Các giá trị khác nhau là 2, 3, 5 nên tập hợp có 3 phần tử.
+
+@mcq
+Chọn kiểu dữ liệu hợp nhất để lưu **số điện thoại của từng học sinh**, tra theo tên.
++ Từ điển, vì cần tra giá trị theo khóa là tên
+- Danh sách, vì có thứ tự
+- Tập hợp, vì không trùng nhau
+- Bộ, vì không sửa được
+? Cần tra theo tên thì dùng từ điển. Danh sách hợp với dãy có thứ tự, tập hợp để loại trùng và làm phép toán tập hợp, bộ để gói vài giá trị cố định.
+
+@code
+Hai câu lạc bộ Toán và Tin có danh sách thành viên cho sẵn. In ra các bạn tham gia **cả hai** câu lạc bộ, rồi số bạn tham gia **ít nhất một** câu lạc bộ, theo mẫu (tên xếp theo thứ tự `sorted`):
+```out
+Cả hai: ['Chi', 'Minh']
+Ít nhất một: 7
+```
+```starter
+toan = ["An", "Chi", "Dũng", "Minh", "Hoa"]
+tin = ["Minh", "Lan", "Chi", "Phúc"]
+# Đổi sang tập hợp rồi dùng phép giao và phép hợp
+
+```
+```solution
+toan = ["An", "Chi", "Dũng", "Minh", "Hoa"]
+tin = ["Minh", "Lan", "Chi", "Phúc"]
+A = set(toan)
+B = set(tin)
+print("Cả hai:", sorted(A & B))
+print("Ít nhất một:", len(A | B))
+```
+hint: `A = set(toan)` và `B = set(tin)`.
+hint: Giao là `A & B`, hợp là `A | B`. Dùng `sorted` để có danh sách xếp thứ tự.
+? Đây đúng là bài toán biểu đồ Venn: giao là phần chung, hợp là tất cả.
+
+#BAI c6l4 | Dữ liệu lồng nhau | 10 | Danh sách các từ điển: cách lưu một bảng dữ liệu.
+
+@card Mỗi học sinh là một từ điển
+Một bảng dữ liệu có nhiều hàng, mỗi hàng có nhiều cột. Trong Python, ta thường lưu mỗi hàng bằng một từ điển, và cả bảng là một danh sách các từ điển.
+```run
+lop = [
+    {"ten": "An", "toan": 8, "van": 7},
+    {"ten": "Bình", "toan": 6, "van": 9},
+    {"ten": "Chi", "toan": 9.5, "van": 8},
+]
+print(lop[0]["ten"])
+print(lop[2]["toan"])
+for hs in lop:
+    print(hs["ten"], (hs["toan"] + hs["van"]) / 2)
+```
+`lop[0]` là từ điển của học sinh đầu tiên, `lop[0]["ten"]` là tên của bạn đó. Đọc từ trái sang phải, mỗi cặp ngoặc vuông đi sâu thêm một tầng.
+
+@predict
+```py
+lop = [{"ten": "An", "diem": [8, 9]}, {"ten": "Bình", "diem": [6, 7]}]
+print(lop[1]["diem"][0])
+```
+- 8
+- 7
+- Bình
+? `lop[1]` là học sinh thứ hai, `["diem"]` lấy danh sách điểm `[6, 7]`, và `[0]` lấy phần tử đầu là 6.
+
+@card Sắp xếp theo một cột
+`sorted` nhận thêm tham số `key`: một hàm cho biết lấy gì ra để so sánh.
+```run
+lop = [
+    {"ten": "An", "toan": 8},
+    {"ten": "Bình", "toan": 6},
+    {"ten": "Chi", "toan": 9.5},
+]
+
+def lay_diem(hs):
+    return hs["toan"]
+
+xep = sorted(lop, key=lay_diem, reverse=True)
+for hs in xep:
+    print(hs["ten"], hs["toan"])
+```
+> Bạn sẽ hay gặp cách viết gọn `key=lambda hs: hs["toan"]`. `lambda` tạo một hàm nhỏ không cần đặt tên, nghĩa giống hệt hàm `lay_diem` ở trên.
+
+@mcq
+Với danh sách `lop` ở trên, biểu thức nào cho điểm Toán trung bình của cả lớp?
++ `sum([hs["toan"] for hs in lop]) / len(lop)`
+- `sum(lop["toan"]) / len(lop)`
+- `sum(lop) / len(lop)`
+- `lop["toan"].mean()`
+? `lop` là danh sách nên không tra theo khóa `"toan"` được. Phải đi qua từng học sinh, lấy điểm Toán của từng bạn rồi mới cộng.
+
+@fill
+Thêm cho mỗi học sinh một mục mới là điểm trung bình hai môn.
+```py
+lop = [{"ten": "An", "toan": 8, "van": 7}, {"ten": "Chi", "toan": 9, "van": 8}]
+for hs «in» lop:
+    hs[«"tb"»] = (hs["toan"] + hs["van"]) / 2
+print(lop[0]«["tb"]»)
+```
+bank: of ;; tb ;; .tb ;; [tb]
+? Gán vào một khóa chưa có là thêm mục mới cho từ điển. Mỗi `hs` chính là một từ điển trong danh sách, nên sửa `hs` là sửa luôn dữ liệu của lớp.
+
+@code Thử thách cuối chương
+Cho sẵn danh sách học sinh với điểm Toán và Văn. In tên những bạn có điểm trung bình hai môn từ 8 trở lên, xếp theo điểm trung bình **giảm dần**, mỗi dòng theo mẫu:
+```out
+Chi: 9.25
+```
+```starter
+lop = [
+    {"ten": "An", "toan": 8, "van": 7},
+    {"ten": "Bình", "toan": 6, "van": 9},
+    {"ten": "Chi", "toan": 9.5, "van": 9},
+    {"ten": "Dũng", "toan": 9, "van": 7.5},
+    {"ten": "Hoa", "toan": 8, "van": 8.5},
+]
+# Tính điểm trung bình cho từng bạn
+
+# Lọc, sắp xếp rồi in
+
+```
+```solution
+lop = [
+    {"ten": "An", "toan": 8, "van": 7},
+    {"ten": "Bình", "toan": 6, "van": 9},
+    {"ten": "Chi", "toan": 9.5, "van": 9},
+    {"ten": "Dũng", "toan": 9, "van": 7.5},
+    {"ten": "Hoa", "toan": 8, "van": 8.5},
+]
+for hs in lop:
+    hs["tb"] = (hs["toan"] + hs["van"]) / 2
+
+def lay_tb(hs):
+    return hs["tb"]
+
+gioi = [hs for hs in lop if hs["tb"] >= 8]
+for hs in sorted(gioi, key=lay_tb, reverse=True):
+    print(f"{hs['ten']}: {hs['tb']}")
+```
+hint: Bước 1: `for hs in lop:` rồi `hs["tb"] = (hs["toan"] + hs["van"]) / 2`.
+hint: Bước 2: `gioi = [hs for hs in lop if hs["tb"] >= 8]`.
+hint: Bước 3: viết hàm `lay_tb(hs)` trả về `hs["tb"]`, rồi duyệt `sorted(gioi, key=lay_tb, reverse=True)`.
+hint: Trong f-string dùng dấu nháy đơn cho khóa: `f"{hs['ten']}: {hs['tb']}"`.
+? Tính thêm cột, lọc hàng, sắp xếp: ba thao tác bạn vẫn làm trong bảng tính, giờ viết được bằng Python.

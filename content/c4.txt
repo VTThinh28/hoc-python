@@ -1,0 +1,601 @@
+#CHUONG c4 | Danh sách và chuỗi | Cất nhiều giá trị trong một biến, duyệt, cắt lát, thống kê điểm và xử lý họ tên.
+
+#BAI c4l1 | Danh sách: nhiều giá trị trong một biến | 8 | Tạo danh sách, lấy phần tử theo chỉ số, sửa phần tử.
+
+@card Danh sách (list)
+Điểm của cả lớp không thể cất vào 40 biến riêng lẻ. Python có **danh sách**: nhiều giá trị xếp thành hàng trong một cặp ngoặc vuông, cách nhau bởi dấu phẩy.
+```run
+diem = [8, 6.5, 9, 7, 10]
+print(diem)
+print(len(diem))
+```
+Hàm `len` cho biết danh sách có bao nhiêu phần tử.
+
+@card Chỉ số bắt đầu từ 0
+Mỗi phần tử có một số thứ tự gọi là **chỉ số**. Python đếm từ **0**, không phải từ 1.
+
+| Phần tử | 8 | 6.5 | 9 | 7 | 10 |
+| Chỉ số | 0 | 1 | 2 | 3 | 4 |
+| Chỉ số âm | -5 | -4 | -3 | -2 | -1 |
+```run
+diem = [8, 6.5, 9, 7, 10]
+print(diem[0])
+print(diem[2])
+print(diem[-1])
+```
+Chỉ số âm đếm từ cuối lên: `diem[-1]` luôn là phần tử cuối cùng.
+
+@predict
+```py
+ten = ["An", "Bình", "Chi", "Dũng"]
+print(ten[1])
+```
+- An
+- Chi
+- ["An", "Bình"]
+? Chỉ số 0 là "An", chỉ số 1 là "Bình".
+
+@mcq
+Danh sách `ds` có 5 phần tử. Lệnh nào gây lỗi `IndexError`?
++ `print(ds[5])`
+- `print(ds[4])`
+- `print(ds[-1])`
+- `print(ds[0])`
+? Có 5 phần tử thì chỉ số hợp lệ là từ 0 đến 4. Chỉ số 5 nằm ngoài danh sách.
+
+@card Sửa một phần tử
+Gán giá trị mới vào một vị trí để thay phần tử ở đó.
+```run
+diem = [8, 6.5, 9]
+diem[1] = 7
+print(diem)
+```
+> Danh sách chứa được mọi kiểu dữ liệu: số, chuỗi, cả danh sách khác. Thông thường ta để các phần tử cùng kiểu cho dễ xử lý.
+
+@predict
+```py
+a = [3, 5, 7]
+a[0] = a[1] + a[2]
+print(a)
+```
+- [3, 5, 7]
+- [15, 5, 7]
+- 12
+? `a[1] + a[2]` là 5 + 7 = 12, gán vào vị trí 0. Danh sách thành `[12, 5, 7]`.
+
+@fill
+In ra phần tử đầu và phần tử cuối của danh sách.
+```py
+so = [4, 8, 15, 16, 23, 42]
+print(so[«0»])
+print(so[«-1¦5»])
+```
+bank: 1 | 6 | -0
+? Phần tử đầu có chỉ số 0. Phần tử cuối là `so[-1]`, hoặc `so[5]` vì danh sách có 6 phần tử.
+
+@code
+Cho sẵn danh sách điểm. Hãy đổi điểm của bạn thứ ba (chỉ số 2) thành `8.5`, rồi in ra cả danh sách và số phần tử của nó, mỗi thứ một dòng.
+```starter
+diem = [7, 9, 5, 8, 6]
+# Sửa điểm ở chỉ số 2 rồi in danh sách và độ dài
+
+```
+```solution
+diem = [7, 9, 5, 8, 6]
+diem[2] = 8.5
+print(diem)
+print(len(diem))
+```
+hint: Sửa phần tử: `diem[2] = 8.5`.
+hint: In hai dòng: `print(diem)` rồi `print(len(diem))`.
+? Bạn thứ ba có chỉ số 2 vì chỉ số bắt đầu từ 0. Lệch một đơn vị là lỗi rất hay gặp khi làm việc với danh sách.
+
+#BAI c4l2 | Duyệt, thêm và bớt phần tử | 9 | for trên danh sách, append, remove, pop và phép in.
+
+@card Duyệt danh sách bằng for
+`for` đi qua từng phần tử của danh sách, không cần dùng chỉ số.
+```run
+ten = ["An", "Bình", "Chi"]
+for t in ten:
+    print("Xin chào", t)
+```
+Khi cần cả số thứ tự, dùng `enumerate`:
+```run
+ten = ["An", "Bình", "Chi"]
+for i, t in enumerate(ten, start=1):
+    print(i, t)
+```
+
+@card Thêm và bớt
+| Lệnh | Tác dụng |
+| `ds.append(x)` | thêm `x` vào cuối |
+| `ds.insert(i, x)` | chèn `x` vào vị trí `i` |
+| `ds.remove(x)` | xóa phần tử đầu tiên có giá trị `x` |
+| `ds.pop()` | lấy ra và xóa phần tử cuối |
+| `x in ds` | `True` nếu `x` có trong danh sách |
+```run
+ds = [3, 5]
+ds.append(9)
+ds.insert(0, 1)
+print(ds)
+ds.remove(5)
+print(ds)
+print(9 in ds)
+```
+
+@predict
+```py
+a = [1, 2]
+a.append(5)
+a.append(3)
+print(len(a), a[-1])
+```
+- 2 3
+- 4 5
+- 3 3
+? Sau hai lần `append`, danh sách là `[1, 2, 5, 3]`: có 4 phần tử, phần tử cuối là 3.
+
+@card Bắt đầu từ danh sách rỗng
+Mẫu rất hay dùng: tạo danh sách rỗng `[]`, rồi trong vòng lặp thêm dần những phần tử cần giữ lại.
+```run
+binh_phuong = []
+for n in range(1, 8):
+    binh_phuong.append(n * n)
+print(binh_phuong)
+```
+
+@fill
+Lọc ra các điểm từ 8 trở lên.
+```py
+diem = [9, 6, 8, 4.5, 10, 7]
+gioi = «[]»
+for d in «diem»:
+    if d >= 8:
+        gioi.«append»(d)
+print(gioi)
+```
+bank: add | 0 | range
+? Tạo danh sách rỗng, duyệt từng điểm, điểm nào thỏa điều kiện thì `append` vào danh sách mới.
+
+@parsons
+Xếp thành chương trình tính tổng các số âm trong danh sách.
+```py
+so = [4, -2, 7, -5, -1]
+tong = 0
+for x in so:
+    if x < 0:
+        tong += x
+print(tong)
+```
+extra: for x in range(so):
+? `for x in so` đưa trực tiếp từng phần tử vào `x`. `range` chỉ nhận số nguyên, không nhận danh sách.
+
+@code
+Nhập liên tiếp các điểm số (số thập phân), mỗi điểm một lần nhập, đến khi gặp `-1` thì dừng. Cất các điểm vào một danh sách rồi in ra danh sách đó và số điểm đã nhập:
+```out
+[8.0, 6.5, 9.0]
+3
+```
+```starter
+diem = []
+while True:
+    d = float(input("Điểm (-1 để dừng): "))
+    # Gặp -1 thì thoát, không thì thêm vào danh sách
+
+print(diem)
+print(len(diem))
+```
+```solution
+diem = []
+while True:
+    d = float(input("Điểm (-1 để dừng): "))
+    if d == -1:
+        break
+    diem.append(d)
+print(diem)
+print(len(diem))
+```
+test: 8|6.5|9|-1
+test: -1
+test: 10|-1
+hint: `if d == -1:` thì `break`.
+hint: Sau đó thêm vào danh sách: `diem.append(d)`.
+? Bạn vừa ghép `while True`, `break` và `append`: bộ ba quen thuộc để nhập dữ liệu khi chưa biết trước số lượng.
+
+#BAI c4l3 | Cắt lát | 7 | Lấy ra một đoạn của danh sách hay chuỗi.
+
+@card Lấy một đoạn
+`ds[a:b]` cho một danh sách mới gồm các phần tử từ chỉ số `a` đến **trước** chỉ số `b`. Quy tắc "dừng trước" giống hệt `range`.
+```run
+so = [10, 20, 30, 40, 50, 60]
+print(so[1:4])
+print(so[:3])
+print(so[3:])
+print(so[-2:])
+```
+Bỏ trống `a` nghĩa là lấy từ đầu, bỏ trống `b` nghĩa là lấy đến hết.
+
+@predict
+```py
+x = [5, 6, 7, 8, 9]
+print(x[1:3])
+```
+- [5, 6, 7]
+- [6, 7, 8]
+- [5, 6]
+? Lấy từ chỉ số 1 (số 6) đến trước chỉ số 3, tức là các chỉ số 1 và 2.
+
+@card Bước nhảy và đảo ngược
+Dạng đầy đủ là `ds[a:b:bước]`. Bước `-1` đi ngược từ cuối về đầu, nên `ds[::-1]` là danh sách đảo ngược.
+```run
+so = [1, 2, 3, 4, 5, 6, 7, 8]
+print(so[::2])
+print(so[::-1])
+```
+
+@card Chuỗi cũng cắt lát được
+Chuỗi là một dãy ký tự, nên lấy theo chỉ số và cắt lát y như danh sách.
+```run
+ten = "Python"
+print(ten[0])
+print(ten[:2])
+print(ten[-3:])
+print(ten[::-1])
+```
+!> Chuỗi **không sửa được** từng ký tự. Lệnh `ten[0] = "J"` sẽ báo lỗi `TypeError`. Muốn đổi thì phải tạo ra chuỗi mới.
+
+@predict
+```py
+s = "Toán học"
+print(s[:4])
+```
+- Toán học
+- Toá
+- học
+? `s[:4]` lấy 4 ký tự đầu: T, o, á, n.
+
+@fill
+Lấy ba phần tử cuối của danh sách, rồi in danh sách theo thứ tự ngược lại.
+```py
+so = [3, 1, 4, 1, 5, 9, 2, 6]
+print(so[«-3»:])
+print(so[::«-1»])
+```
+bank: 3 | 1 | -2
+? `so[-3:]` bắt đầu từ phần tử thứ ba tính từ cuối và lấy đến hết. `so[::-1]` đi ngược từ cuối về đầu.
+
+@code
+Một chuỗi **đối xứng** là chuỗi đọc xuôi hay ngược đều như nhau, ví dụ `12321` hay `abba`. Nhập một chuỗi, in `Đối xứng` hoặc `Không đối xứng`.
+```starter
+s = input("Nhập chuỗi: ")
+# So sánh s với chuỗi đảo ngược của nó
+
+```
+```solution
+s = input("Nhập chuỗi: ")
+if s == s[::-1]:
+    print("Đối xứng")
+else:
+    print("Không đối xứng")
+```
+test: 12321
+test: abba
+test: python
+test: a
+test: 1231
+hint: Chuỗi đảo ngược của `s` là `s[::-1]`.
+hint: `if s == s[::-1]:`
+? Nhờ cắt lát, việc kiểm tra số đối xứng chỉ cần một phép so sánh, không cần vòng lặp nào.
+
+#BAI c4l4 | Thống kê điểm số | 9 | sum, min, max, sorted và các phép đếm trên danh sách.
+
+@card Các hàm có sẵn cho danh sách số
+```run
+diem = [8, 6.5, 9, 4, 10, 7.5]
+print("Số bài:", len(diem))
+print("Tổng:", sum(diem))
+print("Cao nhất:", max(diem))
+print("Thấp nhất:", min(diem))
+print("Trung bình:", round(sum(diem) / len(diem), 2))
+```
+Hàm `round(x, 2)` làm tròn `x` đến 2 chữ số thập phân.
+
+@predict
+```py
+a = [4, 9, 2]
+print(max(a) - min(a))
+```
+- 9
+- 5
+- 2
+? Số lớn nhất là 9, số nhỏ nhất là 2, hiệu là 7. Trong thống kê, hiệu này gọi là khoảng biến thiên.
+
+@card Sắp xếp
+`sorted(ds)` trả về một danh sách **mới** đã sắp tăng dần, danh sách gốc giữ nguyên. Thêm `reverse=True` để sắp giảm dần.
+```run
+diem = [8, 6.5, 9, 4]
+print(sorted(diem))
+print(sorted(diem, reverse=True))
+print(diem)
+```
+> Còn `diem.sort()` thì sắp xếp ngay trên danh sách gốc và không trả về gì. Người mới học nên dùng `sorted` cho đỡ nhầm.
+
+@mcq
+Sau đoạn mã này, `b` là gì?
+```py
+a = [3, 1, 2]
+b = sorted(a)
+```
++ `[1, 2, 3]`, còn `a` vẫn là `[3, 1, 2]`
+- `[1, 2, 3]`, và `a` cũng thành `[1, 2, 3]`
+- `[3, 2, 1]`
+- `None`
+? `sorted` tạo ra danh sách mới và không đụng tới danh sách gốc.
+
+@card Đếm
+`ds.count(x)` đếm số lần `x` xuất hiện. Muốn đếm theo điều kiện thì dùng vòng lặp với biến đếm.
+```run
+diem = [8, 5, 8, 10, 4, 8]
+print(diem.count(8))
+
+dat = 0
+for d in diem:
+    if d >= 5:
+        dat += 1
+print(f"Tỉ lệ đạt: {dat / len(diem):.1%}")
+```
+Định dạng `:.1%` trong f-string đổi số thành phần trăm với 1 chữ số thập phân.
+
+@fill
+Tìm điểm cao nhất và in ra ba điểm cao nhất của lớp.
+```py
+diem = [7, 9.5, 6, 10, 8, 9]
+print(«max»(diem))
+giam = sorted(diem, reverse=«True»)
+print(giam[«:3»])
+```
+bank: min | False | 3: | sum
+? Sắp giảm dần rồi cắt lấy ba phần tử đầu bằng `[:3]`.
+
+@code
+Cho sẵn danh sách điểm kiểm tra của một lớp. Hãy in ra bốn dòng theo đúng mẫu sau (điểm trung bình làm tròn 2 chữ số thập phân):
+```out
+Sĩ số: 10
+Cao nhất: 10
+Thấp nhất: 3.5
+Trung bình: 6.95
+```
+```starter
+diem = [8, 6.5, 9, 3.5, 10, 7, 5, 8.5, 4, 8]
+# In sĩ số, điểm cao nhất, thấp nhất và trung bình
+
+```
+```solution
+diem = [8, 6.5, 9, 3.5, 10, 7, 5, 8.5, 4, 8]
+print("Sĩ số:", len(diem))
+print("Cao nhất:", max(diem))
+print("Thấp nhất:", min(diem))
+print("Trung bình:", round(sum(diem) / len(diem), 2))
+```
+hint: Sĩ số là `len(diem)`, cao nhất là `max(diem)`, thấp nhất là `min(diem)`.
+hint: Trung bình: `round(sum(diem) / len(diem), 2)`.
+? Bốn dòng lệnh thay cho cả một lần bấm máy tính cầm tay. Đổi danh sách điểm là có ngay thống kê của lớp khác.
+
+@code
+Nhập điểm của các học sinh trên **một dòng**, cách nhau bởi dấu cách, ví dụ `8 6.5 9 4`. In ra số học sinh đạt (điểm từ 5 trở lên) và tỉ lệ đạt theo mẫu:
+```out
+Đạt: 3 trên 4
+Tỉ lệ: 75.0%
+```
+Dòng lệnh đổi chuỗi nhập thành danh sách số đã có sẵn, bạn sẽ học kỹ ở bài sau.
+```starter
+dong = input("Nhập các điểm: ")
+diem = [float(x) for x in dong.split()]
+# Đếm số điểm từ 5 trở lên rồi in kết quả
+
+```
+```solution
+dong = input("Nhập các điểm: ")
+diem = [float(x) for x in dong.split()]
+dat = 0
+for d in diem:
+    if d >= 5:
+        dat += 1
+print(f"Đạt: {dat} trên {len(diem)}")
+print(f"Tỉ lệ: {dat / len(diem):.1%}")
+```
+test: 8 6.5 9 4
+test: 5 5 5
+test: 3 4.5 2
+test: 10 9 4.9 5 7 1 8
+hint: Dùng biến đếm `dat = 0`, duyệt `for d in diem:` và tăng `dat` khi `d >= 5`.
+hint: Dòng cuối: `print(f"Tỉ lệ: {dat / len(diem):.1%}")`.
+? Đây chính là việc thầy cô làm sau mỗi bài kiểm tra: đếm số bài đạt và tính tỉ lệ. Giờ máy làm giúp.
+
+#BAI c4l5 | Làm việc với chuỗi | 9 | Các phương thức của chuỗi: tách, ghép, thay thế, viết hoa.
+
+@card Phương thức của chuỗi
+Chuỗi có sẵn nhiều **phương thức**, gọi bằng dấu chấm sau chuỗi. Mỗi phương thức trả về một chuỗi **mới**, chuỗi gốc không đổi.
+```run
+ten = "  nguyễn văn an  "
+print(ten.strip())
+print(ten.strip().title())
+print(ten.upper())
+print("Toán 6".replace("6", "7"))
+print(len("Python"))
+```
+| Phương thức | Tác dụng |
+| `s.strip()` | bỏ khoảng trắng ở hai đầu |
+| `s.upper()`, `s.lower()` | đổi thành chữ hoa, chữ thường |
+| `s.title()` | viết hoa chữ đầu mỗi từ |
+| `s.replace(a, b)` | thay mọi `a` bằng `b` |
+| `s.count(a)` | đếm số lần `a` xuất hiện |
+| `s.startswith(a)` | `True` nếu `s` bắt đầu bằng `a` |
+
+@predict
+```py
+s = "lớp 9a"
+print(s.upper())
+print(s)
+```
+- LỚP 9A\nLỚP 9A
+- Lớp 9A\nlớp 9a
+- lớp 9a\nLỚP 9A
+? `upper()` trả về chuỗi mới viết hoa. Biến `s` không được gán lại nên vẫn giữ chuỗi cũ.
+
+@card Tách và ghép
+`split()` tách chuỗi thành danh sách các từ. `join` làm ngược lại: ghép danh sách các chuỗi thành một chuỗi.
+```run
+ho_ten = "Trần Thị Mai Anh"
+tu = ho_ten.split()
+print(tu)
+print("Họ:", tu[0])
+print("Tên:", tu[-1])
+print("-".join(tu))
+```
+`split(",")` thì tách theo dấu phẩy thay vì khoảng trắng.
+
+@predict
+```py
+s = "3,5,7"
+p = s.split(",")
+print(len(p), p[0] + p[1])
+```
+- 3 8
+- 5 35
+- 3 3,5
+? Tách theo dấu phẩy được `["3", "5", "7"]`. Các phần tử là **chuỗi**, nên `"3" + "5"` là nối chuỗi thành `"35"`.
+
+@card Duyệt từng ký tự
+`for` cũng đi qua được từng ký tự của chuỗi. Phép `in` kiểm tra một chuỗi có nằm trong chuỗi khác không.
+```run
+dem = 0
+for ky_tu in "Lớp 9A có 42 học sinh":
+    if ky_tu in "0123456789":
+        dem += 1
+print("Số chữ số:", dem)
+print("gram" in "program")
+```
+
+@fill
+Chuẩn hóa họ tên bị gõ lộn xộn rồi lấy ra tên gọi.
+```py
+ho_ten = "  lê   hoàng  NAM "
+tu = ho_ten.«split»()
+dep = " ".«join»(tu).«title»()
+print(dep)
+print(tu[«-1»].title())
+```
+bank: strip | upper | 0 | append
+? `split()` không có tham số sẽ bỏ hết khoảng trắng thừa. `" ".join(...)` ghép lại bằng đúng một dấu cách, và `title()` viết hoa chữ đầu mỗi từ.
+
+@code
+Nhập họ tên đầy đủ của một học sinh. In ra **tên gọi** (từ cuối cùng) và **số từ** trong họ tên theo mẫu:
+```out
+Tên: Anh
+Số từ: 4
+```
+Người nhập có thể gõ thừa dấu cách ở đầu, ở cuối hoặc giữa các từ.
+```starter
+ho_ten = input("Họ và tên: ")
+# Tách họ tên thành các từ
+
+```
+```solution
+ho_ten = input("Họ và tên: ")
+tu = ho_ten.split()
+print("Tên:", tu[-1])
+print("Số từ:", len(tu))
+```
+test: Trần Thị Mai Anh
+test:   Lê  Nam
+test: Nguyễn Hoàng Bảo Ngọc Hân
+hint: `tu = ho_ten.split()` cho danh sách các từ.
+hint: Tên gọi là `tu[-1]`, số từ là `len(tu)`.
+? `split()` lo luôn chuyện dấu cách thừa. Sắp xếp danh sách lớp theo tên gọi cũng bắt đầu từ bước tách này.
+
+#BAI c4l6 | Tạo danh sách gọn trong một dòng | 8 | List comprehension: cách viết gọn rất đặc trưng của Python.
+
+@card Từ vòng lặp đến một dòng
+Tạo danh sách bình phương bằng vòng lặp cần ba dòng. Python cho viết gọn thành một dòng, gọi là **list comprehension**.
+```run
+# Cách đã học
+a = []
+for n in range(1, 6):
+    a.append(n * n)
+print(a)
+
+# Cách viết gọn
+b = [n * n for n in range(1, 6)]
+print(b)
+```
+Đọc là: "lấy `n * n` với mỗi `n` trong `range(1, 6)`". Phần đứng đầu là biểu thức muốn có, phần sau là vòng lặp.
+
+@predict
+```py
+print([x + 1 for x in [10, 20, 30]])
+```
+- [10, 20, 30, 1]
+- [61]
+- [10, 20, 31]
+? Mỗi phần tử được cộng thêm 1, cho một danh sách mới cùng độ dài.
+
+@card Thêm điều kiện lọc
+Đặt `if` ở cuối để chỉ giữ những phần tử thỏa điều kiện.
+```run
+diem = [9, 6, 8, 4.5, 10, 7]
+gioi = [d for d in diem if d >= 8]
+print(gioi)
+
+uoc = [d for d in range(1, 37) if 36 % d == 0]
+print(uoc)
+```
+
+@mcq
+Biểu thức nào tạo ra danh sách các số chẵn từ 0 đến 20?
++ `[n for n in range(21) if n % 2 == 0]`
+- `[n % 2 == 0 for n in range(21)]`
+- `[if n % 2 == 0 for n in range(21)]`
+- `[n for n in range(20) if n % 2 == 0]`
+? Điều kiện lọc đứng sau vòng lặp. Phương án `range(20)` thiếu số 20. Phương án thứ hai tạo ra danh sách các giá trị `True`, `False`.
+
+@card Đổi kiểu hàng loạt
+Đây là lý do của dòng lệnh "bí ẩn" ở bài trước: `input` cho chuỗi, `split` tách thành các chuỗi con, và list comprehension đổi từng chuỗi thành số.
+```run in=8 6.5 9
+dong = input("Nhập các điểm: ")
+diem = [float(x) for x in dong.split()]
+print(diem)
+print(sum(diem))
+```
+
+@fill
+Tính tổng các số chia hết cho 3 trong khoảng từ 1 đến 30.
+```py
+ba = [n «for» n in range(1, 31) «if» n % 3 == 0]
+print(«sum»(ba))
+```
+bank: while | in | len
+? Khung của list comprehension có lọc: `[biểu thức for biến in dãy if điều kiện]`.
+
+@code
+Nhập các số nguyên trên một dòng, cách nhau bởi dấu cách. In ra danh sách **bình phương của các số lẻ** trong đó, giữ nguyên thứ tự.
+
+Ví dụ nhập `1 2 3 4 5` thì in ra `[1, 9, 25]`.
+```starter
+dong = input("Nhập các số: ")
+so = [int(x) for x in dong.split()]
+# Tạo danh sách bình phương các số lẻ rồi in ra
+
+```
+```solution
+dong = input("Nhập các số: ")
+so = [int(x) for x in dong.split()]
+kq = [x * x for x in so if x % 2 != 0]
+print(kq)
+```
+test: 1 2 3 4 5
+test: 2 4 6
+test: 7 -3 10 11
+hint: Số lẻ là số có `x % 2 != 0`.
+hint: `kq = [x * x for x in so if x % 2 != 0]`
+? Dùng vòng lặp với `append` cũng được chấm đúng. Cách viết gọn chỉ là để bạn đọc hiểu được mã Python của người khác, nơi nó xuất hiện rất nhiều.

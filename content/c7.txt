@@ -1,0 +1,605 @@
+#CHUONG c7 | Lỗi, thư viện và tệp | Đọc hiểu thông báo lỗi, bắt lỗi bằng try, dùng thư viện có sẵn và làm việc với tệp.
+
+#BAI c7l1 | Đọc hiểu thông báo lỗi | 9 | Lỗi là chuyện bình thường. Biết đọc lỗi là sửa được lỗi.
+
+@card Lỗi không đáng sợ
+Lập trình viên giỏi vẫn gặp lỗi hằng ngày. Khác biệt là họ **đọc** thông báo lỗi thay vì hoảng. Thông báo lỗi của Python, gọi là Traceback, luôn có ba thông tin:
+```run err
+diem = [8, 9, 7]
+print(diem[3])
+```
+1. **Dòng nào**: `line 2` cho biết lỗi xảy ra ở dòng 2.
+2. **Loại lỗi**: `IndexError` là lỗi chỉ số.
+3. **Lời giải thích**: `list index out of range`, tức là chỉ số nằm ngoài danh sách.
+
+> Mẹo: đọc Traceback **từ dưới lên**. Dòng cuối cùng nói lỗi gì, các dòng phía trên nói lỗi ở đâu.
+
+@card Các loại lỗi hay gặp
+| Loại lỗi | Nguyên nhân thường gặp |
+| `SyntaxError` | viết sai cú pháp: thiếu ngoặc, thiếu dấu hai chấm, thiếu dấu nháy |
+| `IndentationError` | thụt lề sai |
+| `NameError` | dùng tên chưa được tạo, thường do gõ sai chính tả |
+| `TypeError` | phép tính không hợp với kiểu dữ liệu, như cộng chuỗi với số |
+| `ValueError` | kiểu đúng nhưng giá trị không hợp lệ, như `int("abc")` |
+| `IndexError` | chỉ số nằm ngoài danh sách |
+| `KeyError` | tra khóa không có trong từ điển |
+| `ZeroDivisionError` | chia cho 0 |
+
+@mcq
+Đoạn mã sau gây ra lỗi gì?
+```py
+tuoi = input("Tuổi: ")
+print(tuoi + 1)
+```
++ `TypeError`, vì `input` trả về chuỗi nên không cộng được với số
+- `NameError`, vì biến `tuoi` chưa được tạo
+- `ValueError`, vì giá trị nhập không hợp lệ
+- `SyntaxError`, vì viết sai cú pháp
+? `tuoi` là chuỗi. Cộng chuỗi với số là sai kiểu dữ liệu. Cách sửa: `int(input("Tuổi: "))`.
+
+@mcq
+Đoạn mã sau gây ra lỗi gì?
+```py
+so_hoc_sinh = 40
+print(so_hoc_snih)
+```
++ `NameError`, vì gõ sai tên biến
+- `TypeError`, vì sai kiểu dữ liệu
+- `IndexError`, vì chỉ số nằm ngoài danh sách
+- Không lỗi, in ra 40
+? `so_hoc_snih` khác `so_hoc_sinh`. Với Python, sai một chữ cái là một cái tên hoàn toàn khác.
+
+@mcq
+Thông báo lỗi ghi `line 7`, nhưng nhìn dòng 7 không thấy gì sai. Nên làm gì trước tiên?
++ Xem dòng ngay phía trên, vì lỗi thiếu ngoặc đóng thường chỉ lộ ra ở dòng sau
+- Xóa dòng 7 đi
+- Viết lại cả chương trình
+- Chạy lại nhiều lần xem có hết không
+? Khi một dòng thiếu ngoặc đóng, Python đọc tiếp sang dòng dưới rồi mới nhận ra có vấn đề. Lỗi cú pháp vì thế hay bị báo trễ một dòng.
+
+@fix
+Chương trình tính điểm trung bình sau đây có **hai lỗi**. Hãy chạy thử, đọc thông báo lỗi và sửa lần lượt từng lỗi. Kết quả đúng là `7.5`.
+```starter
+diem = [8, 7, 6.5, 8.5]
+tong = 0
+for d in diem
+    tong += d
+print(tong / len(dien))
+```
+```solution
+diem = [8, 7, 6.5, 8.5]
+tong = 0
+for d in diem:
+    tong += d
+print(tong / len(diem))
+```
+hint: Lỗi thứ nhất là `SyntaxError` ở dòng `for`: thiếu dấu gì ở cuối dòng?
+hint: Lỗi thứ hai là `NameError`: so lại chính tả của tên biến ở dòng cuối.
+? Sửa xong lỗi này thì lỗi khác mới hiện ra. Đó là chuyện bình thường: cứ sửa từng lỗi một, từ trên xuống.
+
+@fix
+Chương trình sau chạy **không báo lỗi** nhưng cho kết quả sai. Nó cần in tổng các số từ 1 đến `n`. Với `n = 5` phải in ra `15`.
+```starter
+n = int(input("n = "))
+tong = 0
+for i in range(n):
+    tong += i
+print(tong)
+```
+```solution
+n = int(input("n = "))
+tong = 0
+for i in range(1, n + 1):
+    tong += i
+print(tong)
+```
+test: 5
+test: 1
+test: 100
+hint: Thêm `print(i)` vào trong vòng lặp để xem `i` thực sự nhận những giá trị nào.
+hint: `range(n)` chạy từ 0 đến `n - 1`. Cần `range(1, n + 1)`.
+? Lỗi không có thông báo gọi là lỗi lô-gic, khó tìm hơn cả. Cách tìm hiệu quả nhất: in giá trị các biến ra để xem chương trình thực sự làm gì.
+
+#BAI c7l2 | Bắt lỗi với try và except | 8 | Để chương trình không dừng đột ngột khi gặp dữ liệu xấu.
+
+@card Thử, nếu lỗi thì xử lý
+Người dùng có thể gõ `bảy` thay vì `7`, và `int("bảy")` làm chương trình dừng ngay. Khối `try` cho phép **thử** chạy một đoạn mã, nếu có lỗi thì nhảy sang khối `except` để xử lý thay vì dừng chương trình.
+```run in=bảy
+try:
+    n = int(input("Nhập một số: "))
+    print("Bình phương là", n * n)
+except ValueError:
+    print("Đó không phải là số nguyên.")
+print("Chương trình vẫn chạy tiếp.")
+```
+Hãy bấm Chạy và nhập thử chữ `bảy`. Sau đó chạy lại và nhập `7` để thấy trường hợp không có lỗi: khối `except` bị bỏ qua.
+
+@predict
+```py
+try:
+    print("A")
+    x = 10 / 0
+    print("B")
+except ZeroDivisionError:
+    print("C")
+print("D")
+```
+- A\nB\nC\nD
+- A\nC
+- C\nD
+? In "A", rồi phép chia cho 0 gây lỗi. Python bỏ qua phần còn lại của khối `try` (không in "B"), nhảy vào `except` in "C", rồi chạy tiếp in "D".
+
+@card Bắt đúng loại lỗi
+Nên ghi rõ loại lỗi muốn bắt. Có thể có nhiều khối `except` cho nhiều loại lỗi khác nhau.
+```run in=0
+try:
+    a = int(input("Số bị chia: "))
+    print(100 / a)
+except ValueError:
+    print("Phải nhập số nguyên.")
+except ZeroDivisionError:
+    print("Không chia được cho 0.")
+```
+!> Tránh viết `except:` trống không, vì nó nuốt mọi lỗi, kể cả lỗi gõ sai tên biến, làm bạn không biết chương trình sai ở đâu.
+
+@mcq
+Khi nào nên dùng `try` và `except`?
++ Khi lỗi đến từ bên ngoài chương trình và không lường trước được, như dữ liệu người dùng nhập hay tệp không tồn tại
+- Bọc toàn bộ chương trình để không bao giờ thấy lỗi
+- Thay cho mọi lệnh `if`
+- Khi muốn chương trình chạy nhanh hơn
+? `try` dành cho những tình huống nằm ngoài tầm kiểm soát. Lỗi do chính mình viết sai thì cần được nhìn thấy để sửa, không nên che đi.
+
+@card Hỏi lại cho đến khi nhập đúng
+Ghép `while True` với `try`: nhập sai thì báo và hỏi lại, nhập đúng thì `break`.
+```run in=tám|8.5
+while True:
+    try:
+        diem = float(input("Nhập điểm: "))
+        break
+    except ValueError:
+        print("Chưa đúng, hãy nhập một số, ví dụ 7.5")
+print("Đã nhận điểm", diem)
+```
+
+@fill
+Tra điểm của một học sinh. Nếu tên không có trong từ điển thì báo thay vì để chương trình dừng.
+```py
+diem = {"An": 8, "Chi": 9}
+ten = "Dũng"
+«try»:
+    print(diem[ten])
+«except» «KeyError»:
+    print("Không tìm thấy", ten)
+```
+bank: if | else | IndexError | ValueError
+? Tra khóa không tồn tại trong từ điển gây ra `KeyError`.
+
+@code
+Viết hàm `chia(a, b)` trả về thương `a / b`. Nếu `b` bằng 0 thì hàm không được để chương trình dừng, mà trả về chuỗi `Không chia được cho 0`.
+
+Hãy dùng `try` và `except ZeroDivisionError`.
+```starter
+def chia(a, b):
+    # Thử chia, nếu gặp ZeroDivisionError thì trả về lời báo
+    pass
+
+print(chia(10, 4))
+print(chia(1, 0))
+```
+```solution
+def chia(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "Không chia được cho 0"
+
+print(chia(10, 4))
+print(chia(1, 0))
+```
+```post
+print(chia(10, 4))
+print(chia(1, 0))
+print(chia(0, 5))
+print(chia(-9, 3))
+```
+must: try :: Bài này luyện try và except, bạn hãy dùng chúng nhé.
+hint: Trong `try:` viết `return a / b`.
+hint: Trong `except ZeroDivisionError:` viết `return "Không chia được cho 0"`.
+? Hàm của bạn giờ "chịu đòn" được: gặp phép chia cho 0, nó trả lời tử tế thay vì làm sập cả chương trình.
+
+@code
+Nhập liên tiếp các giá trị, mỗi lần một giá trị, đến khi gặp chữ `xong` thì dừng. Giá trị nào là số thì cộng vào tổng, giá trị nào không phải số thì **bỏ qua**. Cuối cùng in ra tổng.
+
+Ví dụ nhập `5`, `abc`, `2.5`, `xong` thì in ra `7.5`.
+```starter
+tong = 0
+while True:
+    s = input("Nhập số (xong để dừng): ")
+    if s == "xong":
+        break
+    # Thử đổi s thành số và cộng vào tong, nếu lỗi thì bỏ qua
+
+print(tong)
+```
+```solution
+tong = 0
+while True:
+    s = input("Nhập số (xong để dừng): ")
+    if s == "xong":
+        break
+    try:
+        tong += float(s)
+    except ValueError:
+        pass
+print(tong)
+```
+test: 5|abc|2.5|xong
+test: xong
+test: 1|2|3|xong
+test: bảy|7|7,5|xong
+hint: Trong `try:` viết `tong += float(s)`.
+hint: Trong `except ValueError:` chỉ cần `pass` để bỏ qua.
+? Dữ liệu thật luôn có chỗ gõ nhầm, như `7,5` thay vì `7.5`. Chương trình của bạn vừa học cách bỏ qua chỗ sai thay vì dừng lại.
+
+#BAI c7l3 | Thư viện math và random | 8 | Dùng mã người khác đã viết sẵn bằng import.
+
+@card import: mượn đồ có sẵn
+Python đi kèm một kho **thư viện chuẩn** rất lớn. Muốn dùng thư viện nào thì `import` thư viện đó, rồi gọi hàm bằng `tên_thư_viện.tên_hàm`.
+```run
+import math
+
+print(math.sqrt(144))
+print(math.pi)
+print(math.floor(7.8), math.ceil(7.2))
+print(math.gcd(48, 36), math.lcm(4, 6))
+print(math.factorial(10))
+```
+| Hàm | Ý nghĩa |
+| `math.sqrt(x)` | căn bậc hai |
+| `math.pi` | số π |
+| `math.floor(x)`, `math.ceil(x)` | làm tròn xuống, làm tròn lên |
+| `math.gcd(a, b)`, `math.lcm(a, b)` | ƯCLN, BCNN |
+| `math.sin(x)`, `math.radians(x)` | sin (góc tính bằng radian), đổi độ sang radian |
+> Chương 5 bạn đã tự viết `ucln`. Hiểu cách nó chạy rồi thì từ nay cứ dùng `math.gcd` cho nhanh.
+
+@predict
+```py
+import math
+print(math.floor(9.99), math.ceil(9.01))
+```
+- 10 9
+- 9 9
+- 10 10
+? `floor` (sàn) luôn làm tròn xuống, `ceil` (trần) luôn làm tròn lên.
+
+@card Hai cách import
+```run
+from math import sqrt, pi
+
+print(sqrt(2))
+print(round(pi, 4))
+```
+Viết `from math import sqrt` thì gọi thẳng `sqrt(...)`, không cần tiền tố `math.` nữa. Cách thứ nhất dài hơn nhưng nhìn là biết hàm đến từ đâu.
+
+@card random: số ngẫu nhiên
+```run
+import random
+
+print(random.randint(1, 6))
+print(random.choice(["An", "Bình", "Chi", "Dũng"]))
+bai = [1, 2, 3, 4, 5]
+random.shuffle(bai)
+print(bai)
+print(random.sample(range(1, 41), 3))
+```
+Bấm Chạy vài lần để thấy kết quả thay đổi.
+| Hàm | Ý nghĩa |
+| `random.randint(a, b)` | số nguyên ngẫu nhiên từ `a` đến `b`, tính cả hai đầu |
+| `random.choice(ds)` | chọn ngẫu nhiên một phần tử |
+| `random.shuffle(ds)` | xáo trộn danh sách tại chỗ |
+| `random.sample(ds, k)` | chọn `k` phần tử khác nhau |
+
+@mcq
+Lệnh nào gieo một con xúc xắc 6 mặt?
++ `random.randint(1, 6)`
+- `random.randint(0, 6)`
+- `random.choice(6)`
+- `random(6)`
+? `randint(1, 6)` cho một số nguyên từ 1 đến 6, tính cả 1 và 6. Đây là ngoại lệ hiếm hoi: khác với `range`, `randint` lấy cả đầu mút bên phải.
+
+@fill
+Tính cạnh huyền của tam giác vuông có hai cạnh góc vuông là 6 và 8.
+```py
+«import» math
+
+a, b = 6, 8
+c = math.«sqrt»(a ** 2 + b ** 2)
+print(c)
+```
+bank: from | pi | floor
+? Định lí Pythagore: cạnh huyền bằng căn bậc hai của tổng bình phương hai cạnh góc vuông.
+
+@code
+Nhập tọa độ hai điểm A và B theo thứ tự `xA`, `yA`, `xB`, `yB` (mỗi số một lần nhập, có thể là số thập phân). In ra độ dài đoạn thẳng AB, làm tròn 2 chữ số thập phân.
+
+Ví dụ A(0, 0) và B(3, 4) thì in ra `5.0`.
+```starter
+import math
+
+xa = float(input("xA = "))
+ya = float(input("yA = "))
+xb = float(input("xB = "))
+yb = float(input("yB = "))
+# Tính khoảng cách AB
+
+```
+```solution
+import math
+
+xa = float(input("xA = "))
+ya = float(input("yA = "))
+xb = float(input("xB = "))
+yb = float(input("yB = "))
+d = math.sqrt((xb - xa) ** 2 + (yb - ya) ** 2)
+print(round(d, 2))
+```
+test: 0|0|3|4
+test: 1|1|2|2
+test: -2|3|4|-5
+test: 1.5|2|1.5|2
+hint: Công thức: căn bậc hai của `(xb - xa) ** 2 + (yb - ya) ** 2`.
+hint: `print(round(d, 2))`
+? Công thức khoảng cách giữa hai điểm trong mặt phẳng tọa độ, chính là định lí Pythagore viết theo tọa độ.
+
+#BAI c7l4 | Phân số, thống kê và ngày tháng | 9 | Ba thư viện rất hợp với việc của giáo viên Toán.
+
+@card Phân số chính xác với fractions
+Số thập phân trong máy tính có sai số nhỏ: `0.1 + 0.2` không đúng bằng `0.3`. Kiểu `Fraction` tính **chính xác** với phân số và tự rút gọn.
+```run
+from fractions import Fraction
+
+print(0.1 + 0.2)
+a = Fraction(1, 2)
+b = Fraction(1, 3)
+print(a + b)
+print(a * b)
+print(Fraction(12, 18))
+print(Fraction("3/4") - Fraction(1, 4))
+```
+Lấy tử và mẫu bằng `.numerator` và `.denominator`.
+
+@predict
+```py
+from fractions import Fraction
+x = Fraction(1, 2) + Fraction(1, 6)
+print(x)
+```
+- 2/8
+- 4/6
+- 0.6666666666666666
+? 1/2 + 1/6 = 3/6 + 1/6 = 4/6, và `Fraction` tự rút gọn thành 2/3.
+
+@card Thống kê với statistics
+```run
+import statistics
+
+diem = [7, 8, 5, 9, 8, 6, 8, 10]
+print("Trung bình:", statistics.mean(diem))
+print("Trung vị:", statistics.median(diem))
+print("Mốt:", statistics.mode(diem))
+print("Độ lệch chuẩn:", round(statistics.pstdev(diem), 2))
+```
+Đủ cả số trung bình, trung vị và mốt của chương trình Thống kê lớp 7 đến lớp 9.
+
+@card Ngày tháng với datetime
+```run
+from datetime import date, timedelta
+
+khai_giang = date(2026, 9, 5)
+print(khai_giang.strftime("%d/%m/%Y"))
+print(khai_giang.weekday())
+sau_100_ngay = khai_giang + timedelta(days=100)
+print(sau_100_ngay.strftime("%d/%m/%Y"))
+print((date(2027, 5, 31) - khai_giang).days)
+```
+`weekday()` trả về 0 cho thứ Hai, 1 cho thứ Ba, ..., 6 cho Chủ nhật. Trừ hai ngày cho nhau được khoảng cách, lấy số ngày bằng `.days`. Hôm nay là `date.today()`.
+
+@mcq
+Vì sao `Fraction(1, 3) * 3 == 1` là `True`, trong khi tính bằng số thập phân có thể bị lệch?
++ Vì `Fraction` lưu riêng tử số và mẫu số là các số nguyên nên tính chính xác tuyệt đối
+- Vì `Fraction` làm tròn kết quả đến 2 chữ số
+- Vì `Fraction` tính chậm hơn nên kỹ hơn
+- Vì số thập phân trong Python bị lỗi
+? Số thập phân được lưu ở dạng nhị phân với số chữ số có hạn, nên 1/3 hay 0.1 chỉ được lưu gần đúng. Đây là đặc điểm chung của mọi máy tính, không riêng gì Python.
+
+@fill
+Tính số trung bình và trung vị của một dãy điểm.
+```py
+import «statistics»
+
+diem = [4, 9, 7, 8, 7]
+print(statistics.«mean»(diem))
+print(statistics.«median»(diem))
+```
+bank: math | mode | sum | average
+? `mean` là số trung bình cộng, `median` là trung vị: giá trị đứng giữa khi đã sắp xếp dãy số.
+
+@code
+Nhập một dãy phân số trên một dòng, cách nhau bởi dấu cách, ví dụ `1/2 1/3 1/6`. In ra **tổng** của chúng dưới dạng phân số tối giản.
+
+Ví dụ trên in ra `1`. Với `1/2 3/4` thì in ra `5/4`.
+```starter
+from fractions import Fraction
+
+dong = input("Các phân số: ")
+tong = Fraction(0)
+# Duyệt từng phân số trong dong.split() và cộng vào tong
+
+print(tong)
+```
+```solution
+from fractions import Fraction
+
+dong = input("Các phân số: ")
+tong = Fraction(0)
+for p in dong.split():
+    tong += Fraction(p)
+print(tong)
+```
+test: 1/2 1/3 1/6
+test: 1/2 3/4
+test: 2/3
+test: 1/4 1/4 1/4 1/8 3
+hint: `Fraction("1/2")` đổi thẳng chuỗi `"1/2"` thành phân số.
+hint: `for p in dong.split():` rồi `tong += Fraction(p)`.
+? Quy đồng, cộng, rút gọn: thư viện làm hết. Bạn có thể dùng nó để kiểm tra nhanh đáp án bài tập phân số của học sinh.
+
+@code
+Nhập ngày, tháng, năm của một ngày (ba số nguyên, mỗi số một lần nhập). In ra ngày đứng sau đó đúng 100 ngày theo dạng `dd/mm/yyyy`.
+
+Ví dụ nhập `5`, `9`, `2026` thì in ra `14/12/2026`.
+```starter
+from datetime import date, timedelta
+
+ngay = int(input("Ngày: "))
+thang = int(input("Tháng: "))
+nam = int(input("Năm: "))
+# Tạo ngày, cộng thêm 100 ngày rồi in ra
+
+```
+```solution
+from datetime import date, timedelta
+
+ngay = int(input("Ngày: "))
+thang = int(input("Tháng: "))
+nam = int(input("Năm: "))
+d = date(nam, thang, ngay) + timedelta(days=100)
+print(d.strftime("%d/%m/%Y"))
+```
+test: 5|9|2026
+test: 1|1|2027
+test: 25|11|2027
+test: 20|11|2028
+hint: Thứ tự tham số là năm, tháng, ngày: `date(nam, thang, ngay)`.
+hint: Cộng thêm `timedelta(days=100)`, rồi in bằng `.strftime("%d/%m/%Y")`.
+? Tháng có 28, 29, 30 hay 31 ngày, năm nhuận hay không, thư viện đều tính đúng. Tự viết phần này dễ sai hơn nhiều.
+
+#BAI c7l5 | Đọc và ghi tệp | 10 | Lưu dữ liệu ra tệp và đọc lại, kể cả tệp CSV.
+
+@card Ghi tệp
+Dữ liệu trong biến mất đi khi chương trình kết thúc. Muốn giữ lại thì ghi ra **tệp**.
+```run
+with open("ghi_chu.txt", "w", encoding="utf-8") as f:
+    f.write("Dòng thứ nhất\n")
+    f.write("Dòng thứ hai\n")
+print("Đã ghi xong")
+```
+- `"w"` (write) là mở để ghi. Nếu tệp đã có, nội dung cũ bị **xóa hết**. Dùng `"a"` (append) để ghi nối vào cuối.
+- `encoding="utf-8"` cần thiết để lưu đúng tiếng Việt có dấu.
+- `with` tự đóng tệp khi ra khỏi khối, kể cả khi có lỗi.
+- `write` không tự xuống dòng, nên phải tự thêm `\n`.
+
+> Trong app này, tệp được lưu trong bộ nhớ tạm của trình duyệt. Trên máy tính thật, tệp nằm trong thư mục bạn đang chạy chương trình.
+
+@card Đọc tệp
+```run
+with open("lop.txt", "w", encoding="utf-8") as f:
+    f.write("An\nBình\nChi\n")
+
+with open("lop.txt", encoding="utf-8") as f:
+    noi_dung = f.read()
+print(noi_dung)
+
+with open("lop.txt", encoding="utf-8") as f:
+    for dong in f:
+        print("Em", dong.strip())
+```
+`f.read()` đọc cả tệp thành một chuỗi. Vòng `for dong in f` đọc từng dòng, mỗi dòng còn dính ký tự xuống dòng ở cuối nên ta dùng `strip()` để bỏ đi.
+
+@predict
+```py
+with open("so.txt", "w", encoding="utf-8") as f:
+    f.write("3\n4\n5\n")
+
+tong = 0
+with open("so.txt", encoding="utf-8") as f:
+    for dong in f:
+        tong += int(dong)
+print(tong)
+```
+- 345
+- 3\n4\n5
+- 3
+? Tệp có ba dòng "3", "4", "5". Mỗi dòng được đổi thành số nguyên rồi cộng dồn. Hàm `int` tự bỏ qua ký tự xuống dòng.
+
+@card Tệp CSV
+CSV là dạng tệp bảng đơn giản nhất: mỗi dòng là một hàng, các cột cách nhau bởi dấu phẩy. Excel và Google Trang tính đều xuất ra được dạng này.
+```run
+with open("diem.csv", "w", encoding="utf-8") as f:
+    f.write("An,8,7\nBình,6,9\nChi,9.5,8\n")
+
+with open("diem.csv", encoding="utf-8") as f:
+    for dong in f:
+        cot = dong.strip().split(",")
+        ten = cot[0]
+        tb = (float(cot[1]) + float(cot[2])) / 2
+        print(ten, tb)
+```
+> Với tệp CSV phức tạp (ô có chứa dấu phẩy, dấu ngoặc kép) nên dùng thư viện `csv` có sẵn của Python thay vì tự `split`.
+
+@mcq
+Mở một tệp đã có nội dung bằng `open("so_diem.txt", "w")` rồi đóng lại ngay, chuyện gì xảy ra?
++ Nội dung cũ của tệp bị xóa sạch
+- Tệp giữ nguyên vì chưa ghi gì
+- Python báo lỗi vì tệp đã tồn tại
+- Nội dung mới được ghi nối vào cuối
+? Chế độ `"w"` luôn bắt đầu bằng việc xóa trắng tệp. Muốn ghi thêm thì dùng `"a"`. Hãy cẩn thận với các tệp quan trọng.
+
+@fill
+Ghi danh sách tên ra tệp, mỗi tên một dòng.
+```py
+ten = ["An", "Bình", "Chi"]
+with open("lop.txt", «"w"», encoding="utf-8") «as» f:
+    for t in ten:
+        f.«write»(t + "\n")
+print("Đã ghi", len(ten), "dòng")
+```
+bank: "r" ;; in ;; print ;; read
+? Mở để ghi bằng `"w"`, đặt tên cho tệp đang mở bằng `as f`, và ghi từng dòng bằng `f.write`.
+
+@code
+App đã tạo sẵn tệp `diem.csv` với nội dung sau, mỗi dòng gồm tên và ba điểm kiểm tra:
+```out
+An,8,7,9
+Bình,6,9,7.5
+Chi,9.5,8,10
+Dũng,5,6.5,4
+```
+Hãy đọc tệp và in điểm trung bình của từng bạn, làm tròn 2 chữ số thập phân, theo mẫu:
+```out
+An: 8.0
+Bình: 7.5
+```
+```setup
+with open("diem.csv", "w", encoding="utf-8") as f:
+    f.write("An,8,7,9\nBình,6,9,7.5\nChi,9.5,8,10\nDũng,5,6.5,4\n")
+```
+```starter
+with open("diem.csv", encoding="utf-8") as f:
+    for dong in f:
+        cot = dong.strip().split(",")
+        # cot[0] là tên, các phần tử còn lại là điểm
+
+```
+```solution
+with open("diem.csv", encoding="utf-8") as f:
+    for dong in f:
+        cot = dong.strip().split(",")
+        diem = [float(x) for x in cot[1:]]
+        tb = round(sum(diem) / len(diem), 2)
+        print(f"{cot[0]}: {tb}")
+```
+hint: Các điểm nằm trong `cot[1:]`, đang là chuỗi. Đổi thành số: `diem = [float(x) for x in cot[1:]]`.
+hint: `tb = round(sum(diem) / len(diem), 2)` rồi `print(f"{cot[0]}: {tb}")`.
+? Bạn vừa đọc một bảng điểm từ tệp và tính toán trên đó. Tệp có 4 dòng hay 400 dòng thì chương trình vẫn y nguyên.

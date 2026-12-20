@@ -1,0 +1,176 @@
+[
+ {
+  "group": "Học bằng tiếng Việt",
+  "note": "Hợp để học song song với app này.",
+  "items": [
+   {
+    "name": "Kteam: Lập trình Python cơ bản",
+    "url": "https://howkteam.vn/course/lap-trinh-python-co-ban-37",
+    "desc": "Khóa học miễn phí bằng tiếng Việt, 39 bài có video và bài viết, đi từ cài đặt đến hàm và tệp.",
+    "tags": [
+     "Tiếng Việt",
+     "Miễn phí",
+     "Video"
+    ]
+   },
+   {
+    "name": "Google's Python Class (giao diện tiếng Việt)",
+    "url": "https://developers.google.com/edu/python?hl=vi",
+    "desc": "Lớp học Python của Google, có bài giảng và bài tập. Dành cho người đã biết một chút về lập trình.",
+    "tags": [
+     "Tiếng Việt",
+     "Miễn phí"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Khóa học miễn phí bằng tiếng Anh",
+  "note": "Trình duyệt Chrome dịch được trang sang tiếng Việt: bấm chuột phải, chọn Dịch sang tiếng Việt.",
+  "items": [
+   {
+    "name": "CS50's Introduction to Programming with Python (Harvard)",
+    "url": "https://cs50.harvard.edu/python/",
+    "desc": "Khóa nhập môn nổi tiếng của Đại học Harvard, 10 tuần: hàm, điều kiện, vòng lặp, ngoại lệ, thư viện, kiểm thử, tệp, biểu thức chính quy, lập trình hướng đối tượng. Học miễn phí qua OpenCourseWare.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí",
+     "Video"
+    ]
+   },
+   {
+    "name": "Python Programming MOOC 2026 (Đại học Helsinki)",
+    "url": "https://programming-26.mooc.fi/",
+    "desc": "Khóa học mở của Đại học Helsinki, rất nhiều bài tập chấm tự động. Phần nhập môn gồm 7 phần, phần nâng cao 7 phần nữa.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí",
+     "Nhiều bài tập"
+    ]
+   },
+   {
+    "name": "futurecoder",
+    "url": "https://futurecoder.io/",
+    "desc": "Khóa học tương tác mã nguồn mở cho người chưa biết gì. Có công cụ chạy từng bước và thông báo lỗi dễ hiểu.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí",
+     "Người mới"
+    ]
+   },
+   {
+    "name": "Python for Everybody (PY4E)",
+    "url": "https://www.py4e.com/",
+    "desc": "Khóa học của Dr. Chuck (Đại học Michigan), kèm sách và bài tập chấm tự động. Nhịp chậm, giảng kĩ.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí",
+     "Video"
+    ]
+   },
+   {
+    "name": "Kaggle Learn: Python",
+    "url": "https://www.kaggle.com/learn/python",
+    "desc": "Khóa ngắn, làm bài ngay trên trình duyệt. Hợp khi muốn đi tiếp sang xử lí dữ liệu.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Sách đọc miễn phí trên mạng",
+  "note": "",
+  "items": [
+   {
+    "name": "Automate the Boring Stuff with Python (bản 3)",
+    "url": "https://automatetheboringstuff.com/",
+    "desc": "Cuốn sách thực dụng nhất cho người đi làm: tự động hóa tệp, bảng tính, PDF, Word, email. Đọc miễn phí trên trang của tác giả Al Sweigart.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí",
+     "Ứng dụng văn phòng"
+    ]
+   },
+   {
+    "name": "Think Python (bản 3)",
+    "url": "https://allendowney.github.io/ThinkPython/",
+    "desc": "Sách của Allen Downey, dạy cách suy nghĩ như người lập trình. Mỗi chương là một sổ tay chạy được.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí"
+    ]
+   },
+   {
+    "name": "The Python Tutorial (tài liệu chính thức)",
+    "url": "https://docs.python.org/3/tutorial/",
+    "desc": "Bài hướng dẫn chính thức của Python. Khô nhưng chính xác nhất, nên đọc sau khi đã học xong app này.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí",
+     "Chính thức"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Luyện tập thêm",
+  "note": "Học xong mỗi chương, làm thêm vài bài ở đây để chắc tay.",
+  "items": [
+   {
+    "name": "Exercism: Python",
+    "url": "https://exercism.org/tracks/python",
+    "desc": "Khoảng 150 bài tập theo từng chủ đề, miễn phí hoàn toàn, có người hướng dẫn nhận xét bài làm.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí",
+     "Nhiều bài tập"
+    ]
+   },
+   {
+    "name": "Project Euler",
+    "url": "https://projecteuler.net/",
+    "desc": "Kho bài toán kết hợp Toán học và lập trình: số nguyên tố, dãy số, tổ hợp. Rất hợp với giáo viên và học sinh giỏi Toán.",
+    "tags": [
+     "Tiếng Anh",
+     "Miễn phí",
+     "Toán"
+    ]
+   }
+  ]
+ },
+ {
+  "group": "Công cụ",
+  "note": "",
+  "items": [
+   {
+    "name": "Python Tutor",
+    "url": "https://pythontutor.com/",
+    "desc": "Chạy chương trình từng bước và vẽ ra các biến, danh sách trong bộ nhớ. Dán mã vào khi không hiểu vì sao chương trình chạy như vậy.",
+    "tags": [
+     "Miễn phí",
+     "Xem từng bước"
+    ]
+   },
+   {
+    "name": "Thonny",
+    "url": "https://thonny.org/",
+    "desc": "Phần mềm viết Python trên máy tính làm riêng cho người mới học: cài một lần là có sẵn Python, xem được giá trị các biến.",
+    "tags": [
+     "Miễn phí",
+     "Máy tính"
+    ]
+   },
+   {
+    "name": "Tải Python cho máy tính",
+    "url": "https://www.python.org/downloads/",
+    "desc": "Trang tải bản cài chính thức cho Windows và macOS.",
+    "tags": [
+     "Miễn phí",
+     "Chính thức"
+    ]
+   }
+  ]
+ }
+]

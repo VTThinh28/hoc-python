@@ -1,0 +1,730 @@
+#CHUONG c8 | Python cho việc dạy học | Sinh đề ngẫu nhiên, in bảng điểm, lớp và đối tượng, rồi mang Python ra máy tính thật.
+
+#BAI c8l1 | Sinh đề bài ngẫu nhiên | 10 | Ghép random với chuỗi để tạo phiếu bài tập không trùng nhau.
+
+@card Máy ra đề
+Ghép `random` với f-string là có ngay một phiếu luyện tập. Mỗi lần chạy cho một phiếu khác.
+```run
+import random
+
+for cau in range(1, 6):
+    a = random.randint(10, 99)
+    b = random.randint(10, 99)
+    print(f"Câu {cau}: {a} + {b} = ")
+```
+Muốn có đáp án, chỉ cần tính luôn `a + b` và cất vào một danh sách để in ở cuối phiếu.
+
+@card Mã đề: ngẫu nhiên nhưng lặp lại được
+Gọi `random.seed(số)` trước khi sinh số thì dãy ngẫu nhiên sẽ **giống hệt nhau** mỗi lần chạy với cùng số đó. Coi số ấy như **mã đề**: đề 101 luôn ra cùng một bộ câu hỏi, đề 102 ra bộ khác.
+```run
+import random
+
+def tao_de(ma_de, so_cau=4):
+    random.seed(ma_de)
+    de = []
+    for i in range(so_cau):
+        a = random.randint(2, 9)
+        b = random.randint(2, 9)
+        de.append((f"{a} x {b} = ", a * b))
+    return de
+
+for cau, dap_an in tao_de(101):
+    print(cau, dap_an)
+```
+Chạy nhiều lần: kết quả không đổi. Đổi `101` thành `102` để có đề khác.
+
+@mcq
+Vì sao nên gọi `random.seed(ma_de)` khi sinh đề kiểm tra?
++ Để cùng một mã đề luôn sinh ra đúng bộ câu hỏi đó, in lại hay làm đáp án đều khớp
+- Để các số sinh ra lớn hơn
+- Để chương trình chạy nhanh hơn
+- Vì thiếu `seed` thì `random` báo lỗi
+? Không có `seed`, mỗi lần chạy ra một đề khác, đáp án in lần sau sẽ không khớp với đề in lần trước.
+
+@card Xáo trộn phương án trắc nghiệm
+`random.shuffle` đảo thứ tự các phương án. Nhớ ghi lại đáp án đúng **trước** khi xáo để sau đó tìm xem nó nằm ở vị trí nào.
+```run
+import random
+
+cau_hoi = "Số nào là số nguyên tố?"
+phuong_an = ["91", "97", "87", "93"]
+dung = "97"
+
+random.shuffle(phuong_an)
+print(cau_hoi)
+for chu, pa in zip("ABCD", phuong_an):
+    print(f"  {chu}. {pa}")
+print("Đáp án:", "ABCD"[phuong_an.index(dung)])
+```
+`zip` ghép cặp từng chữ cái A, B, C, D với từng phương án. `ds.index(x)` cho vị trí của `x` trong danh sách.
+
+@fill
+Sinh một phép chia hết: chọn thương và số chia trước, rồi nhân lại để có số bị chia.
+```py
+import random
+
+thuong = random.«randint»(2, 12)
+so_chia = random.randint(2, 9)
+so_bi_chia = thuong «*» so_chia
+print(f"{so_bi_chia} : {so_chia} = ")
+```
+bank: choice | + | // | shuffle
+? Mẹo ra đề: muốn phép chia luôn hết thì đi ngược từ kết quả. Chọn thương và số chia rồi nhân lại.
+
+@code
+Viết hàm `tao_de(n)` trả về một **danh sách gồm `n` chuỗi**, mỗi chuỗi là một phép cộng dạng `34 + 58 =` với hai số hạng ngẫu nhiên từ 10 đến 99.
+
+Vì đề là ngẫu nhiên, app chấm bằng cách kiểm tra: đủ `n` câu, đúng dạng, các số nằm trong khoảng cho phép, và các câu không giống hệt nhau.
+```starter
+import random
+
+def tao_de(n):
+    de = []
+    # Lặp n lần, mỗi lần thêm một chuỗi dạng "a + b =" vào de
+
+    return de
+
+for cau in tao_de(5):
+    print(cau)
+```
+```solution
+import random
+
+def tao_de(n):
+    de = []
+    for i in range(n):
+        a = random.randint(10, 99)
+        b = random.randint(10, 99)
+        de.append(f"{a} + {b} =")
+    return de
+
+for cau in tao_de(5):
+    print(cau)
+```
+```post
+de = tao_de(30)
+print("Số câu:", len(de))
+dung_dang = True
+for cau in de:
+    p = str(cau).split()
+    if len(p) != 4 or p[1] != "+" or p[3] != "=":
+        dung_dang = False
+    elif not (p[0].isdigit() and p[2].isdigit() and 10 <= int(p[0]) <= 99 and 10 <= int(p[2]) <= 99):
+        dung_dang = False
+print("Đúng dạng và đúng khoảng:", dung_dang)
+print("Các câu khác nhau:", len(set(de)) > 5)
+print("Đề 0 câu:", tao_de(0))
+```
+hint: Trong vòng `for i in range(n):` sinh `a` và `b` bằng `random.randint(10, 99)`.
+hint: `de.append(f"{a} + {b} =")`
+? Khi kết quả là ngẫu nhiên, ta không so từng chữ được mà kiểm tra **tính chất** của kết quả. Đây cũng là cách người ta kiểm thử các chương trình có yếu tố ngẫu nhiên.
+
+@code
+Viết hàm `tinh(phep)` nhận một chuỗi dạng `12 + 5`, `40 - 15` hoặc `7 x 8` (số, dấu, số, cách nhau bởi dấu cách) và **trả về kết quả** là số nguyên. Hàm này dùng để làm đáp án cho phiếu bài tập.
+```starter
+def tinh(phep):
+    p = phep.split()
+    a = int(p[0])
+    b = int(p[2])
+    dau = p[1]
+    # Tùy theo dau mà trả về tổng, hiệu hoặc tích
+
+print(tinh("12 + 5"))
+```
+```solution
+def tinh(phep):
+    p = phep.split()
+    a = int(p[0])
+    b = int(p[2])
+    dau = p[1]
+    if dau == "+":
+        return a + b
+    elif dau == "-":
+        return a - b
+    else:
+        return a * b
+
+print(tinh("12 + 5"))
+```
+```post
+for phep in ["12 + 5", "40 - 15", "7 x 8", "100 - 100", "25 x 4", "9 + 91"]:
+    print(phep, "=", tinh(phep))
+```
+hint: `if dau == "+":` thì `return a + b`.
+hint: Thêm nhánh `elif dau == "-":` và nhánh `else:` cho phép nhân.
+? Có `tao_de` để ra đề và `tinh` để làm đáp án, bạn đã có đủ hai nửa của một máy tạo phiếu bài tập.
+
+#BAI c8l2 | In bảng điểm thẳng hàng | 9 | Căn cột bằng f-string và chuyện làm tròn điểm.
+
+@card Căn cột trong f-string
+Sau dấu hai chấm trong `{}` ta ghi độ rộng và cách căn lề: `<` căn trái, `>` căn phải, `^` căn giữa.
+```run
+print(f"{'STT':>3} {'Họ tên':<12}{'Điểm':>6}")
+print(f"{1:>3} {'An':<12}{8:>6.1f}")
+print(f"{2:>3} {'Bình':<12}{6.5:>6.1f}")
+print(f"{10:>3} {'Hoàng Nam':<12}{10:>6.1f}")
+```
+| Viết | Ý nghĩa |
+| `{ten:<12}` | căn trái trong 12 ô |
+| `{stt:>3}` | căn phải trong 3 ô |
+| `{diem:>6.1f}` | căn phải trong 6 ô, 1 chữ số thập phân |
+| `{tl:.1%}` | dạng phần trăm, 1 chữ số thập phân |
+
+@predict
+Mỗi dấu chấm dưới đây thay cho một dấu cách.
+```py
+x = f"{'An':<5}|{7.5:>6.2f}|"
+print(x.replace(" ", "."))
+```
+- An|7.50|
+- ...An|7.50..|
+- An...|7.5...|
+? `'An'` căn trái trong 5 ô nên thêm 3 dấu cách phía sau. `7.5` thành `7.50`, căn phải trong 6 ô nên thêm 2 dấu cách phía trước.
+
+@card Cẩn thận khi làm tròn điểm
+Hàm `round` của Python làm tròn số đứng **chính giữa** về phía **số chẵn**, khác với quy tắc "5 thì làm tròn lên" trong sổ điểm.
+```run
+print(round(8.5))
+print(round(7.25, 1))
+print(round(6.5), round(7.5))
+```
+Muốn làm tròn đúng kiểu sổ điểm, dùng thư viện `decimal` với quy tắc `ROUND_HALF_UP`:
+```run
+from decimal import Decimal, ROUND_HALF_UP
+
+def lam_tron(x, mau="0.1"):
+    return float(Decimal(str(x)).quantize(Decimal(mau), rounding=ROUND_HALF_UP))
+
+print(lam_tron(7.25))
+print(lam_tron(8.5, "1"))
+print(lam_tron(6.345, "0.01"))
+```
+!> Đây là cái bẫy có thật khi tính điểm bằng Python. Hãy giữ hàm `lam_tron` này để dùng cho điểm số.
+
+@mcq
+`round(6.5)` trong Python cho kết quả nào?
++ 6, vì số đứng chính giữa được làm tròn về số chẵn gần nhất
+- 7, vì 5 thì làm tròn lên
+- 6.5, vì không đổi
+- Báo lỗi
+? 6.5 đứng chính giữa 6 và 7. Python chọn số chẵn là 6. Tương tự `round(7.5)` cho 8.
+
+@card In cả bảng
+Ghép vòng lặp, `enumerate` và căn cột là in được bảng điểm hoàn chỉnh.
+```run
+lop = [("Trần An", 8.2), ("Lê Bình", 6.4), ("Nguyễn Hoàng Chi", 9.5)]
+
+print(f"{'STT':>3}  {'Họ và tên':<18}{'TB':>5}")
+print("-" * 28)
+for stt, (ten, tb) in enumerate(lop, start=1):
+    print(f"{stt:>3}  {ten:<18}{tb:>5.1f}")
+```
+
+@fill
+In mỗi học sinh trên một dòng: số thứ tự căn phải 2 ô, tên căn trái 10 ô, điểm có 1 chữ số thập phân.
+```py
+lop = [("An", 8), ("Bình", 6.5)]
+for stt, (ten, d) in «enumerate»(lop, start=1):
+    print(f"{stt:«>»2}. {ten:«<»10}{d:«.1f»}")
+```
+bank: range | ^ | .1% | zip
+? `>` căn phải, `<` căn trái, `.1f` là số thập phân với 1 chữ số sau dấu chấm.
+
+@code
+Cho sẵn danh sách tên và điểm trung bình. In bảng điểm theo đúng mẫu: số thứ tự căn phải 2 ô rồi dấu chấm và một dấu cách, tên căn trái 8 ô, điểm căn phải 5 ô với 1 chữ số thập phân, hai dấu cách, rồi xếp loại (`Tốt` từ 8, `Khá` từ 6.5, `Đạt` từ 5, còn lại `Chưa đạt`).
+```out
+ 1. An        8.2  Tốt
+ 2. Bình      6.4  Đạt
+```
+```starter
+lop = [("An", 8.2), ("Bình", 6.4), ("Chi", 9.5), ("Dũng", 4.8), ("Hoa", 7.0)]
+
+def xep_loai(d):
+    if d >= 8:
+        return "Tốt"
+    elif d >= 6.5:
+        return "Khá"
+    elif d >= 5:
+        return "Đạt"
+    return "Chưa đạt"
+
+# In từng dòng của bảng
+
+```
+```solution
+lop = [("An", 8.2), ("Bình", 6.4), ("Chi", 9.5), ("Dũng", 4.8), ("Hoa", 7.0)]
+
+def xep_loai(d):
+    if d >= 8:
+        return "Tốt"
+    elif d >= 6.5:
+        return "Khá"
+    elif d >= 5:
+        return "Đạt"
+    return "Chưa đạt"
+
+for stt, (ten, d) in enumerate(lop, start=1):
+    print(f"{stt:>2}. {ten:<8}{d:>5.1f}  {xep_loai(d)}")
+```
+hint: `for stt, (ten, d) in enumerate(lop, start=1):`
+hint: `print(f"{stt:>2}. {ten:<8}{d:>5.1f}  {xep_loai(d)}")`
+? Khi chấm bài này app so từng dấu cách. In báo cáo thẳng cột là việc tỉ mỉ, nhưng làm một lần rồi dùng mãi.
+
+#BAI c8l3 | Lớp và đối tượng | 10 | Tự tạo kiểu dữ liệu riêng bằng class.
+
+@card Gói dữ liệu và hàm vào một chỗ
+`Fraction`, `date` là những kiểu dữ liệu do người khác tạo ra. Bạn cũng tự tạo được kiểu của mình bằng `class`. Một **lớp** là bản thiết kế, mỗi **đối tượng** là một sản phẩm làm theo bản thiết kế đó.
+```run
+class HocSinh:
+    def __init__(self, ten, diem):
+        self.ten = ten
+        self.diem = diem
+
+    def trung_binh(self):
+        return sum(self.diem) / len(self.diem)
+
+an = HocSinh("An", [8, 7, 9])
+binh = HocSinh("Bình", [6, 9])
+print(an.ten, an.trung_binh())
+print(binh.ten, binh.trung_binh())
+```
+- `__init__` là hàm khởi tạo, tự chạy khi tạo đối tượng mới bằng `HocSinh(...)`.
+- `self` là chính đối tượng đang được nói tới. `self.ten = ten` cất tên vào đối tượng.
+- Hàm viết trong lớp gọi là **phương thức**, gọi bằng dấu chấm: `an.trung_binh()`.
+
+@predict
+```py
+class HinhChuNhat:
+    def __init__(self, dai, rong):
+        self.dai = dai
+        self.rong = rong
+
+    def dien_tich(self):
+        return self.dai * self.rong
+
+h = HinhChuNhat(5, 3)
+h.rong = 4
+print(h.dien_tich())
+```
+- 15
+- 12
+- 9
+? Ban đầu hình là 5 x 3. Sau lệnh `h.rong = 4`, thuộc tính `rong` thành 4, nên diện tích là 5 x 4 = 20.
+
+@mcq
+Trong lớp, tham số `self` dùng để làm gì?
++ Để phương thức truy cập đúng dữ liệu của đối tượng đang gọi nó
+- Để đặt tên cho lớp
+- Là từ khóa thay cho `return`
+- Để nhập dữ liệu từ bàn phím
+? Khi gọi `an.trung_binh()`, Python tự đưa `an` vào tham số `self`. Nhờ vậy `self.diem` là điểm của An chứ không phải của Bình.
+
+@card Dạy đối tượng cách tự giới thiệu
+Phương thức đặc biệt `__str__` quyết định đối tượng hiện ra thế nào khi `print`.
+```run
+class Diem:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}; {self.y})"
+
+    def khoang_cach_den(self, khac):
+        return ((self.x - khac.x) ** 2 + (self.y - khac.y) ** 2) ** 0.5
+
+A = Diem(0, 0)
+B = Diem(3, 4)
+print(A, B)
+print(A.khoang_cach_den(B))
+```
+
+@fill
+Hoàn thành lớp hình tròn có phương thức tính chu vi.
+```py
+«class» HinhTron:
+    def «__init__»(self, r):
+        self.r = r
+
+    def chu_vi(«self»):
+        return 2 * 3.14 * self.r
+
+t = HinhTron(10)
+print(t.chu_vi())
+```
+bank: def | __str__ | r | init
+? Lớp mở bằng `class`, hàm khởi tạo tên là `__init__` với hai dấu gạch dưới mỗi bên, và mọi phương thức đều có tham số đầu là `self`.
+
+@code
+Viết lớp `PhanSo` cho phân số có tử và mẫu là số nguyên dương:
+- `PhanSo(tu, mau)` tạo phân số và **tự rút gọn** ngay khi khởi tạo.
+- Thuộc tính `tu` và `mau` giữ tử và mẫu đã rút gọn.
+- `print` một phân số thì hiện dạng `2/3`.
+- Phương thức `cong(khac)` trả về một `PhanSo` mới là tổng của hai phân số.
+
+Gợi ý: `math.gcd(a, b)` cho ƯCLN.
+```starter
+import math
+
+class PhanSo:
+    def __init__(self, tu, mau):
+        u = math.gcd(tu, mau)
+        self.tu = tu // u
+        self.mau = mau // u
+
+    def __str__(self):
+        # Trả về chuỗi dạng "tử/mẫu"
+        pass
+
+    def cong(self, khac):
+        # Trả về PhanSo mới là tổng của self và khac
+        pass
+
+a = PhanSo(1, 2)
+b = PhanSo(1, 6)
+print(a, b, a.cong(b))
+```
+```solution
+import math
+
+class PhanSo:
+    def __init__(self, tu, mau):
+        u = math.gcd(tu, mau)
+        self.tu = tu // u
+        self.mau = mau // u
+
+    def __str__(self):
+        return f"{self.tu}/{self.mau}"
+
+    def cong(self, khac):
+        return PhanSo(self.tu * khac.mau + khac.tu * self.mau, self.mau * khac.mau)
+
+a = PhanSo(1, 2)
+b = PhanSo(1, 6)
+print(a, b, a.cong(b))
+```
+```post
+p = PhanSo(12, 18)
+print(p.tu, p.mau, p)
+print(PhanSo(1, 2).cong(PhanSo(1, 6)))
+print(PhanSo(3, 4).cong(PhanSo(1, 4)))
+print(PhanSo(2, 5).cong(PhanSo(1, 3)).cong(PhanSo(4, 15)))
+```
+hint: `__str__` trả về `f"{self.tu}/{self.mau}"`.
+hint: Tổng hai phân số: tử mới là `self.tu * khac.mau + khac.tu * self.mau`, mẫu mới là `self.mau * khac.mau`.
+hint: Trả về `PhanSo(tu_moi, mau_moi)`. Hàm khởi tạo sẽ tự rút gọn giúp bạn.
+? Bạn vừa tự làm một phiên bản nhỏ của `Fraction`. Thư viện nào cũng được xây từ những lớp như thế này.
+
+#BAI c8l4 | Mang Python ra máy tính thật | 8 | Cài đặt, chạy tệp .py, cài thư viện, làm việc với Excel và Word.
+
+@card Cài Python trên máy tính
+Trong app này Python chạy ngay trong trình duyệt. Để xử lý tệp Excel, Word thật trên máy, bạn cần cài Python:
+1. Vào [python.org/downloads](https://www.python.org/downloads/) tải bản cài cho Windows hoặc macOS.
+2. Khi cài trên Windows, nhớ tích ô **Add python.exe to PATH**.
+3. Mở Command Prompt hoặc PowerShell, gõ `py --version` (trên macOS là `python3 --version`). Hiện ra số phiên bản là đã cài xong.
+
+Trên Windows, lệnh `py` là trình khởi chạy đi kèm bản cài từ python.org. Nó luôn tìm đúng bản Python đã cài, kể cả khi lệnh `python` không chạy.
+
+@card Viết và chạy một tệp .py
+Chương trình Python là tệp văn bản có đuôi `.py`. Ba chỗ viết phổ biến:
+| Công cụ | Hợp với |
+| **IDLE** | có sẵn khi cài Python, đủ dùng để bắt đầu |
+| **Thonny** | làm riêng cho người mới học, xem được từng bước chạy và giá trị các biến |
+| **VS Code** | chuyên nghiệp, dùng lâu dài, cần cài thêm phần mở rộng Python |
+Chạy tệp từ dòng lệnh:
+```py
+py bai1.py
+```
+Trong IDLE và Thonny chỉ cần bấm phím F5.
+
+@mcq
+Trên Windows, lệnh nào chạy chương trình trong tệp `tinh_diem.py`?
++ `py tinh_diem.py`
+- `run tinh_diem.py`
+- `tinh_diem.py --python`
+- `import tinh_diem.py`
+? Gõ `py` kèm tên tệp. Trên macOS và Linux thì gõ `python3 tinh_diem.py`.
+
+@card Cài thêm thư viện bằng pip
+Ngoài thư viện chuẩn, còn hàng trăm nghìn thư viện do cộng đồng viết, cài bằng công cụ `pip` đi kèm Python:
+```py
+py -m pip install openpyxl python-docx
+```
+| Thư viện | Dùng để |
+| `openpyxl` | đọc và ghi tệp Excel `.xlsx` |
+| `python-docx` | tạo và sửa tệp Word `.docx` |
+| `matplotlib` | vẽ biểu đồ, đồ thị hàm số |
+| `sympy` | tính toán kí hiệu: rút gọn biểu thức, giải phương trình |
+| `pandas` | xử lý bảng dữ liệu lớn |
+> Các thư viện này không có sẵn trong app, bạn hãy thử trên máy tính sau khi cài.
+
+@card Đọc bảng điểm từ Excel
+Đoạn mã mẫu để chạy trên máy tính, sau khi đã cài `openpyxl`:
+```py
+from openpyxl import load_workbook
+
+wb = load_workbook("bang_diem.xlsx")
+ws = wb.active
+
+for hang in ws.iter_rows(min_row=2, values_only=True):
+    ten, tx, gk, ck = hang[:4]
+    tb = (tx + gk * 2 + ck * 3) / 6
+    print(ten, round(tb, 1))
+```
+`min_row=2` bỏ qua hàng tiêu đề. Mỗi `hang` là một bộ chứa giá trị các ô trong hàng đó, đúng kiểu dữ liệu bạn đã học ở chương 6.
+
+@card Tạo phiếu bài tập Word
+Đoạn mã mẫu với `python-docx`, ghép với ý tưởng sinh đề ở bài 1:
+```py
+import random
+from docx import Document
+from docx.shared import Mm
+
+doc = Document()
+trang = doc.sections[0]
+trang.page_width, trang.page_height = Mm(210), Mm(297)
+
+doc.add_heading("Phiếu luyện tập phép nhân", level=1)
+for cau in range(1, 21):
+    a, b = random.randint(2, 9), random.randint(11, 99)
+    doc.add_paragraph(f"Câu {cau}: {a} x {b} = ")
+doc.save("phieu_luyen_tap.docx")
+```
+Hai dòng `page_width`, `page_height` đặt khổ giấy A4, vì mặc định của thư viện là khổ Letter của Mỹ.
+
+@mcq
+Lệnh nào cài thư viện `openpyxl` trên Windows?
++ `py -m pip install openpyxl`
+- `import openpyxl`
+- `py install openpyxl`
+- `pip.openpyxl()`
+? `pip install` là lệnh gõ ở dòng lệnh của máy tính, chạy một lần để cài. Còn `import openpyxl` là lệnh viết trong chương trình Python để dùng thư viện đã cài.
+
+@mcq
+Chương trình báo `ModuleNotFoundError: No module named 'docx'`. Nguyên nhân có khả năng nhất là gì?
++ Thư viện `python-docx` chưa được cài bằng pip
+- Tệp Word bị hỏng
+- Python không hỗ trợ tệp Word
+- Thiếu dấu hai chấm cuối dòng
+? `ModuleNotFoundError` nghĩa là Python không tìm thấy thư viện cần `import`. Chú ý: tên để cài là `python-docx`, còn tên để `import` là `docx`.
+
+#BAI c8l5 | Dự án cuối khóa: sổ điểm lớp học | 15 | Ghép mọi thứ đã học: tệp, danh sách, từ điển, hàm, sắp xếp, in bảng.
+
+@card Đề bài của dự án
+App đã tạo sẵn tệp `lop.csv`. Mỗi dòng gồm tên học sinh, điểm thường xuyên, điểm giữa kì, điểm cuối kì:
+```out
+An,8,7,9
+Bình,6,5,6.5
+Chi,9,10,9.5
+Dũng,5,4,4.5
+Hoa,7,8,6
+Minh,10,9,8
+```
+Bạn sẽ làm ba bước, mỗi bước một hàm:
+1. `doc_lop` đọc tệp thành danh sách các từ điển.
+2. `tong_ket` tính điểm trung bình môn và xếp loại cho từng bạn.
+3. In báo cáo: bảng điểm xếp từ cao xuống thấp và tỉ lệ đạt.
+
+Điểm trung bình môn tính theo hệ số: thường xuyên hệ số 1, giữa kì hệ số 2, cuối kì hệ số 3.
+
+> Chia việc lớn thành các hàm nhỏ, làm xong và chạy thử từng hàm rồi mới ghép lại. Đó là cách làm của mọi dự án phần mềm.
+
+@code Bước 1: đọc tệp
+Viết hàm `doc_lop(ten_tep)` đọc tệp CSV như trên và trả về **danh sách các từ điển**, mỗi từ điển có dạng:
+```py
+{"ten": "An", "tx": 8.0, "gk": 7.0, "ck": 9.0}
+```
+Ba điểm phải là số thập phân (`float`).
+```setup
+with open("lop.csv", "w", encoding="utf-8") as f:
+    f.write("An,8,7,9\nBình,6,5,6.5\nChi,9,10,9.5\nDũng,5,4,4.5\nHoa,7,8,6\nMinh,10,9,8\n")
+```
+```starter
+def doc_lop(ten_tep):
+    lop = []
+    with open(ten_tep, encoding="utf-8") as f:
+        for dong in f:
+            cot = dong.strip().split(",")
+            # Tạo từ điển cho học sinh này rồi thêm vào lop
+
+    return lop
+
+for hs in doc_lop("lop.csv"):
+    print(hs)
+```
+```solution
+def doc_lop(ten_tep):
+    lop = []
+    with open(ten_tep, encoding="utf-8") as f:
+        for dong in f:
+            cot = dong.strip().split(",")
+            hs = {"ten": cot[0], "tx": float(cot[1]), "gk": float(cot[2]), "ck": float(cot[3])}
+            lop.append(hs)
+    return lop
+
+for hs in doc_lop("lop.csv"):
+    print(hs)
+```
+```post
+lop = doc_lop("lop.csv")
+print(len(lop))
+print(lop[0])
+print(lop[-1]["ten"], lop[-1]["tx"] + lop[-1]["gk"] + lop[-1]["ck"])
+print(sorted(lop[2].keys()))
+```
+hint: `hs = {"ten": cot[0], "tx": float(cot[1]), "gk": float(cot[2]), "ck": float(cot[3])}`
+hint: Sau đó `lop.append(hs)`. Chú ý thụt lề: hai dòng này nằm trong vòng `for`.
+? Từ một tệp văn bản, bạn đã có dữ liệu có cấu trúc: mỗi học sinh là một từ điển, cả lớp là một danh sách.
+
+@code Bước 2: tính điểm và xếp loại
+Viết hàm `tong_ket(lop)` nhận danh sách ở bước 1 và thêm cho **mỗi học sinh** hai mục:
+- `"tb"`: điểm trung bình môn `(tx + gk x 2 + ck x 3) : 6`, làm tròn 1 chữ số thập phân bằng `round`.
+- `"loai"`: `Tốt` nếu `tb` từ 8, `Khá` từ 6.5, `Đạt` từ 5, còn lại `Chưa đạt`.
+
+Hàm trả về chính danh sách `lop`. Hàm `doc_lop` đã có sẵn.
+```setup
+with open("lop.csv", "w", encoding="utf-8") as f:
+    f.write("An,8,7,9\nBình,6,5,6.5\nChi,9,10,9.5\nDũng,5,4,4.5\nHoa,7,8,6\nMinh,10,9,8\n")
+```
+```starter
+def doc_lop(ten_tep):
+    lop = []
+    with open(ten_tep, encoding="utf-8") as f:
+        for dong in f:
+            cot = dong.strip().split(",")
+            lop.append({"ten": cot[0], "tx": float(cot[1]), "gk": float(cot[2]), "ck": float(cot[3])})
+    return lop
+
+def tong_ket(lop):
+    for hs in lop:
+        # Tính hs["tb"] rồi đặt hs["loai"]
+        pass
+    return lop
+
+for hs in tong_ket(doc_lop("lop.csv")):
+    print(hs["ten"], hs.get("tb"), hs.get("loai"))
+```
+```solution
+def doc_lop(ten_tep):
+    lop = []
+    with open(ten_tep, encoding="utf-8") as f:
+        for dong in f:
+            cot = dong.strip().split(",")
+            lop.append({"ten": cot[0], "tx": float(cot[1]), "gk": float(cot[2]), "ck": float(cot[3])})
+    return lop
+
+def tong_ket(lop):
+    for hs in lop:
+        hs["tb"] = round((hs["tx"] + hs["gk"] * 2 + hs["ck"] * 3) / 6, 1)
+        if hs["tb"] >= 8:
+            hs["loai"] = "Tốt"
+        elif hs["tb"] >= 6.5:
+            hs["loai"] = "Khá"
+        elif hs["tb"] >= 5:
+            hs["loai"] = "Đạt"
+        else:
+            hs["loai"] = "Chưa đạt"
+    return lop
+
+for hs in tong_ket(doc_lop("lop.csv")):
+    print(hs["ten"], hs.get("tb"), hs.get("loai"))
+```
+```post
+for hs in tong_ket(doc_lop("lop.csv")):
+    print(hs["ten"], hs["tb"], hs["loai"])
+thu = tong_ket([{"ten": "X", "tx": 8, "gk": 8, "ck": 8}, {"ten": "Y", "tx": 6.5, "gk": 6.5, "ck": 6.5}, {"ten": "Z", "tx": 5, "gk": 5, "ck": 5}])
+print([hs["loai"] for hs in thu])
+```
+hint: `hs["tb"] = round((hs["tx"] + hs["gk"] * 2 + hs["ck"] * 3) / 6, 1)`
+hint: Sau đó là các nhánh `if hs["tb"] >= 8:`, `elif`, `else` để gán `hs["loai"]`.
+? Thêm cột tính toán vào bảng dữ liệu. App chấm cả các điểm nằm đúng ranh giới 8, 6.5 và 5.
+
+@code Bước 3: in báo cáo
+Hai hàm `doc_lop` và `tong_ket` đã có sẵn. Hãy in báo cáo theo đúng mẫu dưới đây: học sinh xếp theo điểm trung bình **giảm dần**; mỗi dòng gồm số thứ tự căn phải 2 ô, dấu chấm và một dấu cách, tên căn trái 6 ô, điểm căn phải 5 ô với 1 chữ số thập phân, hai dấu cách rồi xếp loại. Dòng cuối là tỉ lệ học sinh có `tb` từ 5 trở lên.
+```out
+ 1. Chi     9.6  Tốt
+ 2. Minh    8.7  Tốt
+```
+và dòng cuối cùng:
+```out
+Tỉ lệ đạt: 83.3%
+```
+```setup
+with open("lop.csv", "w", encoding="utf-8") as f:
+    f.write("An,8,7,9\nBình,6,5,6.5\nChi,9,10,9.5\nDũng,5,4,4.5\nHoa,7,8,6\nMinh,10,9,8\n")
+```
+```starter
+def doc_lop(ten_tep):
+    lop = []
+    with open(ten_tep, encoding="utf-8") as f:
+        for dong in f:
+            cot = dong.strip().split(",")
+            lop.append({"ten": cot[0], "tx": float(cot[1]), "gk": float(cot[2]), "ck": float(cot[3])})
+    return lop
+
+def tong_ket(lop):
+    for hs in lop:
+        hs["tb"] = round((hs["tx"] + hs["gk"] * 2 + hs["ck"] * 3) / 6, 1)
+        if hs["tb"] >= 8:
+            hs["loai"] = "Tốt"
+        elif hs["tb"] >= 6.5:
+            hs["loai"] = "Khá"
+        elif hs["tb"] >= 5:
+            hs["loai"] = "Đạt"
+        else:
+            hs["loai"] = "Chưa đạt"
+    return lop
+
+lop = tong_ket(doc_lop("lop.csv"))
+# Sắp xếp theo tb giảm dần, in từng dòng, rồi in tỉ lệ đạt
+
+```
+```solution
+def doc_lop(ten_tep):
+    lop = []
+    with open(ten_tep, encoding="utf-8") as f:
+        for dong in f:
+            cot = dong.strip().split(",")
+            lop.append({"ten": cot[0], "tx": float(cot[1]), "gk": float(cot[2]), "ck": float(cot[3])})
+    return lop
+
+def tong_ket(lop):
+    for hs in lop:
+        hs["tb"] = round((hs["tx"] + hs["gk"] * 2 + hs["ck"] * 3) / 6, 1)
+        if hs["tb"] >= 8:
+            hs["loai"] = "Tốt"
+        elif hs["tb"] >= 6.5:
+            hs["loai"] = "Khá"
+        elif hs["tb"] >= 5:
+            hs["loai"] = "Đạt"
+        else:
+            hs["loai"] = "Chưa đạt"
+    return lop
+
+lop = tong_ket(doc_lop("lop.csv"))
+
+def lay_tb(hs):
+    return hs["tb"]
+
+xep = sorted(lop, key=lay_tb, reverse=True)
+for stt, hs in enumerate(xep, start=1):
+    print(f"{stt:>2}. {hs['ten']:<6}{hs['tb']:>5.1f}  {hs['loai']}")
+dat = len([hs for hs in lop if hs["tb"] >= 5])
+print(f"Tỉ lệ đạt: {dat / len(lop):.1%}")
+```
+hint: Sắp xếp: viết hàm `lay_tb(hs)` trả về `hs["tb"]`, rồi `xep = sorted(lop, key=lay_tb, reverse=True)`.
+hint: Mỗi dòng: `print(f"{stt:>2}. {hs['ten']:<6}{hs['tb']:>5.1f}  {hs['loai']}")` trong vòng `for stt, hs in enumerate(xep, start=1):`.
+hint: Đếm số bạn đạt: `dat = len([hs for hs in lop if hs["tb"] >= 5])`.
+hint: Dòng cuối: `print(f"Tỉ lệ đạt: {dat / len(lop):.1%}")`
+? Chúc mừng! Bạn vừa viết trọn một chương trình xử lý sổ điểm: đọc tệp, tính toán, xếp loại, sắp xếp và in báo cáo.
+
+@card Bạn đã đi hết khóa học
+Từ dòng `print` đầu tiên, bạn đã đi qua biến, điều kiện, vòng lặp, danh sách, hàm, từ điển, tệp, thư viện và lớp. Đó là toàn bộ nền tảng của Python.
+
+Việc nên làm tiếp:
+- **Ôn tập mỗi ngày** ở mục Ôn tập. App nhắc lại các bài cũ theo lịch giãn cách để bạn nhớ lâu.
+- **Tự làm một việc thật** của mình bằng Python: tính điểm một lớp, sinh một phiếu bài tập, thống kê một bài kiểm tra. Làm việc thật là cách học nhanh nhất.
+- **Cài Python lên máy tính** theo bài trước, rồi thử `openpyxl` với một tệp Excel của bạn.
+- Xem mục **Tư liệu chọn lọc** để chọn một khóa học hoặc cuốn sách đi tiếp.
+
+> Đừng học thêm quá nhiều lý thuyết trước khi bắt tay làm. Hãy chọn một việc nhỏ, làm cho xong, rồi chọn việc tiếp theo.

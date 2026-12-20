@@ -1,0 +1,577 @@
+#CHUONG c5 | Hàm | Đóng gói một việc thành hàm để dùng lại: tham số, return, giá trị mặc định và phạm vi của biến.
+
+#BAI c5l1 | Tự viết hàm đầu tiên | 8 | def, tham số và cách gọi hàm.
+
+@card Hàm là gì
+Bạn đã dùng nhiều hàm có sẵn: `print`, `len`, `max`. **Hàm** là một đoạn chương trình được đặt tên, cần lúc nào thì gọi tên ra dùng. Bạn tự tạo hàm bằng từ khóa `def`.
+```run
+def chao():
+    print("Xin chào cả lớp!")
+    print("Mời các em ngồi.")
+
+chao()
+chao()
+```
+Phần `def` chỉ là **định nghĩa**: Python ghi nhớ hàm nhưng chưa chạy gì. Hàm chỉ chạy khi được **gọi** bằng tên kèm cặp ngoặc tròn: `chao()`.
+
+@card Tham số
+Tham số là biến đặt trong ngoặc ở dòng `def`. Mỗi lần gọi, ta đưa vào một giá trị khác nhau, hàm làm cùng một việc với dữ liệu khác nhau.
+```run
+def chao(ten):
+    print(f"Xin chào {ten}!")
+
+chao("An")
+chao("Bình")
+```
+Hàm có thể có nhiều tham số, cách nhau bởi dấu phẩy. Giá trị được đưa vào theo đúng thứ tự.
+```run
+def chu_vi_hcn(dai, rong):
+    print("Chu vi:", (dai + rong) * 2)
+
+chu_vi_hcn(5, 3)
+chu_vi_hcn(10, 4.5)
+```
+
+@predict
+```py
+def nhan_doi(x):
+    print(x * 2)
+
+nhan_doi(4)
+nhan_doi("ha")
+```
+- 8\nha2
+- 8\nBáo lỗi
+- 44\nhaha
+? Lần đầu `x` là số 4 nên in 8. Lần sau `x` là chuỗi `"ha"`, nhân chuỗi với 2 là lặp lại hai lần.
+
+@mcq
+Chạy đoạn mã sau thì màn hình hiện gì?
+```py
+def thong_bao():
+    print("Đã nộp bài")
+```
++ Không hiện gì, vì hàm mới được định nghĩa chứ chưa được gọi
+- Đã nộp bài
+- thong_bao
+- Báo lỗi vì thiếu tham số
+? Muốn hàm chạy phải gọi nó: `thong_bao()`. Quên gọi hàm là lỗi thường gặp của người mới viết hàm.
+
+@parsons
+Xếp thành chương trình có hàm in diện tích hình tròn, rồi gọi hàm với bán kính 2.
+```py
+def dien_tich_tron(r):
+    s = 3.14 * r * r
+    print("Diện tích:", s)
+
+dien_tich_tron(2)
+```
+extra: def dien_tich_tron(r)
+? Dòng `def` kết thúc bằng dấu hai chấm, thân hàm thụt vào, còn lời gọi hàm nằm sát lề và đứng sau phần định nghĩa.
+
+@fill
+Viết hàm in ra một dòng kẻ gồm `n` dấu gạch, rồi gọi hàm để kẻ 20 dấu.
+```py
+«def» ke_dong(«n»):
+    print("-" * n)
+
+«ke_dong»(20)
+```
+bank: for | print | 20
+? Định nghĩa bằng `def`, tham số `n` nằm trong ngoặc, gọi hàm bằng tên kèm giá trị cho tham số.
+
+@code
+Viết hàm `xep_loai(diem)` **in ra** xếp loại của một điểm số: từ 8 trở lên là `Tốt`, từ 6.5 là `Khá`, từ 5 là `Đạt`, còn lại là `Chưa đạt`.
+
+Bạn chỉ cần viết hàm. Muốn chạy thử thì tự thêm lời gọi như `xep_loai(7)` ở cuối.
+```starter
+def xep_loai(diem):
+    # Viết các nhánh if, elif, else ở đây
+    pass
+
+xep_loai(7)
+```
+```solution
+def xep_loai(diem):
+    if diem >= 8:
+        print("Tốt")
+    elif diem >= 6.5:
+        print("Khá")
+    elif diem >= 5:
+        print("Đạt")
+    else:
+        print("Chưa đạt")
+
+xep_loai(7)
+```
+```post
+for d in [9, 8, 7, 6.5, 5, 3]:
+    xep_loai(d)
+```
+hint: Thân hàm giống hệt bài xếp loại ở chương 2, chỉ khác là thụt vào trong `def`.
+hint: Xóa chữ `pass` đi. `pass` là lệnh "không làm gì", dùng tạm để giữ chỗ.
+? Viết một lần, gọi bao nhiêu lần cũng được. App vừa gọi hàm của bạn với 6 điểm số khác nhau để chấm.
+
+#BAI c5l2 | Trả về kết quả với return | 9 | Khác biệt giữa in ra và trả về.
+
+@card return: đưa kết quả ra ngoài
+Hàm `len("abc")` không in gì cả, nó **trả về** số 3 để ta dùng tiếp. Hàm tự viết làm được như vậy nhờ `return`.
+```run
+def dien_tich_hcn(dai, rong):
+    return dai * rong
+
+s = dien_tich_hcn(5, 3)
+print(s)
+print(dien_tich_hcn(2, 4) + dien_tich_hcn(1, 1))
+```
+Lời gọi hàm được **thay bằng giá trị trả về**, nên có thể gán vào biến hoặc đưa vào phép tính.
+
+@card In ra khác với trả về
+| | `print(x)` | `return x` |
+| Tác dụng | hiện `x` lên màn hình cho người xem | đưa `x` về nơi gọi hàm để dùng tiếp |
+| Hàm chạy tiếp không | có | không, hàm kết thúc ngay |
+Hàm không có `return` sẽ trả về giá trị đặc biệt `None` (không có gì).
+```run
+def tong_in(a, b):
+    print(a + b)
+
+def tong_tra(a, b):
+    return a + b
+
+x = tong_in(2, 3)
+y = tong_tra(2, 3)
+print("x =", x)
+print("y =", y)
+```
+
+@predict
+```py
+def binh_phuong(n):
+    return n * n
+
+print(binh_phuong(3) + binh_phuong(4))
+```
+- 9\n16
+- 7
+- 49
+? Hai lời gọi trả về 9 và 16, cộng lại là 25.
+
+@predict
+```py
+def f(x):
+    return x + 1
+    print("xong")
+
+print(f(5))
+```
+- 6\nxong
+- xong\n6
+- xong
+? Gặp `return` là hàm kết thúc ngay. Dòng `print("xong")` đứng sau nên không bao giờ chạy.
+
+@mcq
+Hàm nào dùng được trong biểu thức `tong = gia(3) + gia(5)`?
++ Hàm có `return so_luong * 12000`
+- Hàm có `print(so_luong * 12000)`
+- Cả hai hàm đều dùng được
+- Không hàm nào dùng được
+? Hàm chỉ `print` sẽ trả về `None`, và `None + None` báo lỗi `TypeError`. Muốn tính tiếp với kết quả thì hàm phải `return`.
+
+@card Hàm trả về đúng sai
+Hàm trả về `True` hoặc `False` rất tiện để đặt trong `if`. Nên đặt tên như một câu hỏi.
+```run
+def la_so_chan(n):
+    return n % 2 == 0
+
+if la_so_chan(10):
+    print("10 là số chẵn")
+print(la_so_chan(7))
+```
+
+@fill
+Viết hàm tính điểm trung bình môn: hệ số 1 cho thường xuyên, hệ số 2 cho giữa kì, hệ số 3 cho cuối kì.
+```py
+def diem_tb(tx, gk, ck):
+    tong = tx + gk * 2 + ck * 3
+    «return» tong / «6»
+
+print(round(«diem_tb»(8, 7, 9), 1))
+```
+bank: print | 3 | def
+? Tổng hệ số là 1 + 2 + 3 = 6. Hàm trả về kết quả, còn việc làm tròn và in ra để nơi gọi quyết định.
+
+@code
+Viết hàm `la_nam_nhuan(nam)` **trả về** `True` nếu `nam` là năm nhuận, ngược lại trả về `False`.
+
+Nhắc lại: năm nhuận chia hết cho 4 nhưng không chia hết cho 100, hoặc chia hết cho 400.
+```starter
+def la_nam_nhuan(nam):
+    # Dùng return để trả về True hoặc False
+    pass
+
+print(la_nam_nhuan(2028))
+```
+```solution
+def la_nam_nhuan(nam):
+    return (nam % 4 == 0 and nam % 100 != 0) or nam % 400 == 0
+
+print(la_nam_nhuan(2028))
+```
+```post
+for nam in [2024, 2026, 2028, 1900, 2000, 2100]:
+    print(nam, la_nam_nhuan(nam))
+```
+hint: Kết quả của một phép so sánh đã là `True` hoặc `False`, có thể `return` trực tiếp.
+hint: `return (nam % 4 == 0 and nam % 100 != 0) or nam % 400 == 0`
+? Hàm phải `return` chứ không `print`: app gọi hàm rồi tự in kết quả để chấm. Nếu hàm chỉ in, app sẽ nhận về `None`.
+
+#BAI c5l3 | Giá trị mặc định và nhiều kết quả | 8 | Tham số mặc định, gọi hàm theo tên, trả về nhiều giá trị.
+
+@card Tham số có giá trị mặc định
+Gán sẵn giá trị cho tham số ở dòng `def`. Khi gọi hàm mà không đưa giá trị đó vào, Python dùng giá trị mặc định.
+```run
+def lam_tron_diem(diem, so_le=1):
+    return round(diem, so_le)
+
+print(lam_tron_diem(7.256))
+print(lam_tron_diem(7.256, 2))
+```
+!> Tham số có giá trị mặc định phải đứng **sau** các tham số không có giá trị mặc định.
+
+@card Gọi hàm theo tên tham số
+Khi hàm có nhiều tham số, ghi rõ tên lúc gọi giúp mã dễ đọc và không sợ nhầm thứ tự.
+```run
+def hoc_phi(so_buoi, gia=50, giam=0):
+    return so_buoi * gia - giam
+
+print(hoc_phi(12))
+print(hoc_phi(12, giam=100))
+print(hoc_phi(so_buoi=8, gia=60))
+```
+Bạn đã gặp cách này rồi: `print(x, end=" ")` và `sorted(ds, reverse=True)`.
+
+@predict
+```py
+def luy_thua(a, n=2):
+    return a ** n
+
+print(luy_thua(5), luy_thua(2, 3))
+```
+- 10 6
+- 25 6
+- 25 9
+? `luy_thua(5)` dùng `n = 2` mặc định nên được 25. `luy_thua(2, 3)` là 2 mũ 3 bằng 8.
+
+@card Trả về nhiều giá trị
+Viết nhiều giá trị sau `return`, cách nhau bởi dấu phẩy. Nơi gọi hứng bằng bấy nhiêu biến.
+```run
+def chia_co_du(a, b):
+    return a // b, a % b
+
+thuong, du = chia_co_du(47, 5)
+print("Thương:", thuong)
+print("Dư:", du)
+```
+
+@predict
+```py
+def nho_lon(a, b):
+    if a < b:
+        return a, b
+    return b, a
+
+x, y = nho_lon(9, 4)
+print(x, y)
+```
+- 9 4
+- 4\n9
+- (4, 9)
+? 9 không nhỏ hơn 4 nên chạy `return b, a`, tức là trả về 4 và 9. Hai giá trị được gán lần lượt cho `x` và `y`.
+
+@fill
+Hàm trả về cả chu vi và diện tích của hình chữ nhật. Nếu không cho chiều rộng thì coi như hình vuông cạnh `dai`.
+```py
+def hcn(dai, rong=«None»):
+    if rong is None:
+        rong = dai
+    return (dai + rong) * 2«,» dai * rong
+
+cv, dt = hcn(4)
+print(cv, dt)
+```
+bank: 0 | ; | and
+? `None` hay được dùng làm giá trị mặc định với nghĩa "chưa cho". Hai kết quả sau `return` cách nhau bởi dấu phẩy.
+
+@code
+Viết hàm `thong_ke(ds)` nhận một danh sách số và **trả về ba giá trị** theo thứ tự: số nhỏ nhất, số lớn nhất, trung bình cộng làm tròn 2 chữ số thập phân.
+```starter
+def thong_ke(ds):
+    # Trả về ba giá trị, cách nhau bởi dấu phẩy
+    pass
+
+print(thong_ke([8, 6.5, 9]))
+```
+```solution
+def thong_ke(ds):
+    return min(ds), max(ds), round(sum(ds) / len(ds), 2)
+
+print(thong_ke([8, 6.5, 9]))
+```
+```post
+nho, lon, tb = thong_ke([8, 6.5, 9, 4, 10])
+print(nho, lon, tb)
+nho, lon, tb = thong_ke([7])
+print(nho, lon, tb)
+nho, lon, tb = thong_ke([1, 2, 2])
+print(nho, lon, tb)
+```
+hint: Dùng `min(ds)`, `max(ds)` và `sum(ds) / len(ds)`.
+hint: `return min(ds), max(ds), round(sum(ds) / len(ds), 2)`
+? Một lời gọi hàm cho ngay ba số liệu. Khi in thử `thong_ke(...)` bạn thấy cặp ngoặc tròn: Python gói ba giá trị thành một **bộ** (tuple), sẽ học ở chương sau.
+
+#BAI c5l4 | Phạm vi của biến | 7 | Biến trong hàm và biến ngoài hàm.
+
+@card Biến cục bộ
+Biến tạo ra **trong** hàm chỉ tồn tại trong lúc hàm chạy, gọi là biến cục bộ. Ra khỏi hàm là biến mất.
+```run err
+def tinh():
+    ket_qua = 6 * 7
+    print("Trong hàm:", ket_qua)
+
+tinh()
+print(ket_qua)
+```
+Dòng cuối báo `NameError` vì bên ngoài hàm không có biến nào tên `ket_qua`. Muốn đưa giá trị ra ngoài, hãy dùng `return`.
+
+@card Hàm đọc được biến bên ngoài
+Biến tạo ở ngoài mọi hàm gọi là biến toàn cục. Hàm **đọc** được biến toàn cục.
+```run
+he_so = 2
+
+def nhan(x):
+    return x * he_so
+
+print(nhan(10))
+```
+Nhưng nếu trong hàm có lệnh **gán** cho một tên, Python tạo ra biến cục bộ mới trùng tên, biến bên ngoài không hề thay đổi.
+```run
+dem = 0
+
+def tang():
+    dem = 100
+    print("Trong hàm:", dem)
+
+tang()
+print("Ngoài hàm:", dem)
+```
+
+@predict
+```py
+x = 5
+
+def doi():
+    x = 99
+
+doi()
+print(x)
+```
+- 99
+- Báo lỗi
+- None
+? Lệnh `x = 99` tạo ra một biến `x` cục bộ, mất đi khi hàm kết thúc. Biến `x` bên ngoài vẫn là 5.
+
+@mcq
+Cách nào tốt nhất để hàm làm thay đổi một biến bên ngoài?
++ Cho hàm `return` giá trị mới, rồi gán lại ở nơi gọi: `diem = cong_diem(diem)`
+- Đặt tên biến trong hàm trùng với biến ngoài
+- Viết lại hàm nhiều lần cho mỗi biến
+- Không có cách nào
+? Hàm nhận dữ liệu qua tham số và trả kết quả qua `return`. Viết như vậy thì nhìn vào lời gọi là biết ngay hàm lấy gì và cho ra gì.
+
+@predict
+```py
+def cong_diem(d):
+    d = d + 1
+    return d
+
+diem = 7
+cong_diem(diem)
+print(diem)
+```
+- 8
+- None
+- Báo lỗi
+? Hàm có trả về 8, nhưng nơi gọi không hứng lấy kết quả. Biến `diem` vẫn là 7. Phải viết `diem = cong_diem(diem)`.
+
+@fix
+Hàm dưới đây định cộng điểm thưởng nhưng chương trình báo lỗi. Hãy sửa để chương trình in ra `8.5`, bằng cách cho hàm trả về kết quả và hứng kết quả ở nơi gọi.
+```starter
+def cong_thuong(diem):
+    moi = diem + 0.5
+
+cong_thuong(8)
+print(moi)
+```
+```solution
+def cong_thuong(diem):
+    moi = diem + 0.5
+    return moi
+
+moi = cong_thuong(8)
+print(moi)
+```
+```post
+print(cong_thuong(8))
+print(cong_thuong(9.5))
+```
+hint: Thêm `return moi` vào cuối hàm.
+hint: Ở nơi gọi, hứng kết quả: `moi = cong_thuong(8)`.
+? Biến `moi` trong hàm là biến cục bộ, bên ngoài không nhìn thấy. `return` là cánh cửa duy nhất để đưa giá trị ra.
+
+#BAI c5l5 | Thực hành: bộ công cụ Số học | 12 | Viết các hàm ƯCLN, BCNN, rút gọn phân số, kiểm tra số nguyên tố.
+
+@card Hàm gọi hàm
+Hàm này có thể gọi hàm khác. Ta xây những hàm nhỏ trước, rồi dùng chúng để viết hàm lớn hơn, như cách chứng minh dùng lại các bổ đề.
+```run
+def ucln(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def bcnn(a, b):
+    return a * b // ucln(a, b)
+
+print(ucln(48, 36))
+print(bcnn(4, 6))
+```
+Hàm `bcnn` dựa vào công thức quen thuộc: tích hai số bằng tích của ƯCLN và BCNN.
+
+@code
+Viết hàm `ucln(a, b)` trả về ước chung lớn nhất của hai số nguyên dương, dùng thuật toán Euclid đã học ở chương 3.
+```starter
+def ucln(a, b):
+    # Chừng nào b khác 0: thay (a, b) bằng (b, a % b)
+    pass
+
+print(ucln(48, 36))
+```
+```solution
+def ucln(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(ucln(48, 36))
+```
+```post
+print(ucln(48, 36), ucln(17, 5), ucln(100, 75), ucln(9, 9), ucln(7, 21))
+```
+ban: import :: Bài này mình tự viết, chưa dùng thư viện có sẵn nhé.
+hint: `while b != 0:` rồi `a, b = b, a % b`.
+hint: Sau vòng lặp, `return a`.
+? Đây là thuật toán ở chương 3, giờ được gói trong một hàm có tên. Từ nay cần ƯCLN ở đâu chỉ việc gọi `ucln`.
+
+@code
+Viết hàm `rut_gon(tu, mau)` trả về **hai giá trị**: tử và mẫu của phân số sau khi rút gọn về tối giản. Cho biết `tu` và `mau` là các số nguyên dương.
+
+Hàm `ucln` đã được viết sẵn cho bạn dùng. Ví dụ `rut_gon(12, 18)` trả về `2, 3`.
+```starter
+def ucln(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def rut_gon(tu, mau):
+    # Chia cả tử và mẫu cho ƯCLN của chúng
+    pass
+
+print(rut_gon(12, 18))
+```
+```solution
+def ucln(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def rut_gon(tu, mau):
+    u = ucln(tu, mau)
+    return tu // u, mau // u
+
+print(rut_gon(12, 18))
+```
+```post
+for t, m in [(12, 18), (7, 5), (100, 25), (9, 9), (35, 49)]:
+    a, b = rut_gon(t, m)
+    print(f"{t}/{m} = {a}/{b}")
+```
+hint: Tính `u = ucln(tu, mau)` trước.
+hint: Dùng phép chia lấy phần nguyên: `return tu // u, mau // u`.
+? Dùng `//` chứ không dùng `/`, vì `/` luôn cho số thập phân như `2.0`. Tử và mẫu của phân số phải là số nguyên.
+
+@card Kiểm tra số nguyên tố nhanh hơn
+Nếu `n` có ước khác 1 và chính nó thì nó có một ước không vượt quá căn bậc hai của `n`. Vì vậy chỉ cần thử các số `d` mà `d * d <= n`.
+```run
+def la_nguyen_to(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+print(la_nguyen_to(97), la_nguyen_to(91))
+```
+Ở đây `return` còn có tác dụng thoát sớm: gặp một ước là trả về `False` ngay, không cần biến cờ và `break` nữa.
+
+@code Thử thách cuối chương
+Viết hàm `cac_so_nguyen_to(n)` trả về **danh sách** các số nguyên tố không vượt quá `n`, theo thứ tự tăng dần. Hàm `la_nguyen_to` đã có sẵn.
+
+Ví dụ `cac_so_nguyen_to(20)` trả về `[2, 3, 5, 7, 11, 13, 17, 19]`.
+```starter
+def la_nguyen_to(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+def cac_so_nguyen_to(n):
+    # Trả về danh sách các số nguyên tố từ 2 đến n
+    pass
+
+print(cac_so_nguyen_to(20))
+```
+```solution
+def la_nguyen_to(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+def cac_so_nguyen_to(n):
+    kq = []
+    for k in range(2, n + 1):
+        if la_nguyen_to(k):
+            kq.append(k)
+    return kq
+
+print(cac_so_nguyen_to(20))
+```
+```post
+print(cac_so_nguyen_to(20))
+print(cac_so_nguyen_to(1))
+print(cac_so_nguyen_to(2))
+print(len(cac_so_nguyen_to(1000)))
+```
+hint: Tạo `kq = []`, duyệt `k` từ 2 đến `n`, số nào `la_nguyen_to(k)` thì `kq.append(k)`.
+hint: Viết gọn cũng được: `return [k for k in range(2, n + 1) if la_nguyen_to(k)]`
+? Có 168 số nguyên tố không vượt quá 1000. Bạn đã có một bộ công cụ Số học tự viết: `ucln`, `rut_gon`, `la_nguyen_to`, `cac_so_nguyen_to`.

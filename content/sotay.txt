@@ -1,0 +1,368 @@
+## In ra và nhập vào
+```run
+print("Xin chào")
+print("Tổng:", 2 + 3)
+print("a", "b", "c", sep="-")
+print("Không xuống dòng", end=" ")
+print("nên nối tiếp")
+```
+`input` luôn trả về **chuỗi**. Cần số thì đổi kiểu:
+```py
+ten = input("Tên: ")
+tuoi = int(input("Tuổi: "))
+diem = float(input("Điểm: "))
+```
+Nhập nhiều số trên một dòng:
+```py
+so = [int(x) for x in input().split()]
+a, b = [float(x) for x in input().split()]
+```
+
+## Biến và kiểu dữ liệu
+| Kiểu | Ví dụ | Ghi chú |
+| `int` | `42`, `-7` | số nguyên, lớn bao nhiêu cũng được |
+| `float` | `3.14`, `2.0` | số thập phân, dùng dấu chấm |
+| `str` | `"Toán 6"` | chuỗi ký tự |
+| `bool` | `True`, `False` | đúng, sai |
+| `list` | `[1, 2, 3]` | danh sách, sửa được |
+| `tuple` | `(3, 4)` | bộ, không sửa được |
+| `dict` | `{"An": 8}` | từ điển: khóa và giá trị |
+| `set` | `{1, 2, 3}` | tập hợp, không trùng |
+```run
+x = 7
+print(type(x), type(7.0), type("7"))
+print(int("12") + 1, float("2.5") * 2, str(12) + "3")
+print(int(7.9), round(7.5), round(3.14159, 2))
+```
+Tên biến: chữ thường, nối bằng gạch dưới (`diem_toan`), không bắt đầu bằng số, không trùng từ khóa.
+
+## Phép tính
+| Phép | Ý nghĩa | Ví dụ | Kết quả |
+| `+ - *` | cộng, trừ, nhân | `3 * 4` | `12` |
+| `/` | chia, luôn ra số thập phân | `7 / 2` | `3.5` |
+| `//` | chia lấy phần nguyên | `7 // 2` | `3` |
+| `%` | chia lấy dư | `7 % 2` | `1` |
+| `**` | lũy thừa | `2 ** 10` | `1024` |
+```run
+print(7 / 2, 7 // 2, 7 % 2, 2 ** 10)
+print(16 ** 0.5)
+print(abs(-5), max(3, 9, 4), min(3, 9, 4))
+x = 10
+x += 5
+x *= 2
+print(x)
+```
+Thứ tự: ngoặc, lũy thừa, nhân chia, cộng trừ. Số chẵn: `n % 2 == 0`. Chữ số cuối: `n % 10`. Bỏ chữ số cuối: `n // 10`.
+
+## Chuỗi và f-string
+```run
+ten = "Nguyễn Văn An"
+print(len(ten), ten[0], ten[-2:], ten[::-1])
+print(ten.upper(), ten.lower())
+print(ten.split())
+print("-".join(["a", "b", "c"]))
+print("  thừa cách  ".strip())
+print("Toán 6".replace("6", "7"))
+print("an" in "lan", "lan".count("a"), "lan".startswith("l"))
+```
+f-string: đặt chữ `f` trước dấu nháy, biến và biểu thức nằm trong `{}`.
+```run
+ten, diem = "An", 8.456
+print(f"{ten} được {diem} điểm")
+print(f"{diem:.1f}")
+print(f"{0.8567:.1%}")
+print(f"{ten:<8}|{diem:>8.2f}|{'giữa':^8}|")
+print(f"{1234567:,}")
+```
+| Định dạng | Ý nghĩa |
+| `:.2f` | 2 chữ số thập phân |
+| `:.1%` | phần trăm, 1 chữ số thập phân |
+| `:<10` `:>10` `:^10` | căn trái, phải, giữa trong 10 ô |
+| `:,` | ngăn cách hàng nghìn |
+| `:03d` | số nguyên đủ 3 chữ số, thêm số 0 phía trước |
+
+## So sánh và điều kiện
+| Phép | Ý nghĩa |
+| `==` `!=` | bằng, khác |
+| `<` `>` `<=` `>=` | nhỏ hơn, lớn hơn, không lớn hơn, không nhỏ hơn |
+| `and` `or` `not` | và, hoặc, phủ định |
+| `in` | có nằm trong không |
+```run
+diem = 7.2
+if diem >= 8:
+    print("Tốt")
+elif diem >= 6.5:
+    print("Khá")
+elif diem >= 5:
+    print("Đạt")
+else:
+    print("Chưa đạt")
+
+print(5 <= diem < 8)
+print("Đạt" if diem >= 5 else "Chưa đạt")
+```
+Nhớ: `=` là gán, `==` là so sánh. Cuối dòng `if`, `elif`, `else` có dấu hai chấm. Khối lệnh bên trong thụt vào 4 dấu cách.
+
+## Vòng lặp
+```run
+for i in range(5):
+    print(i, end=" ")
+print()
+for i in range(1, 11, 3):
+    print(i, end=" ")
+print()
+for i in range(5, 0, -1):
+    print(i, end=" ")
+print()
+
+n = 1
+while n < 50:
+    n *= 2
+print(n)
+```
+| Viết | Dãy số |
+| `range(5)` | 0, 1, 2, 3, 4 |
+| `range(1, 6)` | 1, 2, 3, 4, 5 |
+| `range(1, 10, 2)` | 1, 3, 5, 7, 9 |
+| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |
+`break` thoát khỏi vòng lặp. `continue` bỏ qua lượt hiện tại. Mẫu tính tổng và đếm:
+```run
+tong = 0
+dem = 0
+for n in range(1, 101):
+    if n % 7 == 0:
+        tong += n
+        dem += 1
+print(tong, dem)
+```
+Duyệt kèm số thứ tự và duyệt song song hai danh sách:
+```run
+ten = ["An", "Bình", "Chi"]
+diem = [8, 6.5, 9]
+for i, t in enumerate(ten, start=1):
+    print(i, t)
+for t, d in zip(ten, diem):
+    print(t, d)
+```
+
+## Danh sách
+```run
+a = [5, 2, 9, 1]
+print(a[0], a[-1], a[1:3], len(a))
+a.append(7)
+a.insert(0, 3)
+a.remove(9)
+cuoi = a.pop()
+print(a, cuoi)
+print(sum(a), max(a), min(a), sorted(a), sorted(a, reverse=True))
+print(2 in a, a.index(2), a.count(2))
+```
+| Lệnh | Tác dụng |
+| `a.append(x)` | thêm vào cuối |
+| `a.insert(i, x)` | chèn vào vị trí `i` |
+| `a.remove(x)` | xóa giá trị `x` đầu tiên |
+| `a.pop()` | lấy ra phần tử cuối |
+| `a.sort()` | sắp xếp tại chỗ |
+| `sorted(a)` | trả về danh sách mới đã sắp xếp |
+| `a[::-1]` | đảo ngược |
+| `a + b` | nối hai danh sách |
+Tạo danh sách gọn trong một dòng:
+```run
+print([n * n for n in range(1, 6)])
+print([n for n in range(20) if n % 3 == 0])
+print([float(x) for x in "8 6.5 9".split()])
+```
+
+## Từ điển, bộ, tập hợp
+```run
+d = {"An": 8, "Bình": 6.5}
+d["Chi"] = 9
+print(d["An"], d.get("Dũng", 0), "An" in d, len(d))
+for ten, diem in d.items():
+    print(ten, diem)
+print(list(d.keys()), list(d.values()))
+del d["Bình"]
+print(d)
+```
+Đếm tần số:
+```run
+dem = {}
+for x in [7, 8, 7, 10, 8, 7]:
+    dem[x] = dem.get(x, 0) + 1
+print(dem)
+```
+Bộ và tập hợp:
+```run
+P = (3, 4)
+x, y = P
+print(x, y)
+
+A, B = {1, 2, 3}, {3, 4}
+print(A | B, A & B, A - B)
+print(len(set([1, 1, 2, 2, 3])))
+```
+
+## Hàm
+```run
+def chu_vi_hcn(dai, rong=1):
+    return (dai + rong) * 2
+
+print(chu_vi_hcn(5, 3))
+print(chu_vi_hcn(5))
+print(chu_vi_hcn(rong=2, dai=4))
+
+def chia_co_du(a, b):
+    return a // b, a % b
+
+thuong, du = chia_co_du(47, 5)
+print(thuong, du)
+```
+- `return` trả kết quả về nơi gọi và kết thúc hàm. Không có `return` thì hàm trả về `None`.
+- Biến tạo trong hàm là biến cục bộ, bên ngoài không thấy.
+- Tham số có giá trị mặc định đứng sau các tham số khác.
+
+Hàm nhỏ không tên, hay dùng làm `key` khi sắp xếp:
+```run
+lop = [("An", 8), ("Bình", 6.5), ("Chi", 9)]
+print(sorted(lop, key=lambda hs: hs[1], reverse=True))
+```
+
+## Bắt lỗi
+```run
+try:
+    n = int("bảy")
+except ValueError:
+    print("Không phải số nguyên")
+
+try:
+    print(1 / 0)
+except ZeroDivisionError:
+    print("Không chia được cho 0")
+```
+| Lỗi | Thường do |
+| `SyntaxError` | thiếu ngoặc, dấu hai chấm, dấu nháy |
+| `IndentationError` | thụt lề sai |
+| `NameError` | gõ sai tên, tên chưa được tạo |
+| `TypeError` | sai kiểu, như cộng chuỗi với số |
+| `ValueError` | giá trị không hợp lệ, như `int("abc")` |
+| `IndexError` | chỉ số ngoài danh sách |
+| `KeyError` | khóa không có trong từ điển |
+| `ZeroDivisionError` | chia cho 0 |
+| `ModuleNotFoundError` | thư viện chưa được cài |
+Đọc Traceback từ dưới lên: dòng cuối là loại lỗi, phía trên là số dòng.
+
+## Tệp
+```run
+with open("vi_du.txt", "w", encoding="utf-8") as f:
+    f.write("An,8\nBình,6.5\n")
+
+with open("vi_du.txt", encoding="utf-8") as f:
+    for dong in f:
+        ten, diem = dong.strip().split(",")
+        print(ten, float(diem))
+```
+| Chế độ | Ý nghĩa |
+| `"r"` | đọc (mặc định) |
+| `"w"` | ghi mới, xóa nội dung cũ |
+| `"a"` | ghi nối vào cuối |
+Luôn thêm `encoding="utf-8"` để tiếng Việt không bị lỗi dấu. `f.read()` đọc cả tệp, `f.readlines()` cho danh sách các dòng.
+
+## Thư viện hay dùng
+```run
+import math
+print(math.sqrt(2), math.pi, math.gcd(48, 36), math.lcm(4, 6))
+print(math.floor(7.8), math.ceil(7.2), math.factorial(5))
+print(round(math.sin(math.radians(30)), 4))
+```
+```run
+import random
+print(random.randint(1, 6), random.choice(["A", "B", "C"]))
+print(random.sample(range(1, 41), 5))
+```
+```run
+from fractions import Fraction
+print(Fraction(1, 2) + Fraction(1, 3), Fraction(12, 18), Fraction("0.75"))
+```
+```run
+import statistics
+diem = [7, 8, 5, 9, 8]
+print(statistics.mean(diem), statistics.median(diem), statistics.mode(diem))
+```
+```run
+from datetime import date, timedelta
+d = date(2026, 9, 5)
+print(d.strftime("%d/%m/%Y"), d.weekday())
+print((d + timedelta(days=30)).strftime("%d/%m/%Y"))
+```
+
+## Công thức Toán viết bằng Python
+```run
+import math
+
+def la_nguyen_to(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+def cac_uoc(n):
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+def phan_tich(n):
+    kq = []
+    d = 2
+    while n > 1:
+        while n % d == 0:
+            kq.append(d)
+            n //= d
+        d += 1
+    return kq
+
+print(la_nguyen_to(97), cac_uoc(36))
+print(phan_tich(360))
+print(math.gcd(48, 36), math.lcm(48, 36))
+```
+```run
+# Giải phương trình bậc hai ax² + bx + c = 0
+a, b, c = 1, -5, 6
+delta = b * b - 4 * a * c
+if delta < 0:
+    print("Vô nghiệm")
+elif delta == 0:
+    print("Nghiệm kép:", -b / (2 * a))
+else:
+    can = delta ** 0.5
+    print((-b + can) / (2 * a), (-b - can) / (2 * a))
+```
+```run
+# Tổng các chữ số, số đảo ngược, số đối xứng
+n = 12321
+print(sum(int(c) for c in str(n)))
+print(int(str(n)[::-1]))
+print(str(n) == str(n)[::-1])
+```
+Làm tròn kiểu sổ điểm (5 thì lên), vì `round` của Python làm tròn về số chẵn:
+```run
+from decimal import Decimal, ROUND_HALF_UP
+
+def lam_tron(x, mau="0.1"):
+    return float(Decimal(str(x)).quantize(Decimal(mau), rounding=ROUND_HALF_UP))
+
+print(round(7.25, 1), lam_tron(7.25))
+print(round(8.5), lam_tron(8.5, "1"))
+```
+
+## Chạy Python trên máy tính
+| Việc | Lệnh trên Windows |
+| Xem phiên bản | `py --version` |
+| Chạy một tệp | `py ten_tep.py` |
+| Cài thư viện | `py -m pip install ten_thu_vien` |
+| Xem thư viện đã cài | `py -m pip list` |
+| Mở Python để gõ thử từng lệnh | `py` (thoát bằng `exit()`) |
+Trên macOS và Linux thay `py` bằng `python3`.
+
+Thư viện đáng cài cho giáo viên: `openpyxl` (Excel), `python-docx` (Word), `matplotlib` (vẽ đồ thị), `sympy` (tính toán kí hiệu), `pandas` (bảng dữ liệu).

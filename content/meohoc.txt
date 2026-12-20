@@ -1,0 +1,80 @@
+## Mỗi ngày một ít, đều hơn là nhiều
+Học 15 đến 20 phút mỗi ngày hiệu quả hơn hẳn một buổi 3 giờ cuối tuần. Khoa học nhận thức gọi đây là **học giãn cách**: trí nhớ được củng cố sau mỗi lần ta quay lại một kiến thức đã bắt đầu quên.
+
+- Đặt mục tiêu nhỏ mà chắc chắn làm được, ví dụ một bài mỗi ngày.
+- Gắn việc học vào một thói quen có sẵn: sau bữa sáng, trên xe buýt, trước khi đi ngủ.
+- App đếm số ngày học liên tiếp để bạn giữ nhịp. Lỡ một ngày thì hôm sau học tiếp, đừng bỏ luôn.
+
+## Đoán trước khi chạy
+Trước khi bấm Chạy, hãy tự hỏi: **chương trình này sẽ in ra gì?** Đoán sai cũng tốt, vì chính lúc bất ngờ là lúc ta sửa lại cách hiểu của mình.
+
+Đây là bước đầu của phương pháp **PRIMM** dùng trong dạy lập trình ở phổ thông: Dự đoán, Chạy, Tìm hiểu, Sửa đổi, Tự làm. Một nghiên cứu năm 2019 của nhóm Sue Sentance (King's College London) trên 493 học sinh ở 13 trường cho thấy nhóm học theo PRIMM làm bài kiểm tra cuối đợt tốt hơn nhóm đối chứng.
+
+Trong app, các bước **Đoán kết quả** chính là để luyện việc này.
+
+## Tự nhớ lại thay vì đọc lại
+Đọc lại bài cho cảm giác "mình hiểu rồi", nhưng cảm giác đó dễ đánh lừa. Cố **nhớ lại** mà không nhìn tài liệu mới là cách khắc sâu kiến thức. Các phân tích tổng hợp nhiều nghiên cứu về trí nhớ đều cho thấy tự kiểm tra giúp nhớ lâu hơn rõ rệt so với đọc lại cùng lượng thời gian.
+
+- Học xong một bài, hãy đóng lại và tự viết ra giấy: bài này có những lệnh gì, viết thế nào.
+- Gặp bài tập, tự làm trước rồi mới xem gợi ý.
+- Dùng mục **Ôn tập** mỗi ngày: app hỏi lại các bài cũ theo lịch 1, 3, 7, 14, 30 rồi 60 ngày. Trả lời đúng thì lần hỏi sau giãn ra xa hơn, trả lời sai thì quay về hỏi lại sớm.
+
+## Tự gõ, đừng chép và dán
+Gõ từng ký tự buộc bạn chú ý đến dấu hai chấm, dấu ngoặc, khoảng thụt lề: toàn những thứ mắt hay lướt qua khi chỉ đọc. Chép và dán thì chương trình chạy, nhưng tay và đầu chưa học được gì.
+
+Khi xem lời giải mẫu, hãy đọc cho hiểu, che đi, rồi tự gõ lại theo trí nhớ.
+
+## Sửa mã có sẵn trước khi viết từ đầu
+Người mới học thường "đứng hình" trước một ô soạn thảo trống. Hãy đi theo bậc thang:
+
+1. **Đọc và chạy** một ví dụ đã hoàn chỉnh.
+2. **Sửa** nó một chút: đổi số, đổi điều kiện, thêm một dòng in, rồi đoán xem kết quả đổi ra sao.
+3. **Xếp lại** các dòng lệnh bị xáo trộn, hoặc **điền** chỗ trống.
+4. Cuối cùng mới **tự viết** từ đầu.
+
+Nghiên cứu về dạng bài xếp dòng lệnh (Parsons problems) cho thấy người học làm xong nhanh hơn so với tự viết toàn bộ, mà mức độ hiểu bài sau đó tương đương. Vì thế mỗi bài trong app đều đi từ ví dụ chạy được, qua đoán, điền, xếp, rồi mới tới viết.
+
+Mọi ô mã trong bài giảng đều sửa được. Hãy nghịch chúng.
+
+## Thoát khỏi vòng luẩn quẩn chỉ xem mà không làm
+Xem hết video này đến khóa học khác, cái gì cũng thấy hiểu, nhưng tự viết thì không viết nổi: người học lập trình gọi đó là "địa ngục hướng dẫn". Lối ra chỉ có một: **tự làm ra thứ gì đó**.
+
+- Dành phần lớn thời gian để viết mã, phần nhỏ để đọc và xem. Một tỉ lệ hay được khuyên là khoảng 20% xem, 80% làm.
+- Chọn một việc **thật của mình**: tính điểm trung bình cho một lớp, sinh phiếu bài tập cộng trừ, lập bảng tần số điểm kiểm tra.
+- Làm bản nhỏ nhất chạy được trước, rồi thêm dần.
+- Làm xong một việc nhỏ đáng giá hơn bỏ dở một việc lớn.
+
+Mục **Sân chơi** trong app là chỗ để bạn viết những chương trình của riêng mình.
+
+## Coi lỗi là thầy
+Người viết phần mềm chuyên nghiệp gặp lỗi cả ngày. Điều họ giỏi hơn là **đọc lỗi bình tĩnh**.
+
+- Đọc dòng cuối của thông báo trước: đó là loại lỗi. Rồi xem số dòng.
+- Không thấy lỗi ở dòng được báo thì xem dòng ngay phía trên.
+- Chương trình chạy mà sai kết quả: thêm lệnh `print` để xem giá trị các biến ở từng bước.
+- Thử **giải thích từng dòng** cho một người bạn, hay cho một con vịt cao su đặt trên bàn. Rất nhiều lần, nói đến đâu là tự thấy lỗi đến đó.
+
+App giải thích mỗi lỗi bằng tiếng Việt, nhưng hãy tập đọc cả thông báo gốc bằng tiếng Anh, vì ra ngoài app bạn sẽ gặp chúng hằng ngày.
+
+## Hỏi trợ lý AI đúng cách
+Hỏi Claude hay một trợ lý AI khác là cách học tốt nếu bạn dùng nó như một **gia sư**, không phải người làm bài hộ.
+
+- Tự thử ít nhất vài phút trước khi hỏi.
+- Xin **gợi ý** thay vì xin đáp án: "Đừng cho tôi lời giải, hãy chỉ tôi đang sai ở đâu".
+- Đưa đủ ba thứ: bạn muốn làm gì, mã của bạn, và thông báo lỗi hoặc kết quả sai.
+- Nhận được mã thì hỏi tiếp cho đến khi hiểu từng dòng, rồi tự gõ lại.
+
+Nút **Hỏi Claude** trong các bài tập đã soạn sẵn câu hỏi theo đúng cách này.
+
+## Một buổi học 15 phút với app này
+1. **Ôn tập** các câu đến hạn, khoảng 3 phút.
+2. **Học một bài mới**, khoảng 8 đến 10 phút. Đọc kĩ, đoán trước khi chạy, tự làm trước khi xem gợi ý.
+3. **Nghịch ở Sân chơi** vài phút: lấy một ví dụ vừa học, sửa nó theo ý mình.
+
+Mỗi tuần một lần, hãy tự viết một chương trình nhỏ không có trong bài. Sau khoảng 6 đến 8 tuần đều đặn, bạn sẽ đi hết 42 bài và viết được những chương trình thật cho công việc của mình.
+
+## Nguồn tham khảo
+- Sentance, Waite và Kallia (2019), nghiên cứu về phương pháp PRIMM trong dạy lập trình ở trường phổ thông.
+- Các nghiên cứu của Barbara Ericson và cộng sự về bài tập xếp dòng lệnh (Parsons problems).
+- Các phân tích tổng hợp về hiệu ứng tự kiểm tra và học giãn cách trong tâm lí học nhận thức (Rowland 2014; Cepeda và cộng sự 2006).
+- Bài viết của Real Python và Al Sweigart về việc thoát khỏi "tutorial hell".

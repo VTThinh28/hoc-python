@@ -1,0 +1,593 @@
+#CHUONG c3 | Vòng lặp | Bắt máy tính làm đi làm lại một việc với for và while: tính tổng, đếm, tìm ước, kiểm tra số nguyên tố.
+
+#BAI c3l1 | Vòng lặp for và range | 8 | Lặp lại một việc với số lần biết trước.
+
+@card Lặp lại với for
+Muốn in 5 dòng giống nhau, ta không cần viết 5 lệnh `print`. Vòng lặp `for` làm việc đó:
+```run
+for i in range(5):
+    print("Chào lớp 6A")
+```
+`range(5)` sinh ra lần lượt các số 0, 1, 2, 3, 4. Mỗi lần lặp, biến `i` nhận một số trong dãy đó, rồi khối lệnh thụt lề bên dưới được chạy một lần.
+```run
+for i in range(5):
+    print(i)
+```
+!> `range(5)` bắt đầu từ **0** và dừng **trước** 5. Có đúng 5 số, nhưng không có số 5.
+
+@predict
+```py
+for i in range(3):
+    print(i * 2)
+```
+- 2\n4\n6
+- 0\n2\n4\n6
+- 0\n1\n2
+? `i` lần lượt là 0, 1, 2 nên in ra 0, 2, 4.
+
+@card Ba cách gọi range
+| Cách viết | Dãy số sinh ra |
+| `range(5)` | 0, 1, 2, 3, 4 |
+| `range(1, 6)` | 1, 2, 3, 4, 5 |
+| `range(1, 10, 2)` | 1, 3, 5, 7, 9 |
+| `range(10, 0, -1)` | 10, 9, 8, ..., 1 |
+Dạng đầy đủ là `range(bắt đầu, dừng trước, bước nhảy)`.
+```run
+for k in range(1, 10, 2):
+    print(k, end=" ")
+```
+> `end=" "` bảo `print` kết thúc bằng dấu cách thay vì xuống dòng, nên các số nằm trên cùng một hàng.
+
+@mcq
+Lệnh nào duyệt qua đúng các số 1, 2, 3, ..., 10?
++ `for i in range(1, 11):`
+- `for i in range(10):`
+- `for i in range(1, 10):`
+- `for i in range(0, 10):`
+? `range` dừng trước số thứ hai, nên muốn có số 10 phải viết `range(1, 11)`.
+
+@predict
+```py
+for i in range(10, 0, -3):
+    print(i)
+```
+- 10\n7\n4\n1\n-2
+- 10\n7\n4
+- 7\n4\n1
+? Bắt đầu từ 10, mỗi lần giảm 3: 10, 7, 4, 1. Số tiếp theo là -2 đã vượt qua mốc dừng 0 nên vòng lặp kết thúc.
+
+@fill
+In ra các số chẵn từ 2 đến 20.
+```py
+for n in «range»(2, «21¦22», «2»):
+    print(n)
+```
+bank: 20 | 1 | for
+? Bắt đầu từ 2, bước nhảy 2, và dừng trước 21 để lấy được cả số 20. Viết 22 cũng đúng, nhưng 21 là mốc gần nhất.
+
+@code
+Nhập một số nguyên `n`. In ra bảng cửu chương của `n`, từ `n x 1` đến `n x 10`, theo mẫu (với `n = 7`):
+```out
+7 x 1 = 7
+7 x 2 = 14
+```
+và cứ thế đến `7 x 10 = 70`.
+```starter
+n = int(input("Bảng cửu chương mấy? "))
+# Dùng for để in 10 dòng
+
+```
+```solution
+n = int(input("Bảng cửu chương mấy? "))
+for i in range(1, 11):
+    print(f"{n} x {i} = {n * i}")
+```
+test: 7
+test: 9
+test: 12
+hint: Cho `i` chạy từ 1 đến 10: `for i in range(1, 11):`
+hint: Mỗi dòng in bằng f-string: `print(f"{n} x {i} = {n * i}")`
+? Vòng lặp kết hợp với f-string là cách quen thuộc để in bảng biểu.
+
+#BAI c3l2 | Tính tổng và đếm | 8 | Biến tích lũy: mẫu quan trọng nhất của vòng lặp.
+
+@card Biến tích lũy
+Để tính tổng 1 + 2 + ... + 100, ta dùng một biến bắt đầu từ 0 rồi cộng dồn từng số vào.
+```run
+tong = 0
+for i in range(1, 101):
+    tong = tong + i
+print(tong)
+```
+Lệnh `tong = tong + i` đọc là: lấy giá trị cũ của `tong`, cộng thêm `i`, rồi cất lại vào `tong`. Python cho viết gọn thành `tong += i`.
+
+| Viết gọn | Nghĩa là |
+| `x += 3` | `x = x + 3` |
+| `x -= 1` | `x = x - 1` |
+| `x *= 2` | `x = x * 2` |
+
+@predict
+```py
+s = 0
+for i in range(1, 5):
+    s += i
+print(s)
+```
+- 15
+- 4
+- 1\n3\n6\n10
+? `i` chạy 1, 2, 3, 4 nên tổng là 10. Lệnh `print` không thụt lề, nằm ngoài vòng lặp, nên chỉ in một lần sau khi lặp xong.
+
+@predict
+Lần này lệnh `print` được thụt vào trong vòng lặp.
+```py
+s = 0
+for i in range(1, 4):
+    s += i
+    print(s)
+```
+- 6
+- 1\n2\n3
+- 0\n1\n3
+? `print` nằm trong vòng lặp nên in sau mỗi lần cộng: 1, rồi 1 + 2 = 3, rồi 3 + 3 = 6. Thụt lề quyết định lệnh chạy một lần hay nhiều lần.
+
+@card Đếm có điều kiện
+Đặt `if` trong `for` để chỉ đếm những số thỏa điều kiện. Biến đếm bắt đầu từ 0, mỗi lần gặp thì tăng 1.
+```run
+dem = 0
+for n in range(1, 101):
+    if n % 7 == 0:
+        dem += 1
+print("Từ 1 đến 100 có", dem, "số chia hết cho 7")
+```
+
+@fill
+Tính tích 1 x 2 x 3 x ... x 10 (gọi là 10 giai thừa).
+```py
+tich = «1»
+for i in range(1, 11):
+    tich «*=» i
+print(tich)
+```
+bank: 0 | += | =
+? Tính tích thì biến tích lũy phải bắt đầu từ 1. Nếu bắt đầu từ 0 thì nhân bao nhiêu lần kết quả vẫn là 0.
+
+@parsons
+Xếp thành chương trình tính tổng các số lẻ từ 1 đến 99.
+```py
+tong = 0
+for n in range(1, 100, 2):
+    tong += n
+print(tong)
+```
+extra: tong = n
+? Khởi tạo tổng trước vòng lặp, cộng dồn trong vòng lặp, in kết quả sau vòng lặp. Ba vị trí này là xương sống của mọi bài tính tổng.
+
+@code
+Nhập số nguyên dương `n`. Tính tổng các số từ 1 đến `n` mà chia hết cho 3 hoặc chia hết cho 5, rồi in ra tổng đó.
+
+Ví dụ với `n = 10`, các số đó là 3, 5, 6, 9, 10 nên in ra `33`.
+```starter
+n = int(input("n = "))
+tong = 0
+# Duyệt từ 1 đến n, số nào thỏa thì cộng vào tong
+
+print(tong)
+```
+```solution
+n = int(input("n = "))
+tong = 0
+for i in range(1, n + 1):
+    if i % 3 == 0 or i % 5 == 0:
+        tong += i
+print(tong)
+```
+test: 10
+test: 15
+test: 100
+test: 2
+hint: Muốn duyệt đến đúng `n` thì viết `range(1, n + 1)`.
+hint: Điều kiện: `i % 3 == 0 or i % 5 == 0`.
+? Số 15 chia hết cho cả 3 và 5 nhưng chỉ được cộng một lần, vì mỗi số chỉ đi qua lệnh `if` đúng một lần.
+
+#BAI c3l3 | Vòng lặp while | 8 | Lặp khi chưa biết trước số lần.
+
+@card Lặp chừng nào điều kiện còn đúng
+`for` dùng khi biết trước số lần lặp. Khi chưa biết phải lặp bao nhiêu lần, ta dùng `while`: chừng nào điều kiện còn đúng thì còn lặp.
+```run
+n = 1
+while n < 100:
+    n = n * 2
+    print(n)
+```
+Trước mỗi lần lặp, Python kiểm tra điều kiện. Khi `n` thành 128, điều kiện `n < 100` sai và vòng lặp dừng.
+
+!> Trong thân vòng `while` phải có lệnh làm cho điều kiện **dần trở thành sai**. Nếu không, chương trình lặp mãi mãi. Trong app này, mã chạy quá lâu sẽ tự bị dừng nên bạn cứ yên tâm thử.
+
+@predict
+```py
+x = 10
+while x > 0:
+    x -= 4
+print(x)
+```
+- 0
+- 2
+- 6\n2\n-2
+? `x` lần lượt là 6, 2, rồi -2. Tới -2 thì điều kiện `x > 0` sai nên vòng lặp dừng, in ra -2.
+
+@mcq
+Vòng lặp nào dưới đây không bao giờ dừng?
+```py
+# A
+i = 0
+while i < 5:
+    print(i)
+
+# B
+i = 0
+while i < 5:
+    i += 1
+```
++ Vòng A, vì `i` không thay đổi nên `i < 5` luôn đúng
+- Vòng B, vì `i` tăng mãi
+- Cả hai đều dừng sau 5 lần
+- Cả hai đều lặp mãi
+? Vòng A quên tăng `i`. Đây là lỗi kinh điển khi dùng `while`.
+
+@card Ví dụ: tách chữ số
+Phép `% 10` lấy chữ số cuối, phép `// 10` bỏ chữ số cuối. Lặp lại hai phép đó đến khi số bằng 0, ta lần lượt lấy được mọi chữ số.
+```run
+n = 2026
+tong = 0
+while n > 0:
+    chu_so = n % 10
+    tong += chu_so
+    n = n // 10
+print("Tổng các chữ số:", tong)
+```
+Ta không biết trước số có bao nhiêu chữ số, nên `while` là lựa chọn tự nhiên.
+
+@fill
+Đếm xem số `n` có bao nhiêu chữ số.
+```py
+n = 123456
+dem = 0
+«while» n > 0:
+    dem += 1
+    n = n «//» 10
+print(dem)
+```
+bank: for | % | /
+? Mỗi lần chia lấy phần nguyên cho 10 là bỏ đi một chữ số. Đếm số lần chia cho đến khi hết.
+
+@code
+Một người gửi tiết kiệm `von` triệu đồng với lãi suất 6% một năm, lãi nhập vào vốn. Nhập `von` và số tiền mong muốn `dich` (đều là số thập phân, `von` nhỏ hơn `dich`). In ra số năm ít nhất để tiền đạt từ `dich` trở lên.
+
+Ví dụ: `von = 100`, `dich = 120` thì in ra `4`.
+```starter
+von = float(input("Vốn ban đầu: "))
+dich = float(input("Số tiền mong muốn: "))
+nam = 0
+# Lặp chừng nào tiền còn chưa đủ
+
+print(nam)
+```
+```solution
+von = float(input("Vốn ban đầu: "))
+dich = float(input("Số tiền mong muốn: "))
+nam = 0
+while von < dich:
+    von = von * 1.06
+    nam += 1
+print(nam)
+```
+test: 100|120
+test: 100|200
+test: 50|51
+test: 10|1000
+hint: Điều kiện lặp: `while von < dich:`
+hint: Mỗi năm: `von = von * 1.06` và `nam += 1`.
+? Với lãi suất 6% một năm, cần 12 năm để số tiền tăng gấp đôi. Bài toán "bao lâu thì đạt" luôn là đất của `while`.
+
+#BAI c3l4 | break và continue | 7 | Thoát sớm khỏi vòng lặp, hoặc bỏ qua một lượt.
+
+@card Dừng ngay với break
+`break` làm vòng lặp kết thúc ngay lập tức, dù còn bao nhiêu lượt chưa chạy.
+```run
+for n in range(1, 100):
+    if n * n > 200:
+        print("Số đầu tiên có bình phương lớn hơn 200 là", n)
+        break
+```
+
+@card Bỏ qua một lượt với continue
+`continue` bỏ phần còn lại của lượt hiện tại và nhảy sang lượt kế tiếp.
+```run
+for n in range(1, 11):
+    if n % 3 == 0:
+        continue
+    print(n, end=" ")
+```
+Các số chia hết cho 3 bị bỏ qua, những số khác vẫn được in.
+
+@predict
+```py
+for i in range(1, 10):
+    if i == 4:
+        break
+    print(i)
+```
+- 1\n2\n3\n4
+- 1\n2\n3\n5\n6\n7\n8\n9
+- 4
+? Khi `i` bằng 4, `break` kết thúc vòng lặp trước khi kịp in số 4.
+
+@predict
+```py
+for i in range(1, 6):
+    if i % 2 == 0:
+        continue
+    print(i)
+```
+- 2\n4
+- 1\n2\n3\n4\n5
+- 1
+? Gặp số chẵn thì `continue` bỏ qua lệnh `print`. Chỉ các số lẻ 1, 3, 5 được in.
+
+@card while True và break
+Một mẫu rất hay dùng: lặp vô hạn bằng `while True`, và thoát bằng `break` khi gặp điều kiện dừng. Mẫu này hợp với việc nhập liệu cho đến khi người dùng báo hết.
+```run in=8|6.5|9|0
+tong = 0
+while True:
+    diem = float(input("Nhập điểm (0 để dừng): "))
+    if diem == 0:
+        break
+    tong += diem
+print("Tổng điểm:", tong)
+```
+
+@code
+Nhập liên tiếp các số nguyên, mỗi số một lần nhập, đến khi gặp số 0 thì dừng. In ra **số lượng** các số đã nhập (không tính số 0) và **tổng** của chúng theo mẫu:
+```out
+Số lượng: 3
+Tổng: 12
+```
+```starter
+dem = 0
+tong = 0
+while True:
+    n = int(input("Nhập số (0 để dừng): "))
+    # Gặp 0 thì thoát, không thì đếm và cộng
+
+print("Số lượng:", dem)
+print("Tổng:", tong)
+```
+```solution
+dem = 0
+tong = 0
+while True:
+    n = int(input("Nhập số (0 để dừng): "))
+    if n == 0:
+        break
+    dem += 1
+    tong += n
+print("Số lượng:", dem)
+print("Tổng:", tong)
+```
+test: 3|4|5|0
+test: 0
+test: -2|10|0
+test: 7|0
+hint: Ngay sau khi nhập: `if n == 0:` rồi `break` ở dòng dưới.
+hint: Sau lệnh `if`, tăng `dem` lên 1 và cộng `n` vào `tong`.
+? Lệnh `break` phải đứng trước các lệnh đếm và cộng. Nhờ vậy số 0 không bị tính vào kết quả.
+
+#BAI c3l5 | Vòng lặp lồng nhau | 8 | Vòng lặp nằm trong vòng lặp: bảng, hình và các cặp số.
+
+@card Vòng trong, vòng ngoài
+Đặt một vòng lặp trong một vòng lặp khác: với **mỗi** lượt của vòng ngoài, vòng trong chạy **trọn vẹn** từ đầu đến cuối.
+```run
+for hang in range(1, 4):
+    for cot in range(1, 5):
+        print(hang * cot, end="\t")
+    print()
+```
+Vòng ngoài chạy 3 lượt, mỗi lượt vòng trong chạy 4 lượt, tổng cộng 12 lần in. Lệnh `print()` trống ở cuối dùng để xuống dòng sau mỗi hàng. Ký hiệu `\t` là dấu tab, giúp các cột thẳng hàng.
+
+@predict
+```py
+for a in range(1, 3):
+    for b in range(1, 3):
+        print(a, b)
+```
+- 1 1\n2 2
+- 1 2\n1 2
+- 1 1\n1 2\n2 1
+? Với `a = 1`, `b` chạy hết 1 rồi 2. Sau đó `a = 2`, `b` lại chạy 1 rồi 2. Có 2 x 2 = 4 dòng.
+
+@mcq
+Đoạn mã sau in ra bao nhiêu dấu sao?
+```py
+for i in range(4):
+    for j in range(5):
+        print("*", end="")
+```
++ 20
+- 9
+- 5
+- 4
+? Vòng ngoài 4 lượt, mỗi lượt vòng trong in 5 dấu sao: 4 x 5 = 20.
+
+@card Vòng trong phụ thuộc vòng ngoài
+Số lượt của vòng trong có thể thay đổi theo biến của vòng ngoài. Nhờ đó ta vẽ được hình tam giác.
+```run
+for i in range(1, 6):
+    print("*" * i)
+```
+Ở đây phép nhân chuỗi `"*" * i` đã thay cho vòng lặp trong. Viết đầy đủ bằng hai vòng lặp thì như sau:
+```run
+for i in range(1, 6):
+    for j in range(i):
+        print("*", end="")
+    print()
+```
+
+@fill
+In hình chữ nhật 3 hàng, mỗi hàng 6 dấu `#`.
+```py
+for hang in range(«3»):
+    for cot in range(«6»):
+        print("#", end="")
+    «print»()
+```
+bank: 18 | end | break
+? Vòng ngoài đếm số hàng, vòng trong đếm số ký tự trên mỗi hàng, và `print()` xuống dòng khi hết một hàng.
+
+@code
+Tìm tất cả các bộ ba Pythagore: ba số nguyên dương `a < b < c`, với `c` không quá 20, thỏa `a² + b² = c²`. In mỗi bộ trên một dòng, ba số cách nhau bởi dấu cách, ví dụ dòng đầu tiên là:
+```out
+3 4 5
+```
+```starter
+# Thử mọi cặp a, b rồi tìm c
+for a in range(1, 21):
+    for b in range(a + 1, 21):
+        pass
+```
+```solution
+for a in range(1, 21):
+    for b in range(a + 1, 21):
+        for c in range(b + 1, 21):
+            if a * a + b * b == c * c:
+                print(a, b, c)
+```
+hint: Thêm vòng thứ ba: `for c in range(b + 1, 21):`
+hint: Bên trong cùng: `if a * a + b * b == c * c:` thì `print(a, b, c)`.
+hint: Cho `b` bắt đầu từ `a + 1` và `c` từ `b + 1` để luôn có `a < b < c` và không bị lặp bộ.
+? Có 6 bộ ba như vậy. Máy tính đã thử hơn một nghìn bộ số trong chớp mắt: đó là sức mạnh của cách "thử hết mọi khả năng".
+
+#BAI c3l6 | Thực hành: ước số và số nguyên tố | 10 | Dùng vòng lặp giải các bài Số học lớp 6.
+
+@card Tìm các ước của một số
+`d` là ước của `n` khi `n` chia hết cho `d`, tức là `n % d == 0`. Duyệt mọi `d` từ 1 đến `n` là tìm được tất cả các ước.
+```run
+n = 36
+for d in range(1, n + 1):
+    if n % d == 0:
+        print(d, end=" ")
+```
+
+@code
+Nhập số nguyên dương `n`. In ra **số lượng ước** của `n`.
+
+Ví dụ: 12 có các ước 1, 2, 3, 4, 6, 12 nên in ra `6`.
+```starter
+n = int(input("n = "))
+dem = 0
+# Đếm các số d từ 1 đến n mà n chia hết cho d
+
+print(dem)
+```
+```solution
+n = int(input("n = "))
+dem = 0
+for d in range(1, n + 1):
+    if n % d == 0:
+        dem += 1
+print(dem)
+```
+test: 12
+test: 1
+test: 17
+test: 360
+hint: `for d in range(1, n + 1):`, bên trong là `if n % d == 0:` rồi `dem += 1`.
+? Đây là mẫu "đếm có điều kiện" ở bài 2, áp dụng cho bài toán tìm ước.
+
+@card Số nguyên tố
+Số nguyên tố là số tự nhiên lớn hơn 1 chỉ có hai ước là 1 và chính nó. Cách kiểm tra: thử chia `n` cho các số từ 2 đến `n - 1`. Gặp một số chia hết thì kết luận ngay là không nguyên tố và dừng tìm.
+```run
+n = 91
+la_nguyen_to = n > 1
+for d in range(2, n):
+    if n % d == 0:
+        la_nguyen_to = False
+        break
+print(la_nguyen_to)
+```
+Biến `la_nguyen_to` được gọi là **biến cờ**: ban đầu giả sử là đúng, hễ gặp bằng chứng ngược lại thì hạ cờ xuống `False`.
+
+@predict
+```py
+n = 15
+for d in range(2, n):
+    if n % d == 0:
+        print(d)
+        break
+```
+- 3\n5
+- 5
+- 2
+? 15 không chia hết cho 2, nhưng chia hết cho 3. In ra 3 rồi `break` dừng vòng lặp, nên 5 không được in.
+
+@code
+Nhập số nguyên `n` (từ 1 trở lên). In `Là số nguyên tố` hoặc `Không là số nguyên tố`.
+```starter
+n = int(input("n = "))
+la_nguyen_to = n > 1
+# Thử chia n cho các số từ 2 đến n - 1
+
+if la_nguyen_to:
+    print("Là số nguyên tố")
+else:
+    print("Không là số nguyên tố")
+```
+```solution
+n = int(input("n = "))
+la_nguyen_to = n > 1
+for d in range(2, n):
+    if n % d == 0:
+        la_nguyen_to = False
+        break
+if la_nguyen_to:
+    print("Là số nguyên tố")
+else:
+    print("Không là số nguyên tố")
+```
+test: 7
+test: 1
+test: 2
+test: 91
+test: 97
+test: 100
+hint: `for d in range(2, n):`, nếu `n % d == 0` thì đặt `la_nguyen_to = False`.
+hint: Số 1 không phải số nguyên tố. Dòng `la_nguyen_to = n > 1` đã lo trường hợp này.
+? 91 = 7 x 13 là "số nguyên tố giả" hay làm học sinh nhầm. Máy thì không nhầm.
+
+@code Thử thách cuối chương
+Tìm ước chung lớn nhất của hai số nguyên dương bằng **thuật toán Euclid**: chừng nào `b` còn khác 0, thay cặp `(a, b)` bằng cặp `(b, a % b)`. Khi `b` bằng 0 thì `a` chính là ƯCLN.
+
+Nhập `a` và `b`, in ra ƯCLN của chúng. Ví dụ: `48` và `36` cho kết quả `12`.
+```starter
+a = int(input("a = "))
+b = int(input("b = "))
+# Lặp theo thuật toán Euclid
+
+print(a)
+```
+```solution
+a = int(input("a = "))
+b = int(input("b = "))
+while b != 0:
+    a, b = b, a % b
+print(a)
+```
+test: 48|36
+test: 17|5
+test: 100|75
+test: 12|12
+test: 7|21
+ban: gcd :: Bài này mình tự viết thuật toán, chưa dùng hàm gcd có sẵn nhé.
+hint: Vòng lặp: `while b != 0:`
+hint: Python gán được hai biến cùng lúc: `a, b = b, a % b`.
+? Thuật toán Euclid đã hơn 2300 năm tuổi và vẫn là cách tìm ƯCLN nhanh nhất. Phép gán kép `a, b = b, a % b` giúp viết nó chỉ trong một dòng.

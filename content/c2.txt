@@ -1,0 +1,490 @@
+#CHUONG c2 | Ra quyết định | So sánh, if, else, elif và cách ghép nhiều điều kiện để chương trình biết rẽ nhánh.
+
+#BAI c2l1 | So sánh và giá trị đúng sai | 7 | Sáu phép so sánh và kiểu bool.
+
+@card Phép so sánh
+Một phép so sánh cho kết quả là `True` (đúng) hoặc `False` (sai). Hai giá trị này thuộc kiểu `bool`.
+
+| Viết trong Python | Ý nghĩa |
+| `a == b` | a bằng b |
+| `a != b` | a khác b |
+| `a < b`, `a > b` | nhỏ hơn, lớn hơn |
+| `a <= b`, `a >= b` | nhỏ hơn hoặc bằng, lớn hơn hoặc bằng |
+```run
+print(5 > 3)
+print(5 == 3)
+print(5 != 3)
+print(7 >= 7)
+```
+!> Một dấu `=` là **gán** giá trị. Hai dấu `==` mới là **so sánh bằng**. Nhầm hai dấu này là lỗi phổ biến nhất của người mới học.
+
+@predict
+```py
+print(10 / 2 == 5)
+```
+- False
+- 5.0
+- Báo lỗi
+? `10 / 2` là `5.0`. Python so sánh theo giá trị nên `5.0 == 5` là đúng.
+
+@mcq
+Biểu thức nào kiểm tra đúng việc `n` là số chẵn?
++ `n % 2 == 0`
+- `n % 2 = 0`
+- `n / 2 == 0`
+- `n // 2 == 0`
+? Số chẵn là số chia cho 2 dư 0. Số dư lấy bằng `%`, còn so sánh bằng thì dùng `==`.
+
+@card Lưu kết quả so sánh vào biến
+Kết quả so sánh cũng là một giá trị, nên cất vào biến được. Tên biến kiểu này nên đọc lên như một câu hỏi đúng sai.
+```run
+diem = 6.5
+dat = diem >= 5
+print(dat)
+print(type(dat))
+```
+
+@predict
+Chú ý kiểu dữ liệu của hai biến.
+```py
+a = 7
+b = "7"
+print(a == b)
+```
+- True
+- Báo lỗi
+- 7
+? Số `7` và chuỗi `"7"` thuộc hai kiểu khác nhau nên không bằng nhau. Python không báo lỗi, chỉ trả về `False`.
+
+@fill
+Lớp có `si_so` học sinh. In ra `True` nếu chia đều được thành 4 tổ.
+```py
+si_so = 40
+print(si_so «%» 4 «==» 0)
+```
+bank: = | / | !=
+? Chia đều được cho 4 tổ nghĩa là sĩ số chia cho 4 dư 0.
+
+@code
+Nhập một điểm số (có thể có phần thập phân). In ra `True` nếu điểm từ 5 trở lên, ngược lại in `False`.
+```starter
+diem = float(input("Điểm: "))
+# In ra kết quả của phép so sánh
+
+```
+```solution
+diem = float(input("Điểm: "))
+print(diem >= 5)
+```
+test: 7.5
+test: 4.9
+test: 5
+hint: Kết quả của phép so sánh in ra trực tiếp được: `print(diem >= 5)`.
+? "Từ 5 trở lên" gồm cả 5, nên dùng `>=` chứ không phải `>`.
+
+#BAI c2l2 | Câu lệnh if và else | 8 | Cho chương trình làm việc khác nhau tùy điều kiện.
+
+@card Câu lệnh if
+`if` nghĩa là "nếu". Các lệnh **thụt vào** bên dưới chỉ chạy khi điều kiện đúng.
+```run
+diem = 8
+if diem >= 5:
+    print("Đạt")
+    print("Chúc mừng!")
+print("Hết chương trình")
+```
+Hãy đổi `diem = 3` rồi chạy lại: hai dòng thụt vào bị bỏ qua, còn dòng cuối không thụt nên luôn chạy.
+
+!> Hai điều bắt buộc: cuối dòng `if` có **dấu hai chấm**, và các lệnh bên trong **thụt vào 4 dấu cách**. Python dùng chính khoảng thụt lề để biết lệnh nào thuộc về `if`.
+
+@predict
+```py
+x = 3
+if x > 5:
+    print("A")
+print("B")
+```
+- A\nB
+- A
+- B\nA
+? `3 > 5` sai nên dòng `print("A")` bị bỏ qua. Dòng `print("B")` không thụt lề nên không thuộc `if`, luôn chạy.
+
+@card Thêm else
+`else` nghĩa là "nếu không thì". Khối `else` chạy khi điều kiện của `if` sai. Trong hai khối, luôn có đúng một khối được chạy.
+```run
+diem = 4
+if diem >= 5:
+    print("Đạt")
+else:
+    print("Chưa đạt")
+```
+
+@mcq
+Dòng nào viết đúng cú pháp của Python?
++ `if x > 0:`
+- `if x > 0`
+- `if (x > 0) then`
+- `If x > 0:`
+? Từ khóa `if` viết thường, cuối dòng có dấu hai chấm, không có chữ `then`.
+
+@parsons
+Xếp thành chương trình nhập một số nguyên rồi cho biết số đó chẵn hay lẻ.
+```py
+n = int(input("Nhập số: "))
+if n % 2 == 0:
+    print("Số chẵn")
+else:
+    print("Số lẻ")
+```
+in: 7
+extra: if n % 2 = 0:
+? `if` và `else` thẳng lề với nhau, còn lệnh bên trong mỗi khối thì thụt vào. Dòng dùng một dấu `=` là sai vì đó là phép gán.
+
+@fix
+Chương trình dưới đây báo lỗi thụt lề. Hãy sửa lại cho chạy đúng.
+```starter
+tuoi = int(input("Tuổi: "))
+if tuoi >= 18:
+print("Đủ tuổi bầu cử")
+else:
+print("Chưa đủ tuổi")
+```
+```solution
+tuoi = int(input("Tuổi: "))
+if tuoi >= 18:
+    print("Đủ tuổi bầu cử")
+else:
+    print("Chưa đủ tuổi")
+```
+test: 20
+test: 15
+test: 18
+hint: Lệnh nằm trong `if` và trong `else` phải thụt vào 4 dấu cách.
+? `IndentationError` là lỗi thụt lề. Sau mỗi dòng kết thúc bằng dấu hai chấm, dòng kế tiếp phải thụt vào.
+
+@code
+Nhập hai số nguyên, mỗi số một lần. In ra số lớn hơn. Nếu hai số bằng nhau thì in ra số đó.
+```starter
+a = int(input("a = "))
+b = int(input("b = "))
+# So sánh rồi in ra số lớn hơn
+
+```
+```solution
+a = int(input("a = "))
+b = int(input("b = "))
+if a > b:
+    print(a)
+else:
+    print(b)
+```
+test: 3|8
+test: 9|2
+test: 5|5
+ban: max\( :: Bài này luyện if và else, bạn chưa dùng hàm max nhé.
+hint: Nếu `a > b` thì in `a`, nếu không thì in `b`.
+hint: Khi hai số bằng nhau, khối `else` in `b`, cũng chính là số đó.
+? Chỉ cần một `if` và một `else`: trường hợp bằng nhau đã nằm sẵn trong nhánh `else`.
+
+#BAI c2l3 | elif: khi có nhiều trường hợp | 8 | Chọn một trong nhiều nhánh, như xếp loại học lực.
+
+@card Nhiều nhánh với elif
+`elif` là viết tắt của "else if": nếu không thì xét tiếp điều kiện này. Python xét **từ trên xuống**, gặp điều kiện đúng đầu tiên thì chạy khối đó rồi **bỏ qua tất cả phần còn lại**.
+```run
+diem = 7.2
+if diem >= 8:
+    print("Tốt")
+elif diem >= 6.5:
+    print("Khá")
+elif diem >= 5:
+    print("Đạt")
+else:
+    print("Chưa đạt")
+```
+Thử lần lượt với `diem` bằng 9, 5 và 3 để thấy từng nhánh được chọn.
+
+@predict
+```py
+x = 9
+if x > 5:
+    print("lớn hơn 5")
+elif x > 8:
+    print("lớn hơn 8")
+```
+- lớn hơn 8
+- lớn hơn 5\nlớn hơn 8
+- Không in gì
+? Điều kiện đầu `x > 5` đã đúng nên Python chạy khối đó và bỏ qua `elif`, dù `x > 8` cũng đúng.
+
+@card Nhiều if rời nhau thì khác
+Nếu viết hai lệnh `if` riêng rẽ, Python xét **cả hai**, không bỏ qua cái nào.
+```run
+x = 9
+if x > 5:
+    print("lớn hơn 5")
+if x > 8:
+    print("lớn hơn 8")
+```
+Dùng `elif` khi các trường hợp loại trừ nhau, chỉ được chọn một. Dùng các `if` rời khi mỗi điều kiện cần xét độc lập.
+
+@mcq
+Trong ví dụ xếp loại, vì sao phải xét `diem >= 8` trước `diem >= 5`?
++ Vì điểm 9 cũng thỏa `diem >= 5`, xét điều kiện rộng trước thì mọi điểm từ 5 trở lên đều thành "Đạt"
+- Vì Python bắt buộc viết số lớn trước số nhỏ
+- Vì `elif` chỉ dùng được với các số giảm dần
+- Thứ tự nào cũng cho kết quả như nhau
+? Python dừng ở điều kiện đúng đầu tiên. Vì vậy điều kiện hẹp hơn phải đặt lên trước điều kiện rộng hơn.
+
+@fill
+Hoàn thành chương trình xét dấu của một số nguyên.
+```py
+n = int(input())
+if n > 0:
+    print("Số dương")
+«elif» n «==» 0:
+    print("Số không")
+«else»:
+    print("Số âm")
+```
+in: -3
+bank: if | = | then
+? Ba trường hợp loại trừ nhau: dương, bằng 0, còn lại là âm. Nhánh cuối dùng `else` vì không cần xét thêm điều kiện.
+
+@code
+Nhập điểm trung bình (số thập phân) rồi in ra xếp loại theo quy tắc: từ 8 trở lên là `Tốt`, từ 6.5 là `Khá`, từ 5 là `Đạt`, còn lại là `Chưa đạt`.
+```starter
+diem = float(input("Điểm trung bình: "))
+# Viết các nhánh if, elif, else
+
+```
+```solution
+diem = float(input("Điểm trung bình: "))
+if diem >= 8:
+    print("Tốt")
+elif diem >= 6.5:
+    print("Khá")
+elif diem >= 5:
+    print("Đạt")
+else:
+    print("Chưa đạt")
+```
+test: 9
+test: 8
+test: 7
+test: 6.5
+test: 5
+test: 4.9
+hint: Xét mức cao nhất trước: `if diem >= 8:`, rồi `elif diem >= 6.5:`, rồi `elif diem >= 5:`.
+hint: Chữ in ra phải đúng từng dấu: `Tốt`, `Khá`, `Đạt`, `Chưa đạt`.
+? App chấm cả các điểm nằm đúng ranh giới như 8, 6.5 và 5. Kiểm tra ở ranh giới là thói quen tốt khi viết điều kiện.
+
+#BAI c2l4 | and, or, not | 8 | Ghép nhiều điều kiện lại với nhau.
+
+@card Ba phép ghép điều kiện
+| Phép | Đúng khi |
+| `A and B` | cả A và B đều đúng |
+| `A or B` | ít nhất một trong hai đúng |
+| `not A` | A sai |
+```run
+tuoi = 14
+print(tuoi >= 11 and tuoi <= 14)
+print(tuoi < 6 or tuoi > 60)
+print(not tuoi > 18)
+```
+> Python cho viết gọn như trong Toán học: `11 <= tuoi <= 14` có nghĩa giống hệt `tuoi >= 11 and tuoi <= 14`.
+
+@predict
+```py
+print(3 > 2 and 2 > 5)
+```
+- True
+- Báo lỗi
+- 3
+? `3 > 2` đúng nhưng `2 > 5` sai. Phép `and` chỉ đúng khi cả hai vế đều đúng.
+
+@predict
+```py
+a = 5
+print(a < 0 or a % 5 == 0)
+```
+- False
+- 0
+- Báo lỗi
+? `a < 0` sai, nhưng `a % 5 == 0` đúng. Phép `or` chỉ cần một vế đúng.
+
+@mcq
+Ba số dương `a`, `b`, `c` là độ dài ba cạnh của một tam giác khi nào?
++ `a + b > c and a + c > b and b + c > a`
+- `a + b > c or a + c > b or b + c > a`
+- `a + b + c > 0`
+- `a == b and b == c`
+? Bất đẳng thức tam giác đòi hỏi tổng hai cạnh **bất kỳ** phải lớn hơn cạnh còn lại, nên cả ba điều kiện phải cùng đúng: dùng `and`.
+
+@card Ví dụ: năm nhuận
+Năm nhuận là năm chia hết cho 4 nhưng không chia hết cho 100, hoặc là năm chia hết cho 400. Dùng ngoặc tròn để nhóm các điều kiện cho rõ.
+```run
+nam = 2028
+nhuan = (nam % 4 == 0 and nam % 100 != 0) or nam % 400 == 0
+print(nhuan)
+```
+Thử với 2100 (không nhuận) và 2000 (nhuận).
+
+@fill
+In ra lời khen nếu cả Toán và Văn đều từ 8 trở lên.
+```py
+toan = 8.5
+van = 7
+if toan >= 8 «and» van >= 8:
+    print("Cả hai môn đều giỏi")
+«else»:
+    print("Chưa đủ điều kiện")
+```
+bank: or | not | elif
+? "Cả hai đều" tương ứng với `and`. Ở đây Văn mới 7 nên chương trình rơi vào nhánh `else`.
+
+@code
+Nhập ba số dương (mỗi số một lần, có thể là số thập phân). In `Là tam giác` nếu ba số đó là độ dài ba cạnh của một tam giác, ngược lại in `Không là tam giác`.
+```starter
+a = float(input("a = "))
+b = float(input("b = "))
+c = float(input("c = "))
+# Kiểm tra bất đẳng thức tam giác
+
+```
+```solution
+a = float(input("a = "))
+b = float(input("b = "))
+c = float(input("c = "))
+if a + b > c and a + c > b and b + c > a:
+    print("Là tam giác")
+else:
+    print("Không là tam giác")
+```
+test: 3|4|5
+test: 1|2|3
+test: 5|1|1
+test: 2.5|2.5|4
+hint: Cả ba bất đẳng thức phải cùng đúng, nối chúng bằng `and`.
+? Bộ 1, 2, 3 không tạo thành tam giác vì 1 + 2 không lớn hơn 3. Trường hợp "bằng nhau" hay bị bỏ sót nên app đã chấm riêng.
+
+#BAI c2l5 | Thực hành: biện luận bằng if | 10 | if lồng nhau và hai bài toán quen thuộc.
+
+@card if lồng trong if
+Bên trong một khối `if` hoặc `else` có thể đặt tiếp một `if` khác. Mỗi cấp lồng thụt thêm 4 dấu cách.
+
+Ví dụ: giải và biện luận phương trình `ax + b = 0`.
+```run
+a = 0
+b = 5
+if a != 0:
+    print("Nghiệm x =", -b / a)
+else:
+    if b == 0:
+        print("Vô số nghiệm")
+    else:
+        print("Vô nghiệm")
+```
+Thử với `a = 2, b = -6` và với `a = 0, b = 0`.
+
+@predict
+```py
+x = 12
+if x % 2 == 0:
+    if x % 3 == 0:
+        print("chia hết cho 6")
+    else:
+        print("chỉ chia hết cho 2")
+else:
+    print("số lẻ")
+```
+- chỉ chia hết cho 2
+- số lẻ
+- chia hết cho 6\nchỉ chia hết cho 2
+? 12 chia hết cho 2 nên vào khối trong. Ở đó 12 chia hết cho 3 nên in "chia hết cho 6".
+
+@parsons
+Cũng bài toán `ax + b = 0`, nhưng viết phẳng bằng `elif` cho dễ đọc. Hãy xếp lại.
+```py
+a = float(input("a = "))
+b = float(input("b = "))
+if a != 0:
+    print("x =", -b / a)
+elif b == 0:
+    print("Vô số nghiệm")
+else:
+    print("Vô nghiệm")
+```
+in: 2|-6
+extra: elif b = 0:
+? Khi `else` chỉ chứa một `if` khác, ta gộp lại thành `elif`. Chương trình bớt một cấp thụt lề và dễ đọc hơn.
+
+@code
+Nhập độ dài ba cạnh của một tam giác (ba số nguyên, đã chắc chắn tạo thành tam giác). In ra `Tam giác đều`, `Tam giác cân` hoặc `Tam giác thường`.
+```starter
+a = int(input("a = "))
+b = int(input("b = "))
+c = int(input("c = "))
+# Xét tam giác đều trước, rồi đến tam giác cân
+
+```
+```solution
+a = int(input("a = "))
+b = int(input("b = "))
+c = int(input("c = "))
+if a == b and b == c:
+    print("Tam giác đều")
+elif a == b or b == c or a == c:
+    print("Tam giác cân")
+else:
+    print("Tam giác thường")
+```
+test: 3|3|3
+test: 3|3|5
+test: 3|5|3
+test: 5|3|3
+test: 3|4|5
+hint: Tam giác đều: `a == b and b == c`. Xét trường hợp này trước.
+hint: Tam giác cân: có hai cạnh nào đó bằng nhau. Có ba cặp cạnh, nối bằng `or`.
+? Tam giác đều cũng thỏa điều kiện "có hai cạnh bằng nhau", nên phải xét trường hợp đều trước. Đây lại là quy tắc: điều kiện hẹp đặt trước điều kiện rộng.
+
+@code Thử thách cuối chương
+Giải phương trình bậc hai `ax² + bx + c = 0` (với `a` khác 0). Nhập lần lượt `a`, `b`, `c` rồi in ra theo mẫu, các nghiệm in với 2 chữ số thập phân, nghiệm lớn viết trước:
+```out
+Hai nghiệm: 2.00 và 1.00
+```
+Nếu có nghiệm kép thì in `Nghiệm kép: 1.00`. Nếu vô nghiệm thì in `Vô nghiệm`.
+```starter
+a = float(input("a = "))
+b = float(input("b = "))
+c = float(input("c = "))
+delta = b * b - 4 * a * c
+# Xét ba trường hợp của delta
+
+```
+```solution
+a = float(input("a = "))
+b = float(input("b = "))
+c = float(input("c = "))
+delta = b * b - 4 * a * c
+if delta < 0:
+    print("Vô nghiệm")
+elif delta == 0:
+    x = -b / (2 * a)
+    print(f"Nghiệm kép: {x:.2f}")
+else:
+    can = delta ** 0.5
+    x1 = (-b + can) / (2 * a)
+    x2 = (-b - can) / (2 * a)
+    if x1 < x2:
+        x1, x2 = x2, x1
+    print(f"Hai nghiệm: {x1:.2f} và {x2:.2f}")
+```
+test: 1|-3|2
+test: 1|2|1
+test: 1|0|1
+test: 2|5|-3
+test: -1|3|-2
+hint: Căn bậc hai của delta viết là `delta ** 0.5`.
+hint: Nhớ đặt ngoặc ở mẫu: `(-b + can) / (2 * a)`.
+hint: Khi `a` âm thì nghiệm tính với dấu cộng lại nhỏ hơn. Hãy so sánh hai nghiệm rồi in nghiệm lớn trước.
+? Bạn vừa lập trình trọn một bài biện luận của Toán 9: tính delta, chia ba trường hợp, trình bày kết quả.

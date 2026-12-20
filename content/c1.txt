@@ -1,0 +1,599 @@
+#CHUONG c1 | Làm quen với Python | In ra màn hình, tính toán, đặt biến, phân biệt kiểu dữ liệu và nhập liệu từ bàn phím.
+
+#BAI c1l1 | Dòng lệnh đầu tiên | 6 | Dùng print() để in chữ và số ra màn hình.
+
+@card Python làm theo từng dòng lệnh
+Lập trình là viết ra những chỉ dẫn để máy tính làm theo. Python đọc chương trình **từ trên xuống dưới, mỗi lần một dòng**.
+
+Lệnh đầu tiên cần biết là `print()`: in ra màn hình thứ nằm trong ngoặc. Bấm **Chạy** để xem kết quả, rồi thử sửa chữ trong ngoặc kép và chạy lại.
+```run
+print("Xin chào!")
+print("Tôi đang học Python.")
+```
+> Đoạn chữ đặt trong ngoặc kép gọi là **chuỗi** (string). Dùng ngoặc kép `"..."` hay ngoặc đơn `'...'` đều được, miễn là mở và đóng cùng một loại.
+
+@predict
+Đoán xem chương trình in ra gì.
+```py
+print("Một")
+print("Hai")
+```
+- Một Hai
+- "Một"\n"Hai"
+- Hai\nMột
+? Mỗi lệnh `print()` in xong sẽ tự xuống dòng. Dấu ngoặc kép chỉ để đánh dấu chuỗi, không được in ra.
+
+@card In nhiều thứ một lúc
+Trong một lệnh `print()` có thể đưa nhiều giá trị, cách nhau bằng dấu phẩy. Python in chúng trên cùng một dòng và tự chèn một dấu cách ở giữa.
+```run
+print("Lớp", "7A", "có", 42, "học sinh")
+print(2026)
+```
+Số thì viết trực tiếp, không cần ngoặc kép.
+
+@mcq
+Lệnh nào in ra đúng dòng chữ `Toán 7`?
++ `print("Toán", 7)`
+- `print(Toán 7)`
+- `Print("Toán 7")`
+- `print "Toán 7"`
+? Chuỗi phải nằm trong ngoặc kép. Tên lệnh viết thường toàn bộ (`print`, không phải `Print`), và sau tên lệnh phải có cặp ngoặc tròn.
+
+@card Chú thích
+Dòng bắt đầu bằng dấu `#` là **chú thích**: Python bỏ qua, chỉ dành cho người đọc. Hãy dùng chú thích để ghi lại ý định của mình.
+```run
+# Chương trình chào hỏi
+print("Chào cả lớp")  # in lời chào
+# print("Dòng này không chạy")
+```
+
+@fill
+Điền vào chỗ trống để chương trình in ra `Học Python thật vui`.
+```py
+«print»("Học Python", «"thật vui"»)
+```
+bank: write | thật vui | echo
+? Tên lệnh là `print`, còn chữ muốn in phải đặt trong ngoặc kép.
+
+@parsons
+Chạm vào từng dòng theo đúng thứ tự để chương trình in ra ba bước, từ bước 1 đến bước 3.
+```py
+print("Bước 1: đọc kỹ đề")
+print("Bước 2: làm ra nháp")
+print("Bước 3: chép vào vở")
+```
+extra: Print("Bước 4: nộp bài")
+? Python chạy từ trên xuống, nên dòng nào viết trước sẽ in trước. Dòng `Print(...)` viết hoa chữ P là sai tên lệnh.
+
+@fix
+Chương trình dưới đây bị lỗi. Hãy sửa để nó in ra `Chúc mừng năm mới 2027`.
+```starter
+print("Chúc mừng năm mới, 2027)
+```
+```solution
+print("Chúc mừng năm mới", 2027)
+```
+hint: Chuỗi mở bằng ngoặc kép thì phải đóng bằng ngoặc kép.
+hint: Đặt dấu ngoặc kép đóng ngay sau chữ `mới`, trước dấu phẩy.
+? Lỗi `SyntaxError` nghĩa là viết sai cú pháp. Ở đây chuỗi chưa được đóng ngoặc kép nên Python không biết chuỗi kết thúc ở đâu.
+
+@code
+Viết chương trình in ra đúng hai dòng sau:
+```out
+Xin chào Python
+Tôi đang học lập trình
+```
+```starter
+# Viết lệnh của bạn ở dưới
+
+```
+```solution
+print("Xin chào Python")
+print("Tôi đang học lập trình")
+```
+hint: Cần hai lệnh `print()`, mỗi lệnh in một dòng.
+hint: Chữ phải giống hệt mẫu, kể cả chữ hoa và dấu cách.
+? Máy so sánh từng ký tự, nên sai một chữ hoa cũng chưa đạt. Tính chính xác này là điều đầu tiên lập trình rèn cho ta.
+
+#BAI c1l2 | Python là chiếc máy tính | 8 | Bảy phép tính cơ bản và thứ tự thực hiện.
+
+@card Bốn phép tính quen thuộc
+Python tính được như máy tính cầm tay. Phép nhân viết bằng dấu `*`, phép chia viết bằng dấu `/`.
+```run
+print(7 + 3)
+print(7 - 3)
+print(7 * 3)
+print(7 / 2)
+```
+!> Phép chia `/` **luôn** cho kết quả là số thập phân, kể cả khi chia hết. Python viết dấu thập phân bằng dấu chấm: `3.5`, không phải `3,5`.
+
+@predict
+```py
+print(8 / 2)
+```
+- 4
+- 4,0
+- 8/2
+? Phép chia `/` luôn trả về số thập phân, nên kết quả là `4.0` chứ không phải `4`.
+
+@card Chia lấy thương, chia lấy dư, lũy thừa
+Ở lớp 6 ta viết: 17 chia 5 được 3, dư 2. Python có riêng hai phép tính cho việc này.
+
+| Phép tính | Ý nghĩa | Ví dụ | Kết quả |
+| `//` | chia lấy phần nguyên | `17 // 5` | `3` |
+| `%` | chia lấy số dư | `17 % 5` | `2` |
+| `**` | lũy thừa | `2 ** 10` | `1024` |
+```run
+print(17 // 5)
+print(17 % 5)
+print(2 ** 10)
+```
+> Phép `%` rất hay dùng: `a % b` bằng `0` nghĩa là `a` chia hết cho `b`.
+
+@predict
+```py
+print(20 // 6, 20 % 6)
+```
+- 3.33 2
+- 2 3
+- 3 0
+? 20 chia 6 được 3 (vì 6 × 3 = 18), dư 2.
+
+@mcq
+Muốn biết 2026 có chia hết cho 3 hay không, ta xem kết quả của biểu thức nào?
++ `2026 % 3`
+- `2026 // 3`
+- `2026 / 3`
+- `2026 ** 3`
+? `2026 % 3` là số dư khi chia 2026 cho 3. Số dư bằng 0 thì chia hết.
+
+@card Thứ tự thực hiện phép tính
+Python tính theo đúng thứ tự trong Toán học: **trong ngoặc trước**, rồi lũy thừa, rồi nhân chia, cuối cùng là cộng trừ. Các phép cùng bậc tính từ trái sang phải.
+```run
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+print(2 * 3 ** 2)
+```
+Khi chưa chắc, cứ thêm ngoặc tròn. Thừa ngoặc không sao, thiếu ngoặc thì sai kết quả.
+
+@predict
+```py
+print(10 - 4 / 2)
+```
+- 3.0
+- 3
+- 8
+? Chia trước: `4 / 2` được `2.0`. Sau đó `10 - 2.0` được `8.0`. Có số thập phân tham gia thì kết quả là số thập phân.
+
+@fill
+Hình thang có đáy lớn 8, đáy nhỏ 5, chiều cao 4. Điền phép tính để in ra diện tích.
+```py
+print((8 «+» 5) «*» 4 «/» 2)
+```
+bank: - | // | **
+? Diện tích hình thang bằng tổng hai đáy nhân chiều cao rồi chia 2: (8 + 5) × 4 : 2 = 26.
+
+@code
+Một tiết học dài 45 phút. Với 200 phút, hãy in ra hai dòng: dòng đầu là số tiết học trọn vẹn, dòng sau là số phút còn dư.
+```starter
+# 200 phút được mấy tiết, dư mấy phút?
+
+```
+```solution
+print(200 // 45)
+print(200 % 45)
+```
+must: // :: Hãy dùng phép chia lấy phần nguyên //.
+must: % :: Hãy dùng phép chia lấy dư %.
+hint: Số tiết trọn vẹn là phần nguyên của phép chia 200 cho 45.
+hint: Dùng `200 // 45` cho số tiết và `200 % 45` cho số phút dư.
+? `200 // 45` được 4 tiết, `200 % 45` được 20 phút dư, vì 45 × 4 + 20 = 200.
+
+#BAI c1l3 | Biến: đặt tên cho giá trị | 8 | Lưu giá trị vào biến, đặt tên biến, cập nhật biến.
+
+@card Biến là gì?
+**Biến** là một cái tên gắn với một giá trị, để lần sau gọi tên là lấy được giá trị. Tạo biến bằng dấu `=`.
+```run
+chieu_dai = 8
+chieu_rong = 5
+print(chieu_dai * chieu_rong)
+```
+!> Dấu `=` trong Python là **phép gán**, đọc là "gán", không phải "bằng nhau". `chieu_dai = 8` nghĩa là: lấy giá trị 8 cất vào cái tên `chieu_dai`. Vế phải được tính trước, rồi mới gán cho tên ở vế trái.
+
+@predict
+```py
+x = 5
+x = x + 2
+print(x)
+```
+- 5
+- x + 2
+- Báo lỗi
+? Dòng 2 tính vế phải trước: `x + 2` là `5 + 2 = 7`, rồi gán 7 trở lại cho `x`. Trong Toán, x = x + 2 vô nghiệm, còn trong Python đó là lệnh "tăng x thêm 2".
+
+@card Quy tắc đặt tên biến
+- Chỉ gồm chữ cái, chữ số và dấu gạch dưới `_`.
+- Không bắt đầu bằng chữ số, không chứa dấu cách.
+- Phân biệt chữ hoa và chữ thường: `Diem` và `diem` là hai biến khác nhau.
+- Không trùng từ khóa của Python như `print`, `if`, `for`.
+
+Nên đặt tên **có nghĩa**, viết thường, nối các từ bằng gạch dưới: `diem_toan`, `so_hoc_sinh`. Tên rõ ràng giúp chương trình dễ đọc như một câu văn.
+
+@mcq
+Tên biến nào dưới đây hợp lệ?
++ `diem_tb`
+- `2lan`
+- `diem tb`
+- `diem-tb`
+? Tên biến không được bắt đầu bằng số, không có dấu cách. Dấu `-` là phép trừ nên cũng không dùng trong tên được.
+
+@predict
+Chú ý thứ tự các dòng.
+```py
+a = 3
+b = a
+a = 10
+print(a, b)
+```
+- 10 10
+- 3 3
+- 3 10
+? Dòng `b = a` lấy giá trị của `a` lúc đó (là 3) gán cho `b`. Về sau `a` đổi thành 10 thì `b` vẫn giữ 3.
+
+@card Cập nhật biến
+Viết `dem = dem + 1` để tăng biến thêm 1. Python có cách viết gọn hơn:
+
+| Viết gọn | Nghĩa là |
+| `dem += 1` | `dem = dem + 1` |
+| `tien -= 5000` | `tien = tien - 5000` |
+| `gia *= 2` | `gia = gia * 2` |
+```run
+diem = 7
+diem += 1.5
+print(diem)
+```
+
+@fill
+Tính chu vi hình chữ nhật có chiều dài 12 và chiều rộng 5.
+```py
+dai = 12
+rong = 5
+chu_vi = («dai» + rong) «*» 2
+print(«chu_vi»)
+```
+bank: Dai | + | "chu_vi"
+? Chu vi bằng (dài + rộng) × 2. Khi in giá trị của biến thì viết tên biến, không đặt trong ngoặc kép.
+
+@parsons
+Sắp xếp để tính tiền mua 4 quyển vở, mỗi quyển 15000 đồng.
+```py
+gia = 15000
+so_luong = 4
+tong = gia * so_luong
+print("Tổng tiền:", tong)
+```
+extra: print("Tổng tiền:", Tong)
+? Phải tạo biến trước rồi mới dùng được. Nếu dùng `tong` trước khi gán, Python báo `NameError`. Tên `Tong` viết hoa là một biến khác, chưa hề được tạo.
+
+@code
+Cho sẵn biến `canh` là độ dài cạnh hình vuông. Hãy tính rồi in ra chu vi và diện tích theo mẫu:
+```out
+Chu vi: 24
+Diện tích: 36
+```
+```starter
+canh = 6
+# Tính từ biến canh rồi in ra theo mẫu
+
+```
+```solution
+canh = 6
+chu_vi = canh * 4
+dien_tich = canh * canh
+print("Chu vi:", chu_vi)
+print("Diện tích:", dien_tich)
+```
+must: canh\s*\*|\*\s*canh :: Hãy tính từ biến canh, đừng tự điền sẵn kết quả.
+hint: Chu vi hình vuông bằng `canh * 4`, diện tích bằng `canh * canh`.
+hint: In chữ kèm số: `print("Chu vi:", chu_vi)`.
+? Nhờ tính từ biến, chỉ cần sửa dòng `canh = 6` là có ngay kết quả cho hình vuông khác.
+
+#BAI c1l4 | Kiểu dữ liệu | 8 | Số nguyên, số thập phân, chuỗi, đúng sai và cách đổi kiểu.
+
+@card Mỗi giá trị có một kiểu
+| Kiểu | Tên trong Python | Ví dụ |
+| Số nguyên | `int` | `42`, `-7`, `0` |
+| Số thập phân | `float` | `3.14`, `8.0` |
+| Chuỗi ký tự | `str` | `"Lớp 7A"`, `"42"` |
+| Đúng hoặc sai | `bool` | `True`, `False` |
+
+Hàm `type()` cho biết kiểu của một giá trị.
+```run
+print(type(42))
+print(type(3.14))
+print(type("42"))
+print(type(True))
+```
+
+@predict
+```py
+print(type(6 / 3))
+```
+- <class 'int'>
+- <class 'str'>
+- 2.0
+? Phép chia `/` luôn cho số thập phân, nên `6 / 3` là `2.0`, thuộc kiểu `float`.
+
+@card Chuỗi "5" khác số 5
+Với **số**, dấu `+` là phép cộng. Với **chuỗi**, dấu `+` là ghép hai chuỗi lại. Còn cộng một chuỗi với một số thì Python từ chối.
+```run
+print(5 + 5)
+print("5" + "5")
+```
+Bấm Chạy đoạn dưới để xem thông báo lỗi. Đọc dòng cuối cùng của thông báo: đó là tên lỗi và lý do.
+```run err
+print("5" + 5)
+```
+
+@predict
+```py
+print("12" + "3")
+```
+- 15
+- "12" + "3"
+- 12 3
+? Cả hai đều là chuỗi nên `+` ghép chúng lại thành chuỗi `123`.
+
+@card Đổi kiểu
+| Hàm | Việc làm | Ví dụ | Kết quả |
+| `int()` | đổi thành số nguyên | `int("12")` | `12` |
+| `float()` | đổi thành số thập phân | `float("7.5")` | `7.5` |
+| `str()` | đổi thành chuỗi | `str(12)` | `"12"` |
+| `round()` | làm tròn | `round(7.666, 2)` | `7.67` |
+```run
+print(int("12") + 3)
+print(int(7.9))
+print(round(7.9))
+print(round(7.666, 2))
+```
+!> `int(7.9)` **cắt bỏ** phần thập phân, được `7`. Muốn làm tròn thì dùng `round()`.
+
+@mcq
+Kết quả của `int("7") + 3` là gì?
++ `10`
+- `73`
+- `"73"`
+- Báo lỗi
+? `int("7")` đổi chuỗi `"7"` thành số 7, rồi `7 + 3 = 10`.
+
+@predict
+```py
+print(int(9.99), round(9.99))
+```
+- 10 10
+- 9 9
+- 9.99 10
+? `int()` cắt bỏ phần thập phân nên được 9. `round()` làm tròn đến số nguyên gần nhất nên được 10.
+
+@fill
+Biến `tuoi_chu` đang là chuỗi. Đổi nó thành số để tính tuổi năm sau.
+```py
+tuoi_chu = "15"
+tuoi = «int»(tuoi_chu)
+print(tuoi «+» 1)
+```
+bank: str | type | *
+? `int("15")` cho số nguyên 15, cộng 1 được 16.
+
+@fix
+Chương trình muốn in ra sĩ số sau khi nhận thêm 3 học sinh, tức là `45`, nhưng đang báo lỗi. Hãy sửa lại.
+```starter
+so_hs = "42"
+print(so_hs + 3)
+```
+```solution
+so_hs = "42"
+print(int(so_hs) + 3)
+```
+hint: `so_hs` đang là chuỗi, không cộng với số được.
+hint: Dùng `int(so_hs)` để đổi sang số trước khi cộng, hoặc bỏ ngoặc kép ở dòng 1.
+? `TypeError` xuất hiện khi làm phép tính với kiểu dữ liệu không phù hợp. Cách chữa là đổi kiểu cho đúng.
+
+#BAI c1l5 | Chuỗi và f-string | 8 | Ghép chuỗi, đo độ dài và trình bày kết quả bằng f-string.
+
+@card Ghép và lặp chuỗi
+Dấu `+` ghép hai chuỗi, dấu `*` lặp chuỗi nhiều lần, hàm `len()` đếm số ký tự.
+```run
+ho = "Nguyễn"
+ten = "An"
+print(ho + " " + ten)
+print("=" * 20)
+print(len(ten))
+```
+
+@predict
+```py
+print("ha" * 3)
+```
+- ha3
+- ha ha ha
+- Báo lỗi
+? Nhân chuỗi với số nguyên là lặp chuỗi đó nhiều lần, viết liền nhau.
+
+@mcq
+`len("Toán học")` bằng bao nhiêu?
++ `8`
+- `7`
+- `2`
+- `10`
+? Có 4 chữ trong "Toán", 3 chữ trong "học" và 1 dấu cách. Dấu cách cũng là một ký tự.
+
+@card f-string: chèn giá trị vào câu
+Đặt chữ `f` ngay trước dấu ngoặc kép, rồi viết tên biến trong cặp ngoặc nhọn `{}`. Python sẽ thay bằng giá trị của biến.
+```run
+ten = "Lan"
+diem = 8.5
+print(f"Em {ten} đạt {diem} điểm")
+print(f"Gấp đôi là {diem * 2}")
+```
+Trong ngoặc nhọn viết được cả một phép tính. Đây là cách trình bày kết quả gọn và dễ đọc nhất.
+
+@fill
+Hoàn thành câu lệnh để in ra `Lớp 7A có 42 học sinh`.
+```py
+lop = "7A"
+si_so = 42
+print(«f»"Lớp {lop} có «{si_so}» học sinh")
+```
+bank: s | (si_so) | si_so
+? Thiếu chữ `f` thì Python in nguyên văn cả ngoặc nhọn. Biến phải nằm trong `{}` mới được thay bằng giá trị.
+
+@card Làm tròn khi in
+Thêm `:.2f` sau tên biến để in đúng 2 chữ số thập phân. Đổi số 2 thành số khác để lấy số chữ số mong muốn.
+```run
+tb = 23 / 3
+print(tb)
+print(f"Điểm trung bình: {tb:.2f}")
+print(f"Làm tròn một chữ số: {tb:.1f}")
+```
+
+@predict
+```py
+gia = 12.5
+print(f"{gia:.2f} đồng")
+```
+- 12.5 đồng
+- 12.5:.2f đồng
+- 13 đồng
+? `:.2f` in đúng 2 chữ số sau dấu chấm, thiếu thì thêm số 0.
+
+@code
+Cho sẵn tên và điểm hai môn. Hãy tính điểm trung bình rồi in ra đúng mẫu:
+```out
+Minh: trung bình 7.5
+```
+```starter
+ten = "Minh"
+toan = 8
+van = 7
+# Tính điểm trung bình rồi in ra theo mẫu
+
+```
+```solution
+ten = "Minh"
+toan = 8
+van = 7
+tb = (toan + van) / 2
+print(f"{ten}: trung bình {tb}")
+```
+must: toan :: Hãy tính từ hai biến toan và van.
+hint: Trung bình cộng: `tb = (toan + van) / 2`. Đừng quên ngoặc tròn.
+hint: Dùng f-string: `print(f"{ten}: trung bình {tb}")`.
+? Thiếu ngoặc thì Python tính `van / 2` trước rồi mới cộng `toan`, kết quả sẽ sai.
+
+#BAI c1l6 | Nhập dữ liệu từ bàn phím | 8 | Dùng input() để chương trình hỏi người dùng.
+
+@card Hàm input()
+`input()` dừng chương trình lại, chờ người dùng gõ rồi trả về nội dung đã gõ. Câu trong ngoặc là lời nhắc hiện ra cho người dùng.
+
+Bấm **Chạy**, app sẽ hiện ô để bạn gõ câu trả lời.
+```run in=An
+ten = input("Bạn tên gì? ")
+print("Chào", ten)
+```
+
+@card input() luôn trả về chuỗi
+Dù người dùng gõ số, `input()` vẫn trả về **chuỗi**. Muốn tính toán thì phải đổi kiểu bằng `int()` hoặc `float()`.
+```run in=12
+tuoi = int(input("Bạn bao nhiêu tuổi? "))
+print("Năm sau bạn", tuoi + 1, "tuổi")
+```
+Cách viết `int(input(...))` là lồng hai hàm: `input` chạy trước để lấy chuỗi, sau đó `int` đổi chuỗi thành số.
+
+@predict
+Giả sử người dùng gõ `5`.
+```py
+a = input()
+print(a * 2)
+```
+in: 5
+- 10
+- Báo lỗi
+- 5 5
+? `a` là chuỗi `"5"`, chưa đổi sang số. Nhân chuỗi với 2 là lặp chuỗi hai lần, được `55`.
+
+@mcq
+Người dùng sẽ gõ điểm có phần thập phân, ví dụ `7.5`. Cách đọc nào đúng?
++ `diem = float(input("Điểm: "))`
+- `diem = int(input("Điểm: "))`
+- `diem = input(float("Điểm: "))`
+- `diem = input("Điểm: ")`
+? Số có phần thập phân phải đổi bằng `float()`. `int("7.5")` sẽ báo lỗi, còn để nguyên `input()` thì `diem` vẫn là chuỗi.
+
+@fill
+Đọc độ dài cạnh hình vuông (có thể là số thập phân) rồi in chu vi.
+```py
+canh = «float»(«input»("Cạnh: "))
+print(canh * 4)
+```
+in: 2.5
+bank: str | print | int
+? `input` lấy chuỗi người dùng gõ, `float` đổi chuỗi đó thành số thập phân.
+
+@parsons
+Sắp xếp để chương trình nhập hai số nguyên rồi in tổng.
+```py
+a = int(input("Số thứ nhất: "))
+b = int(input("Số thứ hai: "))
+tong = a + b
+print("Tổng là", tong)
+```
+in: 3|4
+extra: tong = a + B
+? Phải nhập xong cả hai số rồi mới tính tổng, tính xong mới in.
+
+@code
+Viết chương trình nhập chiều dài rồi chiều rộng của hình chữ nhật (hai số nguyên, mỗi số gõ một lần), sau đó in chu vi và diện tích theo mẫu. Ví dụ nhập `8` và `5`:
+```out
+Chu vi: 26
+Diện tích: 40
+```
+```starter
+dai = int(input("Chiều dài: "))
+# Nhập tiếp chiều rộng, rồi tính và in
+
+```
+```solution
+dai = int(input("Chiều dài: "))
+rong = int(input("Chiều rộng: "))
+print("Chu vi:", (dai + rong) * 2)
+print("Diện tích:", dai * rong)
+```
+test: 8|5
+test: 10|3
+test: 1|1
+hint: Nhập chiều rộng giống hệt cách nhập chiều dài: `rong = int(input("Chiều rộng: "))`.
+hint: Chu vi là `(dai + rong) * 2`, diện tích là `dai * rong`.
+? App chấm bằng nhiều bộ số khác nhau, nên chương trình phải tính từ số được nhập chứ không in sẵn kết quả.
+
+@code Thử thách cuối chương
+Viết chương trình hỏi tên và năm sinh, rồi in ra lời chào cho biết tuổi của người đó vào năm 2027. Ví dụ nhập `An` rồi `2013`:
+```out
+Chào An, năm 2027 bạn 14 tuổi.
+```
+```starter
+# Nhập tên, nhập năm sinh, rồi in lời chào theo mẫu
+
+```
+```solution
+ten = input("Tên: ")
+nam_sinh = int(input("Năm sinh: "))
+tuoi = 2027 - nam_sinh
+print(f"Chào {ten}, năm 2027 bạn {tuoi} tuổi.")
+```
+test: An|2013
+test: Bình|2012
+test: Chi|1993
+hint: Tên giữ nguyên là chuỗi, còn năm sinh phải đổi sang số bằng `int()`.
+hint: Tuổi bằng `2027 - nam_sinh`. In bằng f-string cho đúng dấu phẩy và dấu chấm.
+? Bài này gom đủ cả chương: nhập liệu, đổi kiểu, biến, phép tính và f-string.

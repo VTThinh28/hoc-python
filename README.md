@@ -1,0 +1,44 @@
+# Học Python
+
+App tự học lập trình Python bằng tiếng Việt, đi từ con số 0. Cài được trên điện thoại và máy tính, chạy được khi không có mạng.
+
+Mở app: https://vtthinh28.github.io/hoc-python/
+
+## App có gì
+
+- **8 chương, 42 bài học ngắn**: mỗi bài đi từ ví dụ chạy được, qua đoán kết quả, điền chỗ trống, xếp dòng lệnh, rồi mới tự viết chương trình.
+- **Python thật chạy ngay trong trình duyệt** (Pyodide 314.0.8, Python 3.14), không cần cài gì thêm.
+- **Ôn tập ngắt quãng**: câu hỏi cũ quay lại sau 1, 3, 7, 14, 30, 60 ngày.
+- **Sân chơi** để viết chương trình tùy ý, **Sổ tay** tra nhanh cú pháp, trang **Cách học hiệu quả** và **Tư liệu chọn lọc**.
+- Ví dụ lấy từ Toán phổ thông và công việc của giáo viên: ƯCLN, số nguyên tố, phương trình bậc hai, bảng tần số, sổ điểm, sinh phiếu bài tập.
+
+## Cấu trúc kho
+
+| Thư mục | Nội dung |
+| --- | --- |
+| `docs/` | App đã dựng xong, GitHub Pages phát từ đây |
+| `docs/js/` | Mã của app; `harness.py` là bộ chạy và chấm bài dùng chung cho app và công cụ dựng |
+| `docs/pyodide/` | Pyodide tự lưu trữ, để app chạy được khi không có mạng |
+| `content/` | Bài học viết bằng văn bản thuần, xem `content/HUONG-DAN.md` |
+| `tools/build.py` | Dựng `content/` thành `docs/data/content.json`, chạy kiểm mọi đoạn mã |
+| `tools/t_*.cjs` | Chạy thử app trong Chrome không giao diện |
+
+## Sửa bài học
+
+```
+python3 -I tools/build.py
+```
+
+Lệnh này đọc `content/*.txt`, chạy mọi ví dụ và lời giải bằng Python thật để lấy kết quả đúng, báo lỗi nếu có bài sai, rồi ghi `docs/data/content.json`.
+
+Chạy thử app trên máy:
+
+```
+cd docs && python3 -m http.server 8765
+NODE_PATH=$(npm root -g) node tools/t_app.cjs mobile     # đi hết 42 bài như người học
+NODE_PATH=$(npm root -g) node tools/t_offline.cjs        # thử khi mất mạng
+```
+
+## Giấy phép của các phần đi kèm
+
+Pyodide (MPL-2.0), phông Be Vietnam Pro, Patrick Hand, JetBrains Mono (SIL Open Font License 1.1).
