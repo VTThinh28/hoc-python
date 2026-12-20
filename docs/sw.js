@@ -3,7 +3,7 @@
    - Phần còn lại (trang, mã, bài học): lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu. */
 "use strict";
 
-var SHELL = "hocpython-app-v1";
+var SHELL = "hocpython-app-v2";
 var HEAVY = "hocpython-python-314.0.8-v1";
 
 var SHELL_FILES = [
@@ -11,7 +11,7 @@ var SHELL_FILES = [
   "js/store.js", "js/editor.js", "js/runner.js", "js/steps.js", "js/platform.js", "js/app.js",
   "js/pyworker.js", "js/harness.py",
   "icons/icon-32.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
-  "icons/maskable-192.png", "icons/maskable-512.png"
+  "icons/maskable-192.png", "icons/maskable-512.png", "icons/qr.svg"
 ];
 
 var HEAVY_FILES = [

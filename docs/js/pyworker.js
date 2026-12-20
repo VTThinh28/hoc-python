@@ -49,6 +49,13 @@ self.onmessage = function (ev) {
   postMessage({ type: "result", id: m.id, result: result });
 };
 
-boot().catch(function (e) {
-  postMessage({ type: "fail", error: String((e && e.message) || e) });
-});
+/* Khi một tệp của Pyodide không tải được, lỗi có thể nổi lên ở chỗ khác chứ không làm boot() dừng.
+   Trong lúc khởi động, coi mọi lỗi như vậy là khởi động hỏng để giao diện báo ngay cho người học. */
+function bootFailed(e) {
+  if (run) return;
+  var why = e && (e.reason || e.error || e);
+  postMessage({ type: "fail", error: String((why && why.message) || why || "không rõ") });
+}
+self.addEventListener("unhandledrejection", bootFailed);
+
+boot().catch(bootFailed);
