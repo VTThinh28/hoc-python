@@ -1,7 +1,7 @@
 /* Học Python: các màn hình của app (Học, Ôn tập, Sân chơi, Sổ tay, Thêm) và màn hình làm bài. */
 "use strict";
 (function () {
-  var VERSION = "1.0 (21/12/2026)";
+  var VERSION = "1.1 (21/12/2026)";
   var C = null;
   var lessonById = {}, exById = {}, order = [];
   var player = null;
@@ -50,14 +50,14 @@
 
   /* ---------- điều hướng ---------- */
   var TABS = { "hoc": home, "on-tap": review, "san-choi": play, "so-tay": cheats, "them": more };
-  var PAGES = { "meo-hoc": tips, "tu-lieu": resources, "cai-dat": settings, "cai-app": installPage, "chuyen-may": transfer, "gioi-thieu": about };
+  var PAGES = { "cai-python": setup, "meo-hoc": tips, "tu-lieu": resources, "cai-dat": settings, "cai-app": installPage, "chuyen-may": transfer, "gioi-thieu": about };
 
   function route() {
     var name = (location.hash || "#hoc").slice(1);
     closePlayer();
     var lesson = name.indexOf("bai-") === 0 ? lessonById[name.slice(4)] : null;
     var page = lesson ? "hoc" : name === "on-luyen" ? "on-tap" : (TABS[name] || PAGES[name]) ? name : "hoc";
-    var tab = TABS[page] ? page : "them";
+    var tab = TABS[page] ? page : page === "cai-python" ? "hoc" : "them";
     document.querySelectorAll(".nav a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -92,6 +92,14 @@
     var xp = HP.store.xpToday(), goal = st.set.goal, streak = HP.store.streak();
     head("Học Python", "Mỗi ngày một bài ngắn. Đọc, đoán, rồi tự gõ lệnh và chạy ngay.");
 
+    // Mục đầu tiên: hướng dẫn cài Python lên máy tính, điện thoại và lưu ý khi dùng.
+    var start = el("a", "sheet row startcard");
+    start.href = "#cai-python";
+    start.innerHTML = `<span class="grow"><span class="chip${st.guide ? " green" : ""}">${st.guide ? "Đã xem" : "Bắt đầu ở đây"}</span>` +
+      "<strong>Cài Python lên máy tính và điện thoại</strong>" +
+      `<span class="sub">Hướng dẫn cài từng bước và những lưu ý khi dùng Python.</span></span>${CARET}`;
+    $view.appendChild(start);
+
     var hero = el("section", "sheet hero");
     hero.innerHTML =
       `<div class="ring" style="--p:${Math.min(100, Math.round(xp / goal * 100))}" role="img" aria-label="Hôm nay ${xp} trên ${goal} điểm"><div>${xp}<small>trên ${goal}</small></div></div>` +
@@ -121,7 +129,7 @@
     var ins = HP.platform.installState();
     if (ins === "ready" || ins === "manual" || ins === "claude-ready") {
       var ic = el("section", "sheet row");
-      ic.innerHTML = `<div class="grow"><strong>Cài app lên máy</strong><div class="sub">Mở nhanh từ màn hình chính, học được cả khi không có mạng.</div></div><a class="btn small" href="#cai-app">Xem cách cài</a>`;
+      ic.innerHTML = `<div class="grow"><strong>Cài app Học Python lên máy</strong><div class="sub">Mở nhanh từ màn hình chính, học được cả khi không có mạng.</div></div><a class="btn small" href="#cai-app">Xem cách cài</a>`;
       $view.appendChild(ic);
     }
 
@@ -439,9 +447,10 @@
     var m = el("nav", "sheet menu");
     m.setAttribute("aria-label", "Các mục khác");
     m.innerHTML = [
+      ["cai-python", "Cài Python lên máy tính và điện thoại", "Hướng dẫn cài từng bước và lưu ý khi dùng"],
       ["meo-hoc", "Cách học Python hiệu quả", "Những cách học đã được nghiên cứu kiểm chứng"],
       ["tu-lieu", "Tư liệu chọn lọc", "Khóa học, sách, trang luyện tập đáng tin, phần lớn miễn phí"],
-      ["cai-app", "Cài app lên máy", "Điện thoại và máy tính, dùng được khi không có mạng"],
+      ["cai-app", "Cài app Học Python lên máy", "Điện thoại và máy tính, dùng được khi không có mạng"],
       ["chuyen-may", "Chuyển tiến độ sang máy khác", "Mang kết quả học từ điện thoại sang máy tính và ngược lại"],
       ["cai-dat", "Cài đặt", "Giao diện sáng tối, cỡ chữ mã, mục tiêu mỗi ngày"],
       ["gioi-thieu", "Giới thiệu", "App này gồm những gì"]
@@ -449,6 +458,43 @@
     $view.appendChild(m);
     // Trong Claude: nút chia sẻ của nền tảng (tự ẩn ở nơi không dùng được).
     if (HP.platform.inClaude) $view.appendChild(el("div", "sharerow", "<claude-share></claude-share>"));
+  }
+
+  /* Máy đang dùng, để mở sẵn mục hướng dẫn hợp với nó. */
+  function device() {
+    var ua = navigator.userAgent || "";
+    if (/Android/i.test(ua)) return "android";
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+    if (/Mac/i.test(navigator.platform || "")) return "mac";
+    return "win";
+  }
+
+  function setup() {
+    var st = HP.store.get();
+    if (!st.guide) { st.guide = Date.now(); HP.store.save(true); }
+    head("Cài Python lên máy", "Cách cài trên máy tính, trên điện thoại và những lưu ý khi dùng Python.", "hoc");
+    var G = C.setup || { intro: "", groups: [] };
+    if (G.intro) $view.appendChild(el("div", "prose", G.intro));
+    var mine = device();
+    G.groups.forEach(function (g) {
+      var h = el("h2", "grouphead", esc(g.group));
+      $view.appendChild(h);
+      if (g.note) $view.appendChild(el("p", "sub groupnote", g.note));
+      g.items.forEach(function (it) {
+        var d = el("details", "sheet acc");
+        d.innerHTML = `<summary>${esc(it.title)}${it.key === mine ? '<span class="chip">Máy này</span>' : ""}${CARET}</summary><div class="prose"></div>`;
+        function fill() {
+          var body = d.querySelector(".prose");
+          if (d.open && !body.dataset.done) { body.innerHTML = it.html; HP.hydrate(body); body.dataset.done = "1"; }
+        }
+        d.addEventListener("toggle", fill);
+        if (it.key === mine) { d.open = true; fill(); }
+        $view.appendChild(d);
+      });
+    });
+    var go = el("a", "btn primary wide", Object.keys(st.lessons).length ? "Quay lại học" : "Vào học bài đầu tiên");
+    go.href = "#hoc";
+    $view.appendChild(go);
   }
 
   function tips() {
@@ -517,7 +563,7 @@
 
   var installShown = "", installWatching = false;
   function installPage() {
-    head("Cài app lên máy", "Cài xong, app có biểu tượng riêng, mở như mọi ứng dụng khác và học được khi không có mạng.", "them");
+    head("Cài app Học Python lên máy", "Cài xong, app có biểu tượng riêng, mở như mọi ứng dụng khác và học được khi không có mạng.", "them");
     var state = HP.platform.installState();
     var s = el("section", "sheet stack");
     if (state === "installed") s.innerHTML = '<h3>App đã được cài trên máy này</h3><p class="sub">Bạn đang mở app từ biểu tượng đã cài.</p>';

@@ -372,3 +372,16 @@ code, pre, .ed, .ed textarea, .keys button, .console, .blank, .tok, .pline, text
 .qrbox h3 { margin: 0 0 4px; }
 .qrbox .addr { margin: 6px 0 0; font-family: var(--font-code); font-size: 13.5px; font-weight: 700; color: var(--violet); word-break: break-all; }
 @media (max-width: 420px) { .qrbox img { width: 104px; height: 104px; } }
+
+/* ---------- mục "Bắt đầu ở đây": cài Python ---------- */
+.startcard { text-decoration: none; color: inherit; border-left: 5px solid var(--red); }
+.startcard .grow { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0; }
+.startcard strong { font-size: 17px; line-height: 1.3; }
+.startcard .caret { flex: none; width: 18px; height: 18px; stroke: var(--ink-2); fill: none; stroke-width: 2; }
+.startcard:hover { border-color: var(--violet); border-left-color: var(--red); }
+.grouphead { font-family: var(--font-hand); font-weight: 400; font-size: 27px; color: var(--violet); margin-top: 10px; }
+.groupnote { margin-top: -8px; }
+.acc > summary .chip { font-size: 12px; padding: 2px 8px; flex: none; }
+.acc > summary .chip + .caret { margin-left: 0; }
+.acc > summary .chip { margin-left: auto; }
+pre.cmd::before { content: "> "; color: var(--chalk-dim); }

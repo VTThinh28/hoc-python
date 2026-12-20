@@ -20,6 +20,7 @@ HP.store = (function () {
       set: { theme: "auto", size: 15, goal: 50, t: 0 },
       drafts: {},    // id bài tập -> mã đang viết dở (chỉ lưu trên máy này)
       pos: null,     // bài đang học dở (chỉ lưu trên máy này)
+      guide: 0,      // lúc mở mục "Bắt đầu ở đây" lần đầu (chỉ lưu trên máy này)
       t: 0
     };
   }
@@ -186,7 +187,7 @@ HP.store = (function () {
     } catch (e) { return false; }
   }
 
-  function reset() { state = fresh(); save(); }
+  function reset() { var seen = state.guide; state = fresh(); state.guide = seen; save(); }
 
   return {
     load: load, save: save, get: function () { return state; },
