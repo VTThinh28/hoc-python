@@ -16,12 +16,13 @@ Mở app: https://vtthinh28.github.io/hoc-python/
 
 | Thư mục | Nội dung |
 | --- | --- |
-| `docs/` | App đã dựng xong, GitHub Pages phát từ đây |
+| `docs/` | App đã dựng xong. GitHub Pages phát từ nhánh `gh-pages`, là bản tách của thư mục này |
 | `docs/js/` | Mã của app; `harness.py` là bộ chạy và chấm bài dùng chung cho app và công cụ dựng |
 | `docs/pyodide/` | Pyodide tự lưu trữ, để app chạy được khi không có mạng |
 | `content/` | Bài học viết bằng văn bản thuần, xem `content/HUONG-DAN.md` |
 | `tools/build.py` | Dựng `content/` thành `docs/data/content.json`, chạy kiểm mọi đoạn mã |
 | `tools/t_*.cjs` | Chạy thử app trong Chrome không giao diện |
+| `trang-claude/` | Trang lối vào đặt trong Claude: nút mở app, mã QR, cách cài. Trang trong Claude không tải được Pyodide nên không chạy app ở đó |
 
 ## Sửa bài học
 
@@ -38,6 +39,15 @@ cd docs && python3 -m http.server 8765
 NODE_PATH=$(npm root -g) node tools/t_app.cjs mobile     # đi hết 42 bài như người học
 NODE_PATH=$(npm root -g) node tools/t_offline.cjs        # thử khi mất mạng
 ```
+
+## Đưa bản mới lên trang
+
+```
+git push origin main
+git push origin $(git subtree split --prefix docs main):refs/heads/gh-pages
+```
+
+Vỏ app (HTML, CSS, JS, dữ liệu bài học) lấy bản trên mạng trước, nên máy đã cài tự nhận bản mới khi có mạng. Khi thêm tệp mới vào vỏ app thì ghi tệp đó vào `SHELL_FILES` và tăng số trong `SHELL` ở `docs/sw.js`, để tệp được lưu sẵn cho lúc mất mạng.
 
 ## Giấy phép của các phần đi kèm
 
