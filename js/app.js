@@ -542,6 +542,9 @@
     var off = HP.platform.offlineState();
     if (off === "ready") $view.appendChild(el("div", "callout good", "<strong>Đã lưu đủ về máy.</strong> Từ giờ bạn mở app và chạy Python được cả khi không có mạng."));
     else if (off === "loading") $view.appendChild(el("div", "callout", "<strong>Đang lưu app về máy</strong> (khoảng 13 MB, chỉ tải một lần). Hãy giữ app mở thêm một lát. Xong thì dòng này sẽ đổi."));
+    $view.appendChild(el("section", "sheet qrbox",
+      '<img src="icons/qr.svg" width="132" height="132" alt="Mã QR dẫn tới địa chỉ của app">' +
+      `<div><h3>Mở app trên điện thoại</h3><p class="sub">Đưa camera điện thoại vào mã QR này, hoặc gõ địa chỉ:</p><p class="addr">${esc(HP.platform.webUrl.replace("https://", ""))}</p></div>`));
     $view.appendChild(el("section", "sheet prose",
       "<h3>Điện thoại Android (Chrome)</h3><ol><li>Mở app bằng Chrome.</li><li>Bấm nút ba chấm ở góc trên bên phải.</li><li>Chọn <strong>Thêm vào màn hình chính</strong>, rồi chọn <strong>Cài đặt</strong>.</li><li>Biểu tượng Học Python xuất hiện ở màn hình chính.</li></ol>" +
       "<h3>Điện thoại Samsung (Samsung Internet)</h3><ol><li>Bấm nút ba gạch ở góc dưới.</li><li>Chọn <strong>Thêm vào</strong>, rồi chọn <strong>Màn hình chờ</strong>.</li></ol>" +

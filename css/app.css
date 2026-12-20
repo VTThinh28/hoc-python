@@ -367,3 +367,8 @@ code, pre, .ed, .ed textarea, .keys button, .console, .blank, .tok, .pline, text
 }
 .tablewrap code { white-space: nowrap; }
 .sharerow { display: flex; justify-content: center; margin-top: 14px; --claude-color: var(--ink); --claude-background: var(--sheet); --claude-radius: 10px; --claude-font-family: var(--font-body); }
+.qrbox { display: flex; gap: 16px; align-items: center; }
+.qrbox img { flex: none; width: 132px; height: 132px; border-radius: 8px; border: 1px solid var(--line); background: #fff; padding: 4px; }
+.qrbox h3 { margin: 0 0 4px; }
+.qrbox .addr { margin: 6px 0 0; font-family: var(--font-code); font-size: 13.5px; font-weight: 700; color: var(--violet); word-break: break-all; }
+@media (max-width: 420px) { .qrbox img { width: 104px; height: 104px; } }

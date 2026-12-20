@@ -65,6 +65,7 @@ HP.explain = function (err) {
   if (t === "FileNotFoundError") return "Không tìm thấy tệp. Hãy kiểm tra tên tệp, hoặc tạo tệp trước khi đọc.";
   if (t === "UnboundLocalError") return "Biến được dùng trong hàm trước khi gán giá trị. Hãy truyền nó vào hàm qua tham số.";
   if (t === "QuaNhieu") return "Chương trình in ra quá nhiều nên đã bị dừng. Thường là do vòng lặp không có điểm kết thúc.";
+  if (t === "KhongTai") return "App chưa tải được bộ chạy Python về máy. Hãy kiểm tra kết nối mạng rồi bấm chạy lại. Lần đầu app cần tải khoảng 13 MB, từ lần sau thì không cần mạng nữa.";
   if (t === "LoiHeThong") return "App gặp trục trặc khi chạy Python: " + m;
   return "Chương trình dừng vì gặp lỗi. Hãy đọc dòng cuối của thông báo: đó là tên lỗi và nguyên nhân.";
 };
@@ -76,10 +77,10 @@ HP.errbox = function (r) {
     return box;
   }
   var e = r.err;
-  var head = e.line ? "Lỗi ở dòng " + e.line : "Có lỗi";
+  var head = e.line ? "Lỗi ở dòng " + e.line : e.type === "KhongTai" ? "Chưa chạy được Python" : "Có lỗi";
   var last = (e.text || "").trim().split("\n").pop() || (e.type + ": " + e.msg);
   box.innerHTML = "<strong>" + head + "</strong>" +
-    (e.type === "QuaNhieu" || e.type === "LoiHeThong" ? "" : '<span class="eline">' + HP.esc(last) + "</span>") +
+    (e.type === "QuaNhieu" || e.type === "LoiHeThong" || e.type === "KhongTai" ? "" : '<span class="eline">' + HP.esc(last) + "</span>") +
     "<span>" + HP.esc(HP.explain(e)) + "</span>" +
     (e.text ? "<details><summary>Xem nguyên văn thông báo của Python</summary><pre>" + HP.esc(e.text) + "</pre></details>" : "");
   return box;
