@@ -225,10 +225,10 @@ pre.out, .console { background: var(--board-2); color: var(--chalk); border-left
 .chapter .bar { height: 5px; border-radius: 3px; background: var(--violet-soft); margin-top: 7px; overflow: hidden; }
 .chapter .bar i { display: block; height: 100%; background: var(--violet); border-radius: 3px; }
 .chapter .caret { flex: none; width: 18px; height: 18px; stroke: var(--ink-2); fill: none; stroke-width: 2; transition: transform 0.15s; }
-.chapter[open] .caret { transform: rotate(90deg); }
+.chapter[open] > summary .caret { transform: rotate(90deg); }
 .lessons { border-top: 1px solid var(--line); }
 .lesson { display: flex; gap: 12px; align-items: center; padding: 12px 16px; text-decoration: none; color: inherit; border-bottom: 1px solid var(--line); }
-.lesson:last-child { border-bottom: 0; }
+.lessons > :last-child { border-bottom: 0; }
 .lesson .mark { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .lesson.done .mark { border-color: var(--red); color: var(--red); font-family: var(--font-hand); font-size: 17px; font-weight: 400; }
 .lesson.cur .mark { border-color: var(--violet); background: var(--violet); color: var(--on-violet); }
@@ -246,7 +246,10 @@ pre.out, .console { background: var(--board-2); color: var(--chalk); border-left
 .ruler { flex: 1; height: 16px; border-radius: 3px; position: relative; overflow: hidden; background: var(--violet-soft);
   background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / var(--n) - 1.5px), var(--line) calc(100% / var(--n) - 1.5px), var(--line) calc(100% / var(--n))); background-size: 100% 100%; }
 .ruler i { position: absolute; inset: 0 auto 0 0; width: calc(var(--i) / var(--n) * 100%); background: var(--violet); opacity: 0.85; transition: width 0.25s ease; }
-.pcount { flex: none; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 38px; text-align: right; }
+.pcount { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet);
+  font-size: 13px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; cursor: pointer; }
+.pcount svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.pcount[aria-expanded="true"] { border-color: var(--violet); color: var(--violet); }
 .pbody { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .pstep { max-width: 720px; margin: 0 auto; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 14px; }
 .pstep > .kind { font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--violet); }
@@ -385,3 +388,34 @@ code, pre, .ed, .ed textarea, .keys button, .console, .blank, .tok, .pline, text
 .acc > summary .chip + .caret { margin-left: 0; }
 .acc > summary .chip { margin-left: auto; }
 pre.cmd::before { content: "> "; color: var(--chalk-dim); }
+
+/* ---------- màn hình làm bài: quay lại bước trước, danh sách các bước ---------- */
+.pnav { display: flex; gap: 8px; align-items: stretch; }
+.pnav .wide { flex: 1; min-width: 0; }
+.navbtn { flex: none; width: 52px; padding: 0; display: grid; place-items: center; }
+.navbtn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.navbtn:disabled { opacity: 0.35; }
+.pstep > .kind { display: flex; align-items: center; gap: 8px; }
+.pstep > .kind .chip { text-transform: none; letter-spacing: 0; font-size: 12px; padding: 2px 8px; }
+.psteps { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--paper); border-top: 1px solid var(--line); }
+.psteps .inner { max-width: 720px; margin: 0 auto; padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 8px; }
+.psteps h2 { font-family: var(--font-hand); font-weight: 400; font-size: 26px; color: var(--violet); }
+.psteps ol { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.psteps li button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; min-height: 52px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); color: inherit; font: inherit; cursor: pointer; }
+.psteps li button .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--violet-soft); color: var(--violet); font-weight: 700; font-size: 14px; }
+.psteps li button .grow { display: flex; flex-direction: column; min-width: 0; }
+.psteps li button small { color: var(--ink-2); font-size: 13px; }
+.psteps li button.cur { border-color: var(--violet); box-shadow: inset 4px 0 0 var(--violet); }
+.psteps li button:disabled { opacity: 0.45; cursor: default; }
+.player.listing .pbody { display: none; }
+
+/* ---------- luyện thêm của từng bài ---------- */
+.extra { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 58px; min-height: 42px; text-decoration: none; color: inherit; font-size: 14px;
+  border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--violet-soft) 45%, transparent); }
+.extra .grow { font-weight: 600; color: var(--violet); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.extra .st { flex: none; color: var(--ink-2); font-size: 13px; }
+.extra.done .st { color: var(--good); font-weight: 600; }
+.extra.locked { background: transparent; }
+.extra.locked .grow { color: var(--ink-2); font-weight: 500; }
+.extra .caret { flex: none; width: 16px; height: 16px; stroke: var(--ink-2); fill: none; stroke-width: 2; }

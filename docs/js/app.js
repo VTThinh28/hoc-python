@@ -1,7 +1,7 @@
 /* Học Python: các màn hình của app (Học, Ôn tập, Sân chơi, Sổ tay, Thêm) và màn hình làm bài. */
 "use strict";
 (function () {
-  var VERSION = "1.1 (21/12/2026)";
+  var VERSION = "1.2 (22/12/2026)";
   var C = null;
   var lessonById = {}, exById = {}, order = [];
   var player = null;
@@ -37,9 +37,17 @@
         le.no = order.length + 1;
         order.push(le);
         lessonById[le.id] = le;
-        le.steps.forEach(function (st) { if (st.id) exById[st.id] = { step: st, lesson: le }; });
+        le.extra = le.extra || [];
+        le.steps.concat(le.extra).forEach(function (st) { if (st.id) exById[st.id] = { step: st, lesson: le }; });
       });
     });
+  }
+
+  /* Phần luyện thêm của một bài: n bài tập, done bài đã làm, rec là kết quả lần làm xong (nếu có). */
+  function extraState(lesson) {
+    var ex = HP.store.get().ex;
+    var ids = lesson.extra.filter(function (s) { return s.id; }).map(function (s) { return s.id; });
+    return { n: ids.length, done: ids.filter(function (id) { return ex[id]; }).length, rec: HP.store.get().extras[lesson.id] || null };
   }
 
   function nextLesson() {
@@ -56,7 +64,9 @@
     var name = (location.hash || "#hoc").slice(1);
     closePlayer();
     var lesson = name.indexOf("bai-") === 0 ? lessonById[name.slice(4)] : null;
-    var page = lesson ? "hoc" : name === "on-luyen" ? "on-tap" : (TABS[name] || PAGES[name]) ? name : "hoc";
+    var extra = name.indexOf("luyen-") === 0 ? lessonById[name.slice(6)] : null;
+    if (extra && !extra.extra.length) extra = null;
+    var page = lesson || extra ? "hoc" : name === "on-luyen" ? "on-tap" : (TABS[name] || PAGES[name]) ? name : "hoc";
     var tab = TABS[page] ? page : page === "cai-python" ? "hoc" : "them";
     document.querySelectorAll(".nav a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -67,6 +77,7 @@
     badge();
     window.scrollTo(0, 0);
     if (lesson) openLesson(lesson);
+    else if (extra) openExtra(extra);
     else if (name === "on-luyen") openReview();
   }
 
@@ -126,6 +137,19 @@
       rv.innerHTML = `<div class="grow"><strong>Ôn tập hôm nay: ${due} câu</strong><div class="sub">Ôn trước khi học bài mới sẽ nhớ lâu hơn.</div></div><a class="btn small" href="#on-luyen">Ôn ngay</a>`;
       $view.appendChild(rv);
     }
+    var left = 0, firstLeft = null;
+    order.forEach(function (l) {
+      if (!st.lessons[l.id] || !l.extra.length) return;
+      var x = extraState(l);
+      if (x.rec || x.done >= x.n) return;
+      left += x.n - x.done;
+      if (!firstLeft) firstLeft = l;
+    });
+    if (firstLeft) {
+      var more = el("section", "sheet row");
+      more.innerHTML = `<div class="grow"><strong>Luyện thêm: còn ${left} bài tập</strong><div class="sub">Bài tập thêm của những bài bạn đã học, bắt đầu từ bài ${firstLeft.no}.</div></div><a class="btn small" href="#luyen-${firstLeft.id}">Làm ngay</a>`;
+      $view.appendChild(more);
+    }
     var ins = HP.platform.installState();
     if (ins === "ready" || ins === "manual" || ins === "claude-ready") {
       var ic = el("section", "sheet row");
@@ -142,18 +166,37 @@
         '<div class="lessons">' + ch.lessons.map(function (l) {
           var rec = st.lessons[l.id];
           var cls = rec ? "done" : nx === l ? "cur" : "";
-          return `<a class="lesson ${cls}" href="#bai-${l.id}"><span class="mark">${rec ? rec.score : l.no}</span>` +
+          var row = `<a class="lesson ${cls}" href="#bai-${l.id}"><span class="mark">${rec ? rec.score : l.no}</span>` +
             `<span class="grow"><b>${esc(l.title)}</b><small>${esc(l.desc)}</small></span>${CARET}</a>`;
+          if (!l.extra.length) return row;
+          var x = extraState(l);
+          if (!rec) return row + `<span class="extra locked"><span class="grow">Luyện thêm: ${x.n} bài tập</span><span class="st">học bài trước</span></span>`;
+          return row + `<a class="extra${x.rec ? " done" : ""}" href="#luyen-${l.id}"><span class="grow">Luyện thêm: ${x.n} bài tập</span>` +
+            `<span class="st">${x.rec ? "xong, " + x.rec.score + "đ" : x.done ? "làm " + x.done + "/" + x.n : "chưa làm"}</span>${CARET}</a>`;
         }).join("") + "</div>";
       $view.appendChild(d);
     });
   }
 
   /* ---------- màn hình làm bài ---------- */
-  function openLesson(lesson) {
+  /* retake: làm lại từ đầu để tính điểm. Bài đã học xong mà không đang làm dở thì mở để xem lại, đi lại tự do giữa các bước. */
+  function openLesson(lesson, retake) {
     var st = HP.store.get();
-    var start = st.pos && st.pos.id === lesson.id && st.pos.i < lesson.steps.length ? st.pos.i : 0;
-    openPlayer({ mode: "lesson", lesson: lesson, title: lesson.title, steps: lesson.steps, back: "hoc" }, start);
+    var resume = st.pos && st.pos.id === lesson.id && st.pos.i < lesson.steps.length;
+    var free = !retake && !resume && !!st.lessons[lesson.id];
+    openPlayer({ mode: "lesson", lesson: lesson, title: lesson.title, steps: lesson.steps, back: "hoc", free: free }, resume && !retake ? st.pos.i : 0);
+  }
+
+  /* Phần luyện thêm của một bài. Đã làm xong thì mở để xem lại; đang làm dở thì vào tiếp bài tập đầu tiên chưa làm. */
+  function openExtra(lesson, retake) {
+    var x = extraState(lesson);
+    var ex = HP.store.get().ex;
+    var start = 0;
+    var free = !retake && !!x.rec;
+    if (!retake && !free) {
+      while (start < lesson.extra.length - 1 && (!lesson.extra[start].id || ex[lesson.extra[start].id])) start++;
+    }
+    openPlayer({ mode: "extra", lesson: lesson, title: "Luyện thêm: " + lesson.title, steps: lesson.extra, back: "hoc", free: free }, start);
   }
 
   function openReview() {
@@ -182,14 +225,59 @@
     root.setAttribute("aria-label", cfg.title);
     root.innerHTML =
       `<div class="ptop"><a class="iconbtn" href="#${cfg.back}" aria-label="Đóng bài"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>` +
-      `<div class="ruler" style="--n:${cfg.steps.length};--i:0"><i></i></div><span class="pcount"></span></div>` +
+      `<div class="ruler" style="--n:${cfg.steps.length};--i:0"><i></i></div>` +
+      '<button type="button" class="pcount" aria-label="Danh sách các bước của bài" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span></span></button></div>' +
       '<div class="pbody"><div class="pstep"></div></div>' +
-      '<div class="pfoot"><div class="inner"><div class="verdict" hidden></div><button type="button" class="btn primary wide" id="main-action">Tiếp tục</button></div></div>';
+      '<div class="pfoot"><div class="inner"><div class="verdict" hidden></div><div class="pnav">' +
+      '<button type="button" class="btn navbtn" id="prev-step" aria-label="Xem lại bước trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+      '<button type="button" class="btn primary wide" id="main-action">Tiếp tục</button>' +
+      '<button type="button" class="btn navbtn" id="next-step" aria-label="Sang bước sau" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
+      "</div></div></div>";
     document.body.appendChild(root);
     $app.inert = true;
-    player = { cfg: cfg, i: start, first: {}, tries: 0, ctl: null, root: root, state: "idle", busy: false };
+    // max: bước xa nhất đã tới. Các bước trước max là bước đã qua: xem lại được, làm lại không tính điểm.
+    player = { cfg: cfg, i: start, max: cfg.free ? cfg.steps.length - 1 : start, free: !!cfg.free, seen: false, solved: {}, first: {}, tries: 0, ctl: null, root: root, state: "idle", busy: false };
     root.querySelector("#main-action").addEventListener("click", mainAction);
+    root.querySelector("#prev-step").addEventListener("click", function () { goStep(player.i - 1); });
+    root.querySelector("#next-step").addEventListener("click", function () { if (player.i < player.max) goStep(player.i + 1); else if (player.free) advance(); });
+    root.querySelector(".pcount").addEventListener("click", stepList);
     show();
+  }
+
+  function goStep(i) {
+    var p = player;
+    if (!p || p.busy || !p.ctl || i < 0 || i > p.max || i === p.i) return;
+    p.i = i;
+    show();
+  }
+
+  /* Danh sách các bước của bài: bấm vào bước đã qua để xem lại. */
+  function stepList() {
+    var p = player;
+    if (!p || p.busy || !p.ctl) return;
+    var old = p.root.querySelector(".psteps");
+    var btn = p.root.querySelector(".pcount");
+    function shut() { var b = p.root.querySelector(".psteps"); if (b) b.remove(); p.root.classList.remove("listing"); btn.setAttribute("aria-expanded", "false"); }
+    if (old) { shut(); return; }
+    var box = el("div", "psteps");
+    box.innerHTML = `<div class="inner"><h2>Các bước của bài</h2><p class="sub">Bấm vào bước đã qua để xem lại.${p.free ? "" : " Bước chưa tới sẽ mở khi bạn làm xong bước trước nó."}</p><ol></ol></div>`;
+    var ol = box.querySelector("ol");
+    p.cfg.steps.forEach(function (st, i) {
+      var kind = HP.kindName[st.fix ? "fix" : st.k];
+      var li = el("li", "");
+      var b = el("button", i === p.i ? "cur" : "", `<span class="n">${i + 1}</span><span class="grow"><b>${esc(st.k === "card" && st.title ? st.title : kind)}</b>` +
+        `<small>${st.k === "card" ? "Bài giảng" : "Bài tập"}${i === p.i ? ", đang xem" : i > p.max ? ", chưa tới" : ""}</small></span>`);
+      b.type = "button";
+      b.disabled = i > p.max;
+      b.addEventListener("click", function () { shut(); goStep(i); });
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+    p.root.querySelector(".pbody").after(box);
+    p.root.classList.add("listing");
+    btn.setAttribute("aria-expanded", "true");
+    var cur = ol.querySelector(".cur");
+    if (cur) cur.scrollIntoView({ block: "nearest" });
   }
 
   function closePlayer() {
@@ -210,29 +298,38 @@
     v.className = "verdict " + (state === "ok" ? "ok" : "no");
     v.innerHTML = html || "";
     b.className = "btn wide " + (state === "ok" ? "good" : "primary");
-    b.textContent = state === "ok" || !p.ctl.exercise ? "Tiếp tục" : "Kiểm tra";
-    b.disabled = state !== "ok" && p.ctl.exercise && !p.ctl.ready();
+    var pass = state === "ok" || state === "seen" || !p.ctl.exercise;
+    b.textContent = pass ? "Tiếp tục" : "Kiểm tra";
+    b.disabled = !pass && !p.ctl.ready();
   }
 
   function show() {
     var p = player;
     var step = p.cfg.steps[p.i];
+    if (p.i > p.max) p.max = p.i;
+    p.seen = p.free || p.i < p.max || !!p.solved[p.i];
+    var list = p.root.querySelector(".psteps");
+    if (list) list.remove();
+    p.root.classList.remove("listing");
     p.root.querySelector(".ruler").style.setProperty("--i", p.i);
-    p.root.querySelector(".pcount").textContent = (p.i + 1) + "/" + p.cfg.steps.length;
+    p.root.querySelector(".pcount span").textContent = (p.i + 1) + "/" + p.cfg.steps.length;
+    p.root.querySelector(".pcount").setAttribute("aria-expanded", "false");
+    p.root.querySelector("#prev-step").disabled = p.i === 0;
+    p.root.querySelector("#next-step").hidden = !(p.i < p.max || p.free);
     var host = p.root.querySelector(".pstep");
     host.innerHTML = "";
     p.root.querySelector(".pbody").scrollTop = 0;
     p.tries = 0;
     var kind = step.fix ? "fix" : step.k;
-    host.appendChild(el("div", "kind", HP.kindName[kind] + (step.k === "code" && step.title ? "" : "")));
+    host.appendChild(el("div", "kind", HP.kindName[kind] + (p.seen ? '<span class="chip">Xem lại</span>' : "")));
     p.ctl = HP.steps[step.k](step, host, {
-      review: p.cfg.mode !== "lesson",
+      review: p.cfg.mode === "review" || p.cfg.mode === "practice",
       lessonTitle: (step.id && exById[step.id] ? exById[step.id].lesson.title : p.cfg.title),
       changed: function () { if (player === p && p.state !== "ok") foot("idle", ""); }
     });
-    foot("idle", "");
-    if (p.cfg.mode === "lesson") {
-      HP.store.get().pos = { id: p.cfg.lesson.id, i: p.i };
+    foot(p.seen ? "seen" : "idle", "");
+    if (p.cfg.mode === "lesson" && !p.free) {
+      HP.store.get().pos = { id: p.cfg.lesson.id, i: p.max };
       HP.store.save(true);
     }
   }
@@ -240,7 +337,7 @@
   function mainAction() {
     var p = player;
     if (!p || p.busy) return;
-    if (p.state === "ok" || !p.ctl.exercise) { advance(); return; }
+    if (p.state === "ok" || p.state === "seen" || !p.ctl.exercise) { advance(); return; }
     var step = p.cfg.steps[p.i];
     var b = p.root.querySelector("#main-action");
     p.busy = true;
@@ -249,9 +346,14 @@
     p.ctl.check().then(function (res) {
       if (player !== p) return;
       p.busy = false;
-      if (res.ok) {
+      if (res.ok && p.seen) {
+        // Bước đã qua, làm lại để hiểu thêm: không ghi điểm, không đổi lịch ôn.
+        foot("ok", `<span class="tick" aria-hidden="true">Đ</span><div><strong>Đúng rồi!</strong><div class="why">${res.why || ""}</div></div>`);
+        HP.paint(p.root.querySelector(".verdict"));
+      } else if (res.ok) {
         var firstTry = p.tries === 0;
         p.first[step.id] = firstTry;
+        p.solved[p.i] = true;
         var xp = 0;
         if (p.cfg.mode === "review") { HP.store.reviewed(step.id, firstTry); xp = firstTry ? 4 : 1; }
         else xp = HP.store.solved(step.id, firstTry);
@@ -259,7 +361,7 @@
         HP.paint(p.root.querySelector(".verdict"));
       } else {
         p.tries++;
-        if (p.cfg.mode === "review" && p.tries === 1) HP.store.reviewed(step.id, false);
+        if (p.cfg.mode === "review" && p.tries === 1 && !p.seen) HP.store.reviewed(step.id, false);
         foot("no", `<span class="tick" aria-hidden="true">S</span><div><strong>Chưa đúng.</strong><div class="why">${res.msg || ""}</div></div>`);
       }
     }, function () {
@@ -279,16 +381,31 @@
   function finish() {
     var p = player;
     var ids = p.cfg.steps.filter(function (s) { return s.id; }).map(function (s) { return s.id; });
-    var right = ids.filter(function (id) { return p.first[id]; }).length;
+    var exs = HP.store.get().ex;
+    // Luyện thêm làm dở rồi vào làm tiếp: câu đã làm ở lần trước lấy kết quả đã ghi.
+    var right = ids.filter(function (id) { return id in p.first ? p.first[id] : p.cfg.mode === "extra" && exs[id] && exs[id].ok; }).length;
     var score = ids.length ? Math.round(10 * right / ids.length) : 10;
     var host = p.root.querySelector(".pstep");
     var f = p.root.querySelector(".pfoot .inner");
     p.root.querySelector(".ruler").style.setProperty("--i", p.cfg.steps.length);
     p.root.querySelector(".pcount").textContent = "Xong";
+    p.root.querySelector(".pcount").disabled = true;
     p.root.querySelector(".pfoot").className = "pfoot";
     var remark = score >= 9 ? "Giỏi. Phát huy nhé!" : score >= 7 ? "Khá. Cẩn thận hơn là đạt điểm cao." : score >= 5 ? "Đạt. Nên ôn lại bài này." : "Chưa đạt. Học lại rồi làm lại nhé.";
     var circle = '<svg viewBox="0 0 150 130" aria-hidden="true"><path d="M78 12C120 8 143 36 138 68C133 104 98 122 66 118C30 114 8 90 12 60C16 28 50 6 92 15"/></svg>';
     var body, buttons;
+    if (p.free) {
+      var isExtra = p.cfg.mode === "extra";
+      body = `<h2>Đã xem lại ${isExtra ? "phần luyện thêm của " : ""}bài ${p.cfg.lesson.no}: ${esc(p.cfg.lesson.title)}</h2>` +
+        '<p class="sub">Điểm và lịch ôn tập vẫn giữ nguyên. Muốn làm lại từ đầu để lấy điểm cao hơn thì bấm nút dưới đây.</p>';
+      host.innerHTML = "";
+      host.appendChild(el("div", "grade", body));
+      p.root.querySelector(".pbody").scrollTop = 0;
+      f.innerHTML = '<a class="btn primary wide" href="#hoc">Về lộ trình</a><button type="button" class="btn wide" id="retake">Làm lại từ đầu để tính điểm</button>';
+      f.querySelector("#retake").addEventListener("click", function () { var l = p.cfg.lesson; closePlayer(); if (isExtra) openExtra(l, true); else openLesson(l, true); });
+      p.ctl = null;
+      return;
+    }
     if (p.cfg.mode === "lesson") {
       var lesson = p.cfg.lesson;
       HP.store.lessonDone(lesson.id, score, ids);
@@ -296,7 +413,18 @@
       body = `<h2>Xong bài ${lesson.no}: ${esc(lesson.title)}</h2><div class="score" role="img" aria-label="Điểm ${score} trên 10"><b>${score}</b>${circle}</div><div class="remark">${remark}</div>` +
         `<div class="stats"><div><b>${right}/${ids.length}</b><span>đúng ngay lần đầu</span></div><div><b>${HP.store.xpToday()}</b><span>điểm hôm nay</span></div><div><b>${HP.store.streak()}</b><span>ngày liên tiếp</span></div></div>` +
         '<p class="sub">Các câu trong bài sẽ quay lại ở phần Ôn tập vào ngày mai, rồi thưa dần.</p>';
-      buttons = (nx ? `<a class="btn primary wide" href="#bai-${nx.id}">Bài tiếp theo: ${esc(nx.title)}</a>` : "") + `<a class="btn wide${nx ? "" : " primary"}" href="#hoc">Về lộ trình</a>`;
+      var nExtra = lesson.extra.filter(function (s) { return s.id; }).length;
+      buttons = (nx ? `<a class="btn primary wide" href="#bai-${nx.id}">Bài tiếp theo: ${esc(nx.title)}</a>` : "") +
+        (nExtra ? `<a class="btn wide" href="#luyen-${lesson.id}">Luyện thêm: ${nExtra} bài tập của bài này</a>` : "") +
+        `<a class="btn wide${nx ? " ghost" : " primary"}" href="#hoc">Về lộ trình</a>`;
+    } else if (p.cfg.mode === "extra") {
+      var le = p.cfg.lesson;
+      HP.store.extraDone(le.id, score, ids);
+      var todo = nextLesson();
+      body = `<h2>Xong phần luyện thêm của bài ${le.no}</h2><div class="score" role="img" aria-label="Điểm ${score} trên 10"><b>${score}</b>${circle}</div><div class="remark">${remark}</div>` +
+        `<div class="stats"><div><b>${right}/${ids.length}</b><span>đúng ngay lần đầu</span></div><div><b>${HP.store.xpToday()}</b><span>điểm hôm nay</span></div><div><b>${HP.store.streak()}</b><span>ngày liên tiếp</span></div></div>` +
+        '<p class="sub">Các câu này cũng sẽ quay lại ở phần Ôn tập.</p>';
+      buttons = (todo ? `<a class="btn primary wide" href="#bai-${todo.id}">Học tiếp bài ${todo.no}: ${esc(todo.title)}</a>` : "") + `<a class="btn wide${todo ? "" : " primary"}" href="#hoc">Về lộ trình</a>`;
     } else {
       body = `<h2>${p.cfg.mode === "review" ? "Xong lượt ôn tập" : "Xong lượt luyện thêm"}</h2><div class="score" role="img" aria-label="Điểm ${score} trên 10"><b>${score}</b>${circle}</div><div class="remark">${remark}</div>` +
         `<div class="stats"><div><b>${ids.length}</b><span>câu đã ôn</span></div><div><b>${right}</b><span>đúng ngay lần đầu</span></div><div><b>${HP.store.xpToday()}</b><span>điểm hôm nay</span></div></div>` +
@@ -640,7 +768,7 @@
     $view.appendChild(el("section", "sheet prose",
       `<p><strong>Học Python</strong> là app tự học lập trình Python bằng tiếng Việt, đi từ con số 0. App có ${C.chapters.length} chương, ${order.length} bài học và ${ex} bài tập.</p>` +
       "<p>Mã Python chạy <strong>ngay trên máy của bạn</strong> bằng Pyodide, tức là bản Python 3.14 thật chạy trong trình duyệt. Mã bạn viết không gửi lên máy chủ nào; chỉ khi bạn bấm Hỏi Claude thì câu hỏi mới được chuyển cho Claude. Sau lần mở đầu tiên, app chạy được khi không có mạng.</p>" +
-      "<ul><li><strong>Học</strong>: lộ trình bài học ngắn, mỗi bài 6 đến 10 phút.</li><li><strong>Ôn tập</strong>: câu hỏi cũ quay lại theo lịch ngắt quãng.</li><li><strong>Sân chơi</strong>: viết và chạy chương trình tùy ý.</li><li><strong>Sổ tay</strong>: tra nhanh cú pháp.</li></ul>" +
+      "<ul><li><strong>Học</strong>: lộ trình bài học ngắn, mỗi bài 6 đến 10 phút. Trong bài, bấm mũi tên trái để xem lại bước trước, hoặc bấm ô số bước ở góc trên để mở danh sách các bước. Bài đã học xong mở lại được để xem lý thuyết.</li><li><strong>Luyện thêm</strong>: mỗi bài học có thêm 5 đến 8 bài tập, mở ra sau khi học xong bài đó.</li><li><strong>Ôn tập</strong>: câu hỏi cũ quay lại theo lịch ngắt quãng.</li><li><strong>Sân chơi</strong>: viết và chạy chương trình tùy ý.</li><li><strong>Sổ tay</strong>: tra nhanh cú pháp.</li></ul>" +
       `<p class="sub">Phiên bản ${VERSION}. Chữ: Be Vietnam Pro, Patrick Hand, JetBrains Mono.</p>`));
   }
 

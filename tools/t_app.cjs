@@ -1,11 +1,13 @@
 // Chạy thử app trong Chrome không giao diện: đi hết các bài được chọn bằng cách bấm như người học.
-// Dùng: NODE_PATH=... node tools/t_app.cjs [mobile|desktop] [shots-dir] [lesson ids, comma] 
+// Dùng: NODE_PATH=... node tools/t_app.cjs [mobile|desktop] [shots-dir] [lesson ids, comma]
+// Thêm EXTRA=1 để đi qua phần luyện thêm của từng bài thay cho bài học.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const mode = process.argv[2] || 'mobile';
 const shots = process.argv[3] || '/tmp/shots';
 const only = (process.argv[4] || '').split(',').filter(Boolean);
 const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
+const KEY = process.env.EXTRA ? 'extra' : 'steps';
 fs.mkdirSync(shots, { recursive: true });
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'], proxy: process.env.VIA_PROXY ? { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } : undefined });
@@ -19,14 +21,15 @@ fs.mkdirSync(shots, { recursive: true });
   await p.goto(BASE);
   await p.waitForSelector('.chapter');
   await p.screenshot({ path: `${shots}/${mode}-home.png` });
-  const lessons = await p.evaluate(() => HP.debug.lessons().map(l => ({ id: l.id, n: l.steps.length })));
+  const lessons = await p.evaluate(key => HP.debug.lessons().map(l => ({ id: l.id, n: l[key].length })), KEY);
   let shot = 0;
   for (const L of lessons) {
     if (only.length && !only.includes(L.id)) continue;
-    await p.evaluate(id => { location.hash = '#bai-' + id; }, L.id);
+    if (!L.n) continue;
+    await p.evaluate(h => { location.hash = h; }, (process.env.EXTRA ? '#luyen-' : '#bai-') + L.id);
     await p.waitForSelector('.player');
     for (let i = 0; i < L.n; i++) {
-      const step = await p.evaluate(([id, i]) => { const s = HP.debug.lessons().find(l => l.id === id).steps[i]; return JSON.parse(JSON.stringify(s)); }, [L.id, i]);
+      const step = await p.evaluate(([id, i, key]) => { const s = HP.debug.lessons().find(l => l.id === id)[key][i]; return JSON.parse(JSON.stringify(s)); }, [L.id, i, KEY]);
       await p.waitForFunction(i => document.querySelector('.pcount').textContent.startsWith((i + 1) + '/'), i);
       const main = p.locator('#main-action');
       if (process.env.SHOTS && (only.length || L.id === lessons[0].id)) await p.screenshot({ path: `${shots}/${mode}-${L.id}-${String(i + 1).padStart(2, '0')}-${step.k}.png` });

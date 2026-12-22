@@ -13,6 +13,7 @@ HP.store = (function () {
       v: 1,
       ex: {},        // id bài tập -> {ok: đúng ngay lần đầu, n: số lần làm, t: lúc làm}
       lessons: {},   // id bài học -> {t, score: điểm trên 10}
+      extras: {},    // id bài học -> {t, score}: phần luyện thêm của bài đã làm xong
       srs: {},       // id bài tập -> {b: hộp 1..6, d: ngày đến hạn, t}
       days: {},      // "2026-12-21" -> điểm kinh nghiệm trong ngày
       snippets: [],  // đoạn mã lưu ở Sân chơi: {id, name, code, t}
@@ -106,6 +107,20 @@ HP.store = (function () {
     return xp;
   }
 
+  /* Làm xong phần luyện thêm của một bài: ghi điểm cao nhất, đưa các câu vào lịch ôn. */
+  function extraDone(id, score, exerciseIds) {
+    var first = !state.extras[id];
+    state.extras[id] = { t: Date.now(), score: first ? score : Math.max(score, state.extras[id].score || 0) };
+    var xp = first ? 10 : 2;
+    addXP(xp);
+    var today = dayNum();
+    exerciseIds.forEach(function (ex) {
+      if (!state.srs[ex]) state.srs[ex] = { b: 1, d: today + GAPS[0], t: Date.now() };
+    });
+    save();
+    return xp;
+  }
+
   function reviewed(id, correct) {
     var s = state.srs[id] || { b: 0 };
     var b = correct ? Math.min((s.b || 0) + 1, GAPS.length) : 1;
@@ -132,7 +147,7 @@ HP.store = (function () {
 
   /* ----- chuyển tiến độ giữa các máy ----- */
   function shareable(s) {
-    return { v: 1, ex: s.ex, lessons: s.lessons, srs: s.srs, days: s.days, snippets: s.snippets, gone: s.gone, set: s.set, t: s.t };
+    return { v: 1, ex: s.ex, lessons: s.lessons, extras: s.extras, srs: s.srs, days: s.days, snippets: s.snippets, gone: s.gone, set: s.set, t: s.t };
   }
 
   function newer(a, b) { return (a && a.t || 0) >= (b && b.t || 0) ? a : b; }
@@ -150,6 +165,7 @@ HP.store = (function () {
     if (!other || other.v !== 1) return false;
     state.ex = mergeMap(state.ex, other.ex || {});
     state.lessons = mergeMap(state.lessons, other.lessons || {});
+    state.extras = mergeMap(state.extras, other.extras || {});
     state.srs = mergeMap(state.srs, other.srs || {});
     var k;
     for (k in other.days || {}) state.days[k] = Math.max(state.days[k] || 0, other.days[k] || 0);
@@ -193,7 +209,7 @@ HP.store = (function () {
     load: load, save: save, get: function () { return state; },
     watch: function (fn) { listeners.push(fn); },
     xpToday: xpToday, xpTotal: xpTotal, streak: streak, week: week,
-    solved: solved, lessonDone: lessonDone, reviewed: reviewed, due: due, boxes: boxes,
+    solved: solved, lessonDone: lessonDone, extraDone: extraDone, reviewed: reviewed, due: due, boxes: boxes,
     shareable: function () { return shareable(state); }, merge: merge,
     exportCode: exportCode, importCode: importCode, reset: reset, dayNum: dayNum
   };

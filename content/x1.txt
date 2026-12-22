@@ -1,0 +1,497 @@
+// Bài tập luyện thêm cho chương 1. Mỗi phần mở bằng dòng #THEM kèm mã bài.
+
+#THEM c1l1
+
+@predict
+```py
+print("A", "B")
+print("C")
+```
+- AB\nC
+- A B C
+- "A" "B"\n"C"
+? Các giá trị trong cùng một lệnh `print()` nằm trên một dòng, cách nhau một dấu cách. Lệnh `print()` sau in sang dòng mới.
+
+@mcq
+Chương trình sau in ra mấy dòng?
+```py
+# print("Một")
+print("Hai")
+print("Ba")  # print("Bốn")
+```
++ 2 dòng
+- 1 dòng
+- 3 dòng
+- 4 dòng
+? Dòng đầu là chú thích nên bị bỏ qua. Ở dòng cuối, phần sau dấu `#` cũng là chú thích. Chỉ có `Hai` và `Ba` được in.
+
+@fill
+Điền để chương trình in ra `Lớp 6A sĩ số 45`.
+```py
+«print»("Lớp", "6A"«,» "sĩ số", 45)
+```
+bank: + | echo | ;
+? Các giá trị trong `print()` cách nhau bằng dấu phẩy. Số `45` viết trực tiếp, không cần ngoặc kép.
+
+@fix
+Chương trình sau có hai chỗ sai. Hãy sửa để nó in ra ba dòng `Bài 1`, `Bài 2`, `Bài 3`.
+```starter
+print("Bài 1")
+Print("Bài 2")
+print("Bài 3"
+```
+```solution
+print("Bài 1")
+print("Bài 2")
+print("Bài 3")
+```
+hint: Tên lệnh `print` viết thường toàn bộ.
+hint: Mỗi dấu ngoặc tròn mở phải có một dấu ngoặc tròn đóng.
+? Hai lỗi rất hay gặp của người mới: viết hoa tên lệnh và quên đóng ngoặc.
+
+@code
+In ra thời khóa biểu ba ngày đầu tuần, đúng từng chữ như mẫu:
+```out
+Thứ Hai: Toán
+Thứ Ba: Văn
+Thứ Tư: Anh
+```
+```starter
+# Mỗi dòng dùng một lệnh print
+
+```
+```solution
+print("Thứ Hai: Toán")
+print("Thứ Ba: Văn")
+print("Thứ Tư: Anh")
+```
+hint: Cần ba lệnh `print()`, mỗi lệnh một dòng.
+hint: Chú ý chữ hoa và dấu hai chấm giống hệt mẫu.
+? Ba lệnh, ba dòng, theo đúng thứ tự viết trong chương trình.
+
+@code
+Dùng **một** lệnh `print()` có nhiều giá trị, trong đó `45` và `2` là số (không đặt trong ngoặc kép), để in ra:
+```out
+Lớp có 45 học sinh chia 2 tổ
+```
+```starter
+
+```
+```solution
+print("Lớp có", 45, "học sinh chia", 2, "tổ")
+```
+must: ,\s*45\s*, :: Hãy đưa số 45 vào như một giá trị riêng, ngăn bằng dấu phẩy.
+hint: Viết các đoạn chữ và các số xen kẽ nhau, cách nhau bằng dấu phẩy.
+hint: `print()` tự chèn dấu cách giữa các giá trị, nên trong chuỗi không cần thêm dấu cách ở đầu hay cuối.
+? `print()` tự chèn một dấu cách giữa các giá trị, nên ta không phải tự gõ dấu cách ở chỗ nối.
+
+#THEM c1l2
+
+@predict
+```py
+print(2 + 3 * 4)
+```
+- 20
+- 24
+- 2 + 3 * 4
+? Nhân chia trước, cộng trừ sau: 3 × 4 = 12, rồi 2 + 12 = 14.
+
+@predict
+```py
+print(17 // 3, 17 % 3, 2 ** 3)
+```
+- 5.67 2 6
+- 5 2 6
+- 6 2 8
+? 17 chia 3 được 5 dư 2. `2 ** 3` là 2 mũ 3, bằng 8, không phải 2 nhân 3.
+
+@fill
+Đổi 135 phút ra giờ và phút. Chương trình cần in `2 giờ 15 phút`.
+```py
+print(135 «//» 60, "giờ", 135 «%» 60, "phút")
+```
+bank: / | ** | *
+? Số giờ là phần nguyên của phép chia cho 60, số phút lẻ là số dư.
+
+@mcq
+Biểu thức nào cho kết quả là `3.0`?
++ `9 / 3`
+- `9 // 3`
+- `9 % 3`
+- `3 ** 1`
+? Phép `/` luôn cho số thập phân, nên `9 / 3` là `3.0`. Phép `//` cho `3`, phép `%` cho `0`, còn `3 ** 1` là `3`.
+
+@code
+Một hình chữ nhật có chiều dài 12 và chiều rộng 7. In ra hai dòng: dòng đầu là chu vi, dòng sau là diện tích. Hãy để Python tính, đừng tự tính nhẩm.
+```starter
+# Chu vi bằng tổng chiều dài và chiều rộng, nhân 2
+
+```
+```solution
+print((12 + 7) * 2)
+print(12 * 7)
+```
+must: \+ :: Hãy để Python cộng chiều dài với chiều rộng.
+must: \* :: Hãy dùng phép nhân của Python.
+hint: Chu vi: `(12 + 7) * 2`. Cần dấu ngoặc để phép cộng được làm trước.
+hint: Diện tích: `12 * 7`.
+? Thiếu dấu ngoặc thì `12 + 7 * 2` sẽ cho 26 vì phép nhân được làm trước.
+
+@code
+Trường có 500 quyển vở, chia đều cho 36 học sinh. In ra hai dòng: mỗi em được mấy quyển, và còn thừa mấy quyển.
+```starter
+
+```
+```solution
+print(500 // 36)
+print(500 % 36)
+```
+must: // :: Hãy dùng phép chia lấy phần nguyên //.
+must: % :: Hãy dùng phép chia lấy dư %.
+hint: Mỗi em được `500 // 36` quyển.
+hint: Số quyển thừa là `500 % 36`.
+? 36 × 13 = 468, còn thừa 32 quyển. Cặp `//` và `%` luôn đi với nhau trong bài toán chia có dư.
+
+#THEM c1l3
+
+@predict
+```py
+a = 5
+b = a
+a = 8
+print(a, b)
+```
+- 8 8
+- 5 5
+- 5 8
+? `b = a` chép giá trị 5 vào `b` tại lúc đó. Về sau đổi `a` thành 8 thì `b` vẫn giữ 5.
+
+@mcq
+Tên biến nào **không** hợp lệ trong Python?
++ `2lop`
+- `lop_2`
+- `_lop`
+- `lop2`
+? Tên biến không được bắt đầu bằng chữ số. Dấu gạch dưới và chữ số ở giữa hay cuối tên thì được.
+
+@fill
+Sau ba lần cộng điểm, chương trình cần in ra `9`.
+```py
+diem = 6
+diem «+=» 2
+diem = diem «+» 1
+print(«diem»)
+```
+bank: -= | "diem" | *
+? `diem += 2` là cách viết gọn của `diem = diem + 2`. Muốn in giá trị của biến thì viết tên biến, không đặt trong ngoặc kép.
+
+@parsons
+Sắp xếp để chương trình tính tiền mua 4 quyển vở rồi in ra `48000`.
+```py
+gia = 12000
+so_luong = 4
+tong = gia * so_luong
+print(tong)
+```
+extra: print("tong")
+? Biến phải được gán giá trị trước khi dùng. `print("tong")` chỉ in ra chữ tong, không in giá trị.
+
+@code
+Cho sẵn ba cạnh của một tam giác. Hãy tính chu vi, cất vào biến `chu_vi` rồi in ra theo mẫu:
+```out
+Chu vi: 12
+```
+```starter
+a = 3
+b = 4
+c = 5
+# Tính chu_vi từ ba biến trên rồi in ra
+
+```
+```solution
+a = 3
+b = 4
+c = 5
+chu_vi = a + b + c
+print("Chu vi:", chu_vi)
+```
+must: a\s*\+\s*b|b\s*\+\s*a|a\s*\+\s*c|c\s*\+\s*a|b\s*\+\s*c|c\s*\+\s*b :: Hãy tính từ các biến a, b, c, đừng tự điền sẵn kết quả.
+hint: `chu_vi = a + b + c`
+hint: In ra bằng `print("Chu vi:", chu_vi)`.
+? Tính từ biến thì khi đổi độ dài cạnh, kết quả tự đổi theo.
+
+@code
+Đầu năm lớp có 40 học sinh. Học kì I có 3 bạn chuyển đến, học kì II có 2 bạn chuyển đi. Hãy **cập nhật** biến `si_so` hai lần rồi in ra sĩ số cuối năm.
+```starter
+si_so = 40
+# Cập nhật si_so hai lần
+
+print(si_so)
+```
+```solution
+si_so = 40
+si_so += 3
+si_so -= 2
+print(si_so)
+```
+must: si_so\s*(\+=|=\s*si_so) :: Hãy cập nhật biến si_so, đừng gán thẳng kết quả.
+hint: Thêm 3 bạn: `si_so += 3` hoặc `si_so = si_so + 3`.
+hint: Bớt 2 bạn: `si_so -= 2` hoặc `si_so = si_so - 2`.
+? Cùng một biến có thể đổi giá trị nhiều lần. Python luôn dùng giá trị mới nhất.
+
+#THEM c1l4
+
+@predict
+```py
+print("12" + "3")
+print(12 + 3)
+```
+- 15\n15
+- 123\n123
+- 15\n123
+? Với chuỗi, dấu `+` là ghép: `"12" + "3"` thành `"123"`. Với số, dấu `+` là cộng.
+
+@predict
+```py
+print(int(6.7) + round(6.7))
+```
+- 14
+- 12
+- 13.4
+? `int(6.7)` cắt bỏ phần thập phân nên được 6. `round(6.7)` làm tròn đến số nguyên gần nhất nên được 7. Tổng là 13.
+
+@mcq
+Giá trị nào có kiểu `str`?
++ `"3.5"`
+- `3.5`
+- `35`
+- `True`
+? Thứ gì nằm trong ngoặc kép cũng là chuỗi, kể cả khi trông giống số. `3.5` là `float`, `35` là `int`, `True` là `bool`.
+
+@fill
+Chương trình cần in ra `25`.
+```py
+canh = "5"
+so = «int»(canh)
+print(so «*» so)
+```
+bank: round | type | +
+? `"5"` là chuỗi nên phải đổi sang số bằng `int()` rồi mới nhân được.
+
+@fix
+Chương trình muốn in tổng điểm hai bài là `15`, nhưng đang in ra `78`. Hãy sửa lại.
+```starter
+bai_1 = "7"
+bai_2 = "8"
+print(bai_1 + bai_2)
+```
+```solution
+bai_1 = "7"
+bai_2 = "8"
+print(int(bai_1) + int(bai_2))
+```
+hint: `"7" + "8"` là ghép hai chuỗi, thành `"78"`.
+hint: Đổi từng chuỗi sang số bằng `int()` rồi mới cộng. Hoặc bỏ ngoặc kép ngay từ lúc gán.
+? Chương trình không báo lỗi nhưng kết quả sai. Loại lỗi này khó thấy hơn lỗi cú pháp, nên phải luôn để ý kiểu dữ liệu.
+
+@code
+Cho sẵn tổng điểm và số bài kiểm tra. In ra điểm trung bình làm tròn đến **1 chữ số thập phân**.
+```starter
+tong = 53
+so_bai = 7
+# In ra điểm trung bình, làm tròn 1 chữ số thập phân
+
+```
+```solution
+tong = 53
+so_bai = 7
+print(round(tong / so_bai, 1))
+```
+must: round :: Hãy dùng hàm round để làm tròn.
+hint: Điểm trung bình là `tong / so_bai`.
+hint: `round(x, 1)` làm tròn `x` đến 1 chữ số thập phân.
+? 53 chia 7 là 7.571428..., làm tròn 1 chữ số thành 7.6.
+
+#THEM c1l5
+
+@predict
+```py
+print("ab" * 2 + "c")
+```
+- ab2c
+- abcabc
+- ab ab c
+? Nhân trước, cộng sau: `"ab" * 2` là `"abab"`, rồi ghép thêm `"c"` thành `ababc`.
+
+@predict
+```py
+ten = "Hoa"
+print(len(ten) * 2)
+```
+- HoaHoa
+- 3
+- Hoa2
+? `len(ten)` là số 3, nên `3 * 2` bằng 6. Nếu viết `ten * 2` thì mới ra `HoaHoa`.
+
+@fill
+Chương trình cần in ra `Bạn Minh cao 1.5 m`.
+```py
+ten = "Minh"
+cao = 1.52
+print(«f»"Bạn «{ten}» cao {cao«:.1f»} m")
+```
+bank: ten | :.2f | s
+? Chữ `f` đứng trước ngoặc kép mở đầu một f-string. Biến đặt trong ngoặc nhọn, còn `:.1f` làm tròn đến 1 chữ số thập phân.
+
+@mcq
+Cho `gia = 7.5`. Lệnh nào in ra `Giá: 7.50 nghìn`?
++ `print(f"Giá: {gia:.2f} nghìn")`
+- `print("Giá: {gia:.2f} nghìn")`
+- `print(f"Giá: gia:.2f nghìn")`
+- `print(f"Giá: {gia} nghìn")`
+? Phải có chữ `f` trước chuỗi và ngoặc nhọn quanh biến. `:.2f` luôn in đủ 2 chữ số thập phân, nên 7.5 thành `7.50`.
+
+@code
+Cho sẵn tên lớp và sĩ số. In ra đúng ba dòng như mẫu, trong đó dòng kẻ gồm 15 dấu `-` và phải tạo bằng phép nhân chuỗi:
+```out
+---------------
+Lớp 7A: 42 em
+---------------
+```
+```starter
+lop = "7A"
+si_so = 42
+
+```
+```solution
+lop = "7A"
+si_so = 42
+print("-" * 15)
+print(f"Lớp {lop}: {si_so} em")
+print("-" * 15)
+```
+must: \*\s*15|15\s*\* :: Hãy tạo dòng kẻ bằng phép nhân chuỗi với 15.
+must: \{lop\} :: Hãy chèn biến lop vào f-string.
+hint: Dòng kẻ: `print("-" * 15)`.
+hint: Dòng giữa: `print(f"Lớp {lop}: {si_so} em")`.
+? Nhân chuỗi giúp kẻ dòng dài tùy ý mà không phải gõ từng dấu.
+
+@code
+Cho sẵn quãng đường và thời gian. Tính vận tốc trung bình rồi in ra theo mẫu, làm tròn 2 chữ số thập phân:
+```out
+Vận tốc: 13.33 km/h
+```
+```starter
+quang_duong = 40
+thoi_gian = 3
+# Vận tốc bằng quãng đường chia thời gian
+
+```
+```solution
+quang_duong = 40
+thoi_gian = 3
+van_toc = quang_duong / thoi_gian
+print(f"Vận tốc: {van_toc:.2f} km/h")
+```
+must: :\.2f :: Hãy dùng :.2f trong f-string để in 2 chữ số thập phân.
+hint: `van_toc = quang_duong / thoi_gian`
+hint: Trong f-string viết `{van_toc:.2f}`.
+? `:.2f` chỉ đổi cách in ra, còn giá trị cất trong biến vẫn đầy đủ.
+
+#THEM c1l6
+
+@predict
+Giả sử người dùng gõ `12` rồi `3`.
+```py
+a = input()
+b = input()
+print(a + b)
+```
+in: 12|3
+- 15
+- 12 3
+- 36
+? `input()` luôn trả về chuỗi, nên `a + b` là ghép hai chuỗi `"12"` và `"3"`.
+
+@fill
+Nhập giá một quyển vở (số nguyên) và số quyển, in ra tổng tiền.
+```py
+gia = «int»(input("Giá: "))
+so = int(«input»("Số quyển: "))
+print(gia «*» so)
+```
+in: 12000|3
+bank: str | print | +
+? Mỗi lần nhập đều phải đổi chuỗi thành số bằng `int()` trước khi tính.
+
+@parsons
+Sắp xếp để chương trình hỏi tên rồi chào.
+```py
+ten = input("Bạn tên gì? ")
+loi_chao = "Chào " + ten
+print(loi_chao)
+```
+in: Lan
+extra: print("loi_chao")
+? Phải nhập trước, ghép chuỗi sau, in ra cuối cùng.
+
+@code
+Nhập một số nguyên `n`. In ra số đứng liền trước và số đứng liền sau của nó, trên cùng một dòng, cách nhau một dấu cách. Ví dụ nhập `10` thì in `9 11`.
+```starter
+n = int(input("n = "))
+
+```
+```solution
+n = int(input("n = "))
+print(n - 1, n + 1)
+```
+test: 10
+test: 0
+test: -5
+hint: Số liền trước là `n - 1`, số liền sau là `n + 1`.
+hint: In hai giá trị trong một lệnh: `print(n - 1, n + 1)`.
+? Nhờ `int()` mà `n` là số, nên mới cộng trừ được.
+
+@code
+Nhập điểm ba bài kiểm tra (số thập phân, mỗi điểm một lần nhập). In ra điểm trung bình với 2 chữ số thập phân theo mẫu. Ví dụ nhập `8`, `6.5`, `9`:
+```out
+Trung bình: 7.83
+```
+```starter
+# Nhập ba điểm, nhớ đổi sang số thập phân
+
+```
+```solution
+a = float(input("Điểm 1: "))
+b = float(input("Điểm 2: "))
+c = float(input("Điểm 3: "))
+tb = (a + b + c) / 3
+print(f"Trung bình: {tb:.2f}")
+```
+test: 8|6.5|9
+test: 10|10|10
+test: 5|6|6
+hint: Mỗi điểm: `float(input("Điểm: "))`.
+hint: Nhớ đặt tổng trong ngoặc: `(a + b + c) / 3`.
+hint: In ra: `print(f"Trung bình: {tb:.2f}")`.
+? Điểm có thể lẻ nên dùng `float()` thay cho `int()`.
+
+@code
+Nhập số phút (số nguyên). In ra số giờ và số phút lẻ theo mẫu. Ví dụ nhập `135`:
+```out
+2 giờ 15 phút
+```
+```starter
+phut = int(input("Số phút: "))
+
+```
+```solution
+phut = int(input("Số phút: "))
+print(phut // 60, "giờ", phut % 60, "phút")
+```
+test: 135
+test: 59
+test: 240
+hint: Số giờ là `phut // 60`, số phút lẻ là `phut % 60`.
+hint: In bốn giá trị trong một lệnh `print()`, cách nhau bằng dấu phẩy.
+? Bài này ghép ba thứ đã học: nhập, chia lấy phần nguyên và chia lấy dư.

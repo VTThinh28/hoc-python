@@ -1,0 +1,581 @@
+// Bài tập luyện thêm cho chương 5.
+
+#THEM c5l1
+
+@predict
+```py
+def chao(ten):
+    print("Chào", ten)
+
+chao("Lan")
+chao("Minh")
+```
+- Chào ten\nChào ten
+- Chào Lan
+- Lan\nMinh
+? Mỗi lần gọi, tham số `ten` nhận một giá trị khác: lần đầu là `Lan`, lần sau là `Minh`.
+
+@predict
+```py
+def in_dong():
+    print("Xin chào")
+
+print("Bắt đầu")
+```
+- Xin chào\nBắt đầu
+- Bắt đầu\nXin chào
+? Định nghĩa hàm bằng `def` chưa làm hàm chạy. Chương trình này không có lời gọi `in_dong()` nào, nên chỉ in `Bắt đầu`.
+
+@mcq
+Dòng `def` nào viết đúng?
++ `def tinh_tong(a, b):`
+- `def tinh_tong(a, b)`
+- `function tinh_tong(a, b):`
+- `def tinh tong(a, b):`
+? Dòng `def` gồm từ khóa `def`, tên hàm viết liền (không có dấu cách), các tham số trong ngoặc tròn, và kết thúc bằng dấu hai chấm.
+
+@fill
+Điền để chương trình định nghĩa hàm in chu vi hình chữ nhật, rồi gọi hàm.
+```py
+«def» chu_vi_hcn(dai, rong):
+    print((dai + rong) * 2)
+
+«chu_vi_hcn»(5, 3)
+```
+bank: return | function | hcn
+? Tạo hàm bằng `def`. Gọi hàm bằng cách viết đúng tên hàm kèm các giá trị trong ngoặc.
+
+@fix
+Chương trình cần in bình phương của 7, nhưng có hai chỗ sai. Hãy sửa lại.
+```starter
+def binh_phuong(n):
+print(n * n)
+
+binh_phuong()
+```
+```solution
+def binh_phuong(n):
+    print(n * n)
+
+binh_phuong(7)
+```
+```post
+binh_phuong(7)
+binh_phuong(12)
+```
+hint: Thân hàm phải thụt vào 4 dấu cách so với dòng `def`.
+hint: Hàm có một tham số, nên khi gọi phải đưa vào một giá trị: `binh_phuong(7)`.
+? Hàm khai báo bao nhiêu tham số thì lời gọi phải đưa vào bấy nhiêu giá trị (trừ khi tham số có giá trị mặc định, sẽ học sau).
+
+@code
+Viết hàm `ve_hinh_chu_nhat(rong, cao)` **in ra** một hình chữ nhật bằng dấu `*`, mỗi hàng có `rong` dấu sao, và có `cao` hàng.
+```starter
+def ve_hinh_chu_nhat(rong, cao):
+    pass
+
+ve_hinh_chu_nhat(5, 2)
+```
+```solution
+def ve_hinh_chu_nhat(rong, cao):
+    for i in range(cao):
+        print("*" * rong)
+
+ve_hinh_chu_nhat(5, 2)
+```
+```post
+ve_hinh_chu_nhat(4, 2)
+ve_hinh_chu_nhat(1, 3)
+```
+hint: Một hàng gồm `rong` dấu sao: `"*" * rong`.
+hint: Lặp `cao` lần lệnh in một hàng.
+? Trong hàm vẫn dùng được mọi thứ đã học: vòng lặp, `if`, phép nhân chuỗi.
+
+@code
+Viết hàm `doi_gio(phut)` **in ra** một dòng theo mẫu `135 phút = 2 giờ 15 phút`.
+```starter
+def doi_gio(phut):
+    pass
+
+doi_gio(135)
+```
+```solution
+def doi_gio(phut):
+    print(phut, "phút =", phut // 60, "giờ", phut % 60, "phút")
+
+doi_gio(135)
+```
+```post
+doi_gio(135)
+doi_gio(60)
+doi_gio(45)
+```
+hint: Số giờ: `phut // 60`. Số phút lẻ: `phut % 60`.
+hint: In các phần cách nhau bằng dấu phẩy trong một lệnh `print`.
+? Phép tính này bạn đã viết ở chương 1. Gói nó vào hàm thì dùng lại được với mọi số phút.
+
+#THEM c5l2
+
+@predict
+```py
+def gap_doi(x):
+    return x * 2
+
+print(gap_doi(5) + gap_doi(1))
+```
+- 10\n2
+- 102
+- None
+? Mỗi lời gọi hàm được thay bằng giá trị nó trả về: 10 + 2 = 12. Hàm không in gì, chỉ có một lệnh `print` ở ngoài.
+
+@predict
+```py
+def cong(a, b):
+    print(a + b)
+
+kq = cong(2, 3)
+print(kq)
+```
+- 5\n5
+- 5
+- None
+? Hàm `cong` in ra 5 nhưng không `return` gì, nên giá trị trả về là `None`. Biến `kq` nhận `None`.
+
+@mcq
+Một hàm không có lệnh `return` thì trả về gì?
++ `None`
+- `0`
+- Chuỗi rỗng `""`
+- Python báo lỗi
+? Hàm nào cũng trả về một giá trị. Nếu không có `return`, giá trị đó là `None`, nghĩa là "không có gì".
+
+@fill
+Hoàn thành hàm kiểm tra số chẵn rồi dùng hàm trong `if`.
+```py
+def la_so_chan(n):
+    «return» n % 2 «==» 0
+
+if la_so_chan(10):
+    print("10 là số chẵn")
+```
+bank: print | = | def
+? Kết quả của phép so sánh là `True` hoặc `False`, có thể `return` trực tiếp.
+
+@code
+Viết hàm `dien_tich_tam_giac(day, cao)` **trả về** diện tích tam giác có cạnh đáy `day` và chiều cao tương ứng `cao`.
+```starter
+def dien_tich_tam_giac(day, cao):
+    pass
+
+print(dien_tich_tam_giac(6, 4))
+```
+```solution
+def dien_tich_tam_giac(day, cao):
+    return day * cao / 2
+
+print(dien_tich_tam_giac(6, 4))
+```
+```post
+print(dien_tich_tam_giac(6, 4))
+print(dien_tich_tam_giac(5, 3))
+print(dien_tich_tam_giac(10, 0.5))
+```
+hint: Diện tích tam giác bằng đáy nhân chiều cao chia 2.
+hint: `return day * cao / 2`
+? Hàm trả về kết quả để nơi gọi muốn in, muốn cộng tiếp hay so sánh đều được.
+
+@code
+Viết hàm `tong_chu_so(n)` **trả về** tổng các chữ số của số nguyên không âm `n`. Ví dụ `tong_chu_so(2026)` là `10`.
+```starter
+def tong_chu_so(n):
+    pass
+
+print(tong_chu_so(2026))
+```
+```solution
+def tong_chu_so(n):
+    tong = 0
+    while n > 0:
+        tong += n % 10
+        n = n // 10
+    return tong
+
+print(tong_chu_so(2026))
+```
+```post
+for n in [2026, 7, 999, 0, 1000]:
+    print(n, tong_chu_so(n))
+```
+hint: Dùng lại vòng lặp tách chữ số ở chương 3: `n % 10` lấy chữ số cuối, `n // 10` bỏ chữ số cuối.
+hint: Đặt lệnh `return tong` ở **ngoài** vòng lặp, sau khi đã cộng hết.
+? Nếu thụt nhầm `return` vào trong vòng lặp, hàm sẽ kết thúc ngay ở lượt đầu tiên.
+
+@code
+Viết hàm `la_so_chinh_phuong(n)` **trả về** `True` nếu số nguyên không âm `n` là số chính phương (bình phương của một số tự nhiên), ngược lại trả về `False`.
+```starter
+def la_so_chinh_phuong(n):
+    pass
+
+print(la_so_chinh_phuong(25))
+```
+```solution
+def la_so_chinh_phuong(n):
+    k = 0
+    while k * k < n:
+        k += 1
+    return k * k == n
+
+print(la_so_chinh_phuong(25))
+```
+```post
+for n in [0, 1, 2, 16, 24, 25, 99, 100]:
+    print(n, la_so_chinh_phuong(n))
+```
+hint: Tăng dần `k` từ 0 chừng nào `k * k` còn nhỏ hơn `n`.
+hint: Khi vòng lặp dừng, `n` là số chính phương nếu `k * k == n`.
+? Cách này chỉ dùng số nguyên nên luôn chính xác, kể cả với số rất lớn.
+
+#THEM c5l3
+
+@predict
+```py
+def gia_ve(tuoi, ngay_le=False):
+    gia = 60
+    if tuoi < 12:
+        gia = 30
+    if ngay_le:
+        gia += 20
+    return gia
+
+print(gia_ve(10), gia_ve(30, True), gia_ve(ngay_le=True, tuoi=8))
+```
+- 30 60 30
+- 30 80 30
+- 60 80 50
+? Lời gọi đầu dùng mặc định `ngay_le=False` nên giá là 30. Lời gọi thứ hai: 60 + 20 = 80. Lời gọi thứ ba ghi tên tham số nên thứ tự nào cũng được: 30 + 20 = 50.
+
+@predict
+```py
+def tach(so):
+    return so // 10, so % 10
+
+chuc, don_vi = tach(47)
+print(don_vi, chuc)
+```
+- 4 7
+- (4, 7)
+- 47
+? Hàm trả về hai giá trị 4 và 7, gán lần lượt cho `chuc` và `don_vi`. Lệnh `print` in `don_vi` trước nên kết quả là `7 4`.
+
+@mcq
+Với hàm `def chao(ten, loi="Xin chào"):`, lời gọi nào **báo lỗi**?
++ `chao()`
+- `chao("An")`
+- `chao("An", "Tạm biệt")`
+- `chao(loi="Chào", ten="An")`
+? Tham số `ten` không có giá trị mặc định nên bắt buộc phải đưa vào. Còn `loi` có thể bỏ qua.
+
+@fill
+Điền để ba dòng in ra lần lượt là `20`, `60`, `50`.
+```py
+def tinh_tien(gia, so_luong=«1», giam=0):
+    return gia * so_luong - giam
+
+print(tinh_tien(20))
+print(tinh_tien(20, 3))
+print(tinh_tien(20, 3, «giam»=10))
+```
+bank: 0 | bot | 2
+? Dòng đầu in 20 nên số lượng mặc định phải là 1. Ở dòng cuối, ghi rõ tên tham số `giam` cho dễ đọc.
+
+@code
+Viết hàm `doi_thoi_gian(giay)` nhận một số giây và **trả về ba giá trị** theo thứ tự: số giờ, số phút, số giây. Ví dụ 3725 giây là 1 giờ 2 phút 5 giây.
+```starter
+def doi_thoi_gian(giay):
+    pass
+
+print(doi_thoi_gian(3725))
+```
+```solution
+def doi_thoi_gian(giay):
+    gio = giay // 3600
+    phut = giay % 3600 // 60
+    return gio, phut, giay % 60
+
+print(doi_thoi_gian(3725))
+```
+```post
+g, p, s = doi_thoi_gian(3725)
+print(g, p, s)
+g, p, s = doi_thoi_gian(59)
+print(g, p, s)
+g, p, s = doi_thoi_gian(86399)
+print(g, p, s)
+```
+hint: Một giờ có 3600 giây: `gio = giay // 3600`.
+hint: Số giây còn lại sau khi trừ giờ là `giay % 3600`. Chia tiếp cho 60 để được phút.
+? Trả về nhiều giá trị giúp một hàm cho ra trọn vẹn một kết quả gồm nhiều phần.
+
+@code
+Viết hàm `tim_vi_tri(ds, x)` **trả về** chỉ số đầu tiên mà `x` xuất hiện trong danh sách `ds`. Nếu `x` không có trong `ds` thì trả về `None`.
+```starter
+def tim_vi_tri(ds, x):
+    pass
+
+print(tim_vi_tri([5, 8, 2, 8], 8))
+```
+```solution
+def tim_vi_tri(ds, x):
+    for i in range(len(ds)):
+        if ds[i] == x:
+            return i
+    return None
+
+print(tim_vi_tri([5, 8, 2, 8], 8))
+```
+```post
+print(tim_vi_tri([5, 8, 2, 8], 8))
+print(tim_vi_tri([5, 8, 2], 7))
+print(tim_vi_tri([], 1))
+print(tim_vi_tri(["An", "Chi"], "An"))
+```
+ban: \.index\( :: Bài này mình tự viết vòng lặp tìm kiếm, chưa dùng phương thức có sẵn nhé.
+hint: Duyệt các chỉ số: `for i in range(len(ds)):`
+hint: Gặp `ds[i] == x` thì `return i` ngay. Hết vòng lặp mà chưa gặp thì `return None`.
+? `return` trong vòng lặp làm hàm kết thúc ngay, nên ta nhận được vị trí **đầu tiên**. `None` là cách nói "không tìm thấy".
+
+#THEM c5l4
+
+@predict
+```py
+def doi_ten(ten):
+    ten = ten.upper()
+    return ten
+
+ten = "an"
+moi = doi_ten(ten)
+print(ten, moi)
+```
+- AN AN
+- an an
+- Báo lỗi
+? Tham số `ten` trong hàm là biến cục bộ, chỉ trùng tên với biến bên ngoài. Gán lại nó không ảnh hưởng tới biến `ten` ở ngoài.
+
+@predict
+Chú ý thời điểm hàm đọc biến `thue`.
+```py
+thue = 10
+
+def gia_sau_thue(gia):
+    return gia + gia * thue // 100
+
+thue = 8
+print(gia_sau_thue(200))
+```
+- 220
+- 200
+- Báo lỗi
+? Hàm đọc biến toàn cục `thue` vào lúc **được gọi**, khi đó `thue` đã là 8: 200 + 16 = 216. Hàm phụ thuộc vào biến bên ngoài như vậy rất dễ gây nhầm, nên tốt hơn là đưa `thue` vào làm tham số.
+
+@mcq
+Biến `tong` được tạo bên trong hàm `tinh()`. Sau khi gọi `tinh()`, lệnh `print(tong)` đặt ở ngoài hàm sẽ thế nào?
++ Báo lỗi `NameError`, vì `tong` là biến cục bộ của hàm
+- In ra giá trị của `tong`
+- In ra `None`
+- In ra `0`
+? Biến cục bộ biến mất khi hàm chạy xong. Muốn dùng giá trị đó ở ngoài thì hàm phải `return` nó.
+
+@fill
+Điền để hàm đưa được tổng ra ngoài và chương trình in ra `6`.
+```py
+def tinh_tong(ds):
+    tong = 0
+    for x in ds:
+        tong += x
+    «return» tong
+
+kq = «tinh_tong»([1, 2, 3])
+print(«kq»)
+```
+bank: tong | print | ds
+? Biến `tong` chỉ sống trong hàm. Bên ngoài phải hứng giá trị trả về vào biến `kq` rồi mới in được.
+
+@fix
+Hàm `dien_tich(canh)` phải tính diện tích hình vuông theo tham số `canh`. Hiện giờ gọi với số nào nó cũng trả về 16. Hãy sửa lại.
+```starter
+a = 4
+
+def dien_tich(canh):
+    return a * a
+
+print(dien_tich(5))
+```
+```solution
+a = 4
+
+def dien_tich(canh):
+    return canh * canh
+
+print(dien_tich(5))
+```
+```post
+print(dien_tich(5))
+print(dien_tich(10))
+```
+hint: Trong hàm đang dùng biến `a` ở bên ngoài, không dùng tham số `canh`.
+hint: Sửa thành `return canh * canh`.
+? Hàm nên làm việc với tham số của nó. Dựa vào biến bên ngoài thì kết quả không còn phụ thuộc vào giá trị đưa vào.
+
+@code
+Viết hàm `dem_dat(ds)` **trả về** số điểm từ 5 trở lên trong danh sách `ds`. Dùng một biến đếm bên trong hàm.
+```starter
+def dem_dat(ds):
+    pass
+
+print(dem_dat([4, 5, 9, 3.5]))
+```
+```solution
+def dem_dat(ds):
+    dem = 0
+    for d in ds:
+        if d >= 5:
+            dem += 1
+    return dem
+
+print(dem_dat([4, 5, 9, 3.5]))
+```
+```post
+print(dem_dat([4, 5, 9, 3.5]))
+print(dem_dat([]))
+print(dem_dat([10, 10]))
+print(dem_dat([4.9, 2]))
+```
+hint: Tạo `dem = 0` ở trong hàm, trước vòng lặp.
+hint: Cuối hàm `return dem`.
+? Biến `dem` là biến cục bộ: mỗi lần gọi hàm nó được tạo mới từ 0, nên các lần gọi không ảnh hưởng lẫn nhau.
+
+#THEM c5l5
+
+@predict
+```py
+def ucln(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(ucln(12, 18), ucln(7, 5), ucln(10, 0))
+```
+- 6 1 0
+- 36 35 0
+- 6 5 10
+? ƯCLN của 12 và 18 là 6. Số 7 và 5 nguyên tố cùng nhau nên ƯCLN là 1. Với `b = 0`, vòng lặp không chạy lượt nào và hàm trả về `a` là 10.
+
+@predict
+```py
+def binh_phuong(x):
+    return x * x
+
+def tong_binh_phuong(a, b):
+    return binh_phuong(a) + binh_phuong(b)
+
+print(tong_binh_phuong(3, 4))
+```
+- 49
+- 14
+- 7
+? Hàm `tong_binh_phuong` gọi hàm `binh_phuong` hai lần: 9 + 16 = 25.
+
+@mcq
+Hai số gọi là nguyên tố cùng nhau khi ƯCLN của chúng bằng 1. Đã có hàm `ucln(a, b)`. Điều kiện nào kiểm tra đúng `a` và `b` nguyên tố cùng nhau?
++ `ucln(a, b) == 1`
+- `ucln(a, b) == 0`
+- `a % b == 1`
+- `a != b`
+? Dùng lại hàm đã có: chỉ cần so kết quả của `ucln(a, b)` với 1. Ví dụ 8 và 15 nguyên tố cùng nhau dù cả hai đều không phải số nguyên tố.
+
+@code
+Viết hàm `cong_phan_so(t1, m1, t2, m2)` **trả về hai giá trị**: tử và mẫu của tổng hai phân số `t1/m1` và `t2/m2`, đã rút gọn về tối giản. Hàm `ucln` đã có sẵn, hãy gọi nó.
+```starter
+def ucln(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def cong_phan_so(t1, m1, t2, m2):
+    pass
+
+print(cong_phan_so(1, 2, 1, 3))
+```
+```solution
+def ucln(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def cong_phan_so(t1, m1, t2, m2):
+    tu = t1 * m2 + t2 * m1
+    mau = m1 * m2
+    u = ucln(tu, mau)
+    return tu // u, mau // u
+
+print(cong_phan_so(1, 2, 1, 3))
+```
+```post
+t, m = cong_phan_so(1, 2, 1, 3)
+print(t, m)
+t, m = cong_phan_so(1, 4, 1, 4)
+print(t, m)
+t, m = cong_phan_so(2, 3, 1, 3)
+print(t, m)
+t, m = cong_phan_so(3, 10, 1, 6)
+print(t, m)
+```
+hint: Quy đồng: tử là `t1 * m2 + t2 * m1`, mẫu là `m1 * m2`.
+hint: Rút gọn: chia cả tử và mẫu cho `ucln(tu, mau)` bằng phép `//`.
+? Đúng các bước cộng phân số ở Toán 6: quy đồng, cộng tử, rồi rút gọn. Phần rút gọn nhờ hàm `ucln` làm.
+
+@code
+Hai số nguyên tố hơn kém nhau 2 đơn vị gọi là cặp số nguyên tố sinh đôi, ví dụ 3 và 5. Viết hàm `sinh_doi(n)` **in ra** mọi cặp sinh đôi mà cả hai số đều không vượt quá `n`, mỗi cặp một dòng, số bé trước. Hàm `la_nguyen_to` đã có sẵn.
+```starter
+def la_nguyen_to(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+def sinh_doi(n):
+    pass
+
+sinh_doi(20)
+```
+```solution
+def la_nguyen_to(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+def sinh_doi(n):
+    for p in range(2, n - 1):
+        if la_nguyen_to(p) and la_nguyen_to(p + 2):
+            print(p, p + 2)
+
+sinh_doi(20)
+```
+```post
+sinh_doi(20)
+print("---")
+sinh_doi(4)
+print("---")
+sinh_doi(7)
+```
+hint: Duyệt `p` sao cho `p + 2` không vượt quá `n`: `range(2, n - 1)`.
+hint: Cặp `(p, p + 2)` là sinh đôi khi `la_nguyen_to(p) and la_nguyen_to(p + 2)`.
+? Người ta đoán rằng có vô số cặp số nguyên tố sinh đôi, nhưng đến nay chưa ai chứng minh được. Với chiếc hàm này bạn có thể tự tìm bao nhiêu cặp tùy thích.

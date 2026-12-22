@@ -1,0 +1,477 @@
+// Bài tập luyện thêm cho chương 6.
+
+#THEM c6l1
+
+@predict
+```py
+tuoi = {"An": 12, "Chi": 13}
+tuoi["An"] += 1
+del tuoi["Chi"]
+tuoi["Dũng"] = 14
+print(tuoi)
+```
+- {'An': 12, 'Dũng': 14}
+- {'An': 13, 'Chi': 13, 'Dũng': 14}
+- ['An', 13, 'Dũng', 14]
+? Giá trị của khóa `"An"` tăng thành 13, cặp `"Chi"` bị xóa, rồi cặp `"Dũng"` được thêm vào cuối.
+
+@predict
+```py
+kho = {"bút": 20, "vở": 0}
+print("vở" in kho, "thước" in kho)
+print(kho.get("thước", 0) + kho.get("bút", 0))
+```
+- True False\n0
+- False False\n20
+- True True\n20
+? Phép `in` hỏi về **khóa**: `"vở"` có trong từ điển dù giá trị của nó là 0. Khóa `"thước"` không có nên `get` trả về 0, cộng với 20.
+
+@mcq
+Cho `d = {"a": 1, "b": 2}`. Sau lệnh `d["a"] = 5` thì `d` là gì?
++ `{"a": 5, "b": 2}`
+- `{"a": 1, "b": 2, "a": 5}`
+- `{"a": 6, "b": 2}`
+- Python báo lỗi vì khóa `"a"` đã có
+? Mỗi khóa chỉ có một lần trong từ điển. Gán vào khóa đã có là thay giá trị cũ bằng giá trị mới.
+
+@fill
+Thêm thủ đô của Pháp, kiểm tra khóa, rồi tra một nước chưa có mà không bị lỗi.
+```py
+thu_do = {"Việt Nam": "Hà Nội", "Nhật Bản": "Tokyo"}
+thu_do[«"Pháp"»] = "Paris"
+print("Pháp" «in» thu_do)
+print(thu_do.«get»("Lào", "Chưa có"))
+```
+bank: Pháp ;; is ;; find
+? Khóa là chuỗi nên cần ngoặc kép. `in` kiểm tra khóa có tồn tại không. `get` trả về giá trị thay thế khi không có khóa.
+
+@fix
+Chương trình tra điểm theo tên. Nếu nhập một tên không có trong từ điển, nó dừng với lỗi `KeyError`. Hãy sửa để khi đó chương trình in ra `Chưa có điểm`.
+```starter
+diem = {"An": 8, "Chi": 9}
+ten = input("Tên: ")
+print(diem[ten])
+```
+```solution
+diem = {"An": 8, "Chi": 9}
+ten = input("Tên: ")
+print(diem.get(ten, "Chưa có điểm"))
+```
+test: An
+test: Dũng
+test: Chi
+hint: Cách 1: dùng `diem.get(ten, "Chưa có điểm")`.
+hint: Cách 2: hỏi trước bằng `if ten in diem:` rồi mới tra, nhánh `else` in `Chưa có điểm`.
+? Chương trình tốt không được "chết" chỉ vì người dùng gõ một cái tên lạ.
+
+@code
+Cho sẵn bảng giá của một quán ăn. Nhập tên món, rồi nhập số lượng (số nguyên). Nếu quán có món đó thì in theo mẫu `Thành tiền: 90000`, nếu không thì in `Không có món này`.
+```starter
+gia = {"phở": 45000, "bún": 40000, "cơm": 35000}
+mon = input("Món: ")
+so_luong = int(input("Số lượng: "))
+
+```
+```solution
+gia = {"phở": 45000, "bún": 40000, "cơm": 35000}
+mon = input("Món: ")
+so_luong = int(input("Số lượng: "))
+if mon in gia:
+    print("Thành tiền:", gia[mon] * so_luong)
+else:
+    print("Không có món này")
+```
+test: phở|2
+test: trà|1
+test: cơm|3
+hint: Hỏi trước: `if mon in gia:`
+hint: Thành tiền là `gia[mon] * so_luong`.
+? Tra giá theo tên món là việc của từ điển. Biến `mon` chứa chuỗi nên đặt thẳng vào ngoặc vuông, không thêm ngoặc kép.
+
+@code
+Cho sẵn từ điển điểm của ba bạn. Hãy cập nhật: bạn `An` được cộng thêm 1 điểm, bạn `Bình` chuyển trường nên xóa khỏi từ điển, và thêm bạn `Dũng` với điểm `7.5`. Sau đó in từ điển, rồi in số học sinh.
+```starter
+diem = {"An": 8, "Bình": 6.5, "Chi": 9}
+
+```
+```solution
+diem = {"An": 8, "Bình": 6.5, "Chi": 9}
+diem["An"] += 1
+del diem["Bình"]
+diem["Dũng"] = 7.5
+print(diem)
+print(len(diem))
+```
+must: \bdel\b :: Hãy dùng lệnh del để xóa bạn Bình khỏi từ điển.
+hint: Cộng điểm: `diem["An"] += 1`. Xóa: `del diem["Bình"]`.
+hint: Thêm: `diem["Dũng"] = 7.5`. Số học sinh: `len(diem)`.
+? Ba thao tác thêm, sửa, xóa đều viết với ngoặc vuông và khóa.
+
+#THEM c6l2
+
+@predict
+```py
+gia = {"vở": 12, "bút": 5}
+for mon, g in gia.items():
+    print(mon, g * 2)
+```
+- vở 12\nbút 5
+- vở\nbút
+- 24\n10
+? `items()` cho từng cặp khóa và giá trị. Mỗi lượt, `mon` là tên món và `g` là giá, được nhân đôi khi in.
+
+@predict
+```py
+dem = {}
+for x in [3, 1, 3, 3, 1]:
+    dem[x] = dem.get(x, 0) + 1
+print(dem)
+```
+- {3: 1, 1: 1}
+- {3: 9, 1: 2}
+- [3, 2]
+? Số 3 xuất hiện 3 lần, số 1 xuất hiện 2 lần. Khóa nào gặp trước thì đứng trước trong từ điển.
+
+@mcq
+Với `d` là một từ điển, vòng lặp `for k in d:` cho `k` lần lượt là gì?
++ Các khóa của từ điển
+- Các giá trị của từ điển
+- Các cặp khóa và giá trị
+- Các số thứ tự 0, 1, 2...
+? Duyệt thẳng trên từ điển là duyệt qua các khóa. Muốn giá trị thì dùng `d.values()`, muốn cả cặp thì dùng `d.items()`.
+
+@fill
+Giỏ hàng ghi số lượng từng món, bảng giá ghi đơn giá. Tính tổng tiền.
+```py
+gio_hang = {"vở": 3, "bút": 2}
+gia = {"vở": 12, "bút": 5}
+tong = 0
+for mon, sl in gio_hang.«items»():
+    tong += sl * gia[«mon»]
+print(tong)
+```
+bank: values ;; sl ;; "mon"
+? Mỗi lượt có tên món và số lượng. Dùng tên món (biến `mon`, không có ngoặc kép) để tra đơn giá ở từ điển thứ hai.
+
+@code
+Nhập một câu. In ra từ xuất hiện **nhiều lần nhất** trong câu, kèm số lần, cách nhau bởi dấu cách. Dữ liệu bảo đảm chỉ có một từ như vậy. Ví dụ nhập `mưa rơi mưa bay mưa` thì in `mưa 3`.
+```starter
+cau = input("Câu: ")
+dem = {}
+
+```
+```solution
+cau = input("Câu: ")
+dem = {}
+for tu in cau.split():
+    dem[tu] = dem.get(tu, 0) + 1
+nhieu = max(dem.values())
+for tu, so_lan in dem.items():
+    if so_lan == nhieu:
+        print(tu, so_lan)
+```
+test: mưa rơi mưa bay mưa
+test: a b b
+test: một
+hint: Bước 1: lập bảng tần số các từ, với `dem[tu] = dem.get(tu, 0) + 1`.
+hint: Bước 2: `max(dem.values())` là số lần nhiều nhất. Duyệt `dem.items()` để tìm từ ứng với số lần đó.
+? Trong Thống kê, giá trị xuất hiện nhiều nhất gọi là **mốt** của mẫu số liệu.
+
+@code
+Cho sẵn từ điển điểm. Nhập một mức điểm (số thập phân). In tên các bạn có điểm **từ mức đó trở lên**, mỗi tên một dòng, theo thứ tự trong từ điển. Cuối cùng in số bạn tìm được.
+```starter
+diem = {"An": 8, "Bình": 6.5, "Chi": 9, "Dũng": 7}
+muc = float(input("Mức điểm: "))
+
+```
+```solution
+diem = {"An": 8, "Bình": 6.5, "Chi": 9, "Dũng": 7}
+muc = float(input("Mức điểm: "))
+dem = 0
+for ten, d in diem.items():
+    if d >= muc:
+        print(ten)
+        dem += 1
+print(dem)
+```
+test: 8
+test: 6.5
+test: 9.5
+hint: Duyệt từng cặp: `for ten, d in diem.items():`
+hint: Dùng thêm một biến đếm, tăng lên mỗi khi in một tên.
+? Duyệt `items()` rồi lọc theo giá trị là cách "tra ngược": từ điểm tìm ra tên.
+
+#THEM c6l3
+
+@predict
+```py
+A = {1, 2, 3, 4, 5}
+B = {4, 5, 6}
+print(len(A | B), len(A & B), len(A - B))
+```
+- 8 2 3
+- 6 2 1
+- 6 3 2
+? Hợp của hai tập là `{1, 2, 3, 4, 5, 6}` có 6 phần tử. Giao là `{4, 5}` có 2 phần tử. Hiệu `A - B` là `{1, 2, 3}` có 3 phần tử.
+
+@predict
+```py
+diem = (7, 9)
+toan, van = diem
+print(van - toan, len(diem))
+```
+- -2 2
+- 2 1
+- (7, 9)
+? Tách bộ: `toan` nhận 7, `van` nhận 9. Hiệu là 2, và bộ có 2 phần tử.
+
+@mcq
+Với `t = (1, 2, 3)`, lệnh nào gây lỗi?
++ `t[0] = 5`
+- `print(t[0])`
+- `a, b, c = t`
+- `print(len(t))`
+? Bộ không sửa được sau khi tạo. Đọc phần tử, tách bộ và lấy độ dài thì đều được.
+
+@mcq
+Muốn tạo một tập hợp rỗng thì viết thế nào?
++ `set()`
+- `{}`
+- `[]`
+- `()`
+? `{}` lại là một **từ điển** rỗng. Tập hợp rỗng phải viết `set()`.
+
+@fill
+Tìm các ước chung và ƯCLN của 12 và 18 bằng phép toán tập hợp.
+```py
+uoc_12 = {1, 2, 3, 4, 6, 12}
+uoc_18 = {1, 2, 3, 6, 9, 18}
+chung = uoc_12 «&» uoc_18
+print(sorted(chung))
+print(«max»(chung))
+```
+bank: | ;; - ;; len
+? Ước chung là phần tử thuộc cả hai tập, tức là phép giao `&`. Số lớn nhất trong các ước chung là ƯCLN.
+
+@code
+Nhập các số nguyên trên một dòng. In ra số lượng giá trị **khác nhau**, rồi ở dòng sau in danh sách các giá trị đó theo thứ tự tăng dần.
+```starter
+dong = input("Các số: ")
+ds = [int(x) for x in dong.split()]
+
+```
+```solution
+dong = input("Các số: ")
+ds = [int(x) for x in dong.split()]
+khac = set(ds)
+print(len(khac))
+print(sorted(khac))
+```
+test: 3 1 3 2 1
+test: 5 5 5
+test: 10 -2 7
+hint: Đổi danh sách thành tập hợp: `set(ds)`.
+hint: `sorted(...)` trả về một danh sách đã sắp tăng dần.
+? Tập hợp không có thứ tự, nên muốn in theo thứ tự thì phải `sorted`.
+
+@code
+Nhập hai dòng, mỗi dòng là các số nguyên của một tập hợp: dòng đầu là tập `A`, dòng sau là tập `B`. In ra danh sách tăng dần các số thuộc **đúng một** trong hai tập.
+```starter
+A = set([int(x) for x in input("A: ").split()])
+B = set([int(x) for x in input("B: ").split()])
+
+```
+```solution
+A = set([int(x) for x in input("A: ").split()])
+B = set([int(x) for x in input("B: ").split()])
+print(sorted((A | B) - (A & B)))
+```
+test: 1 2 3 4|3 4 5
+test: 1 2|1 2
+test: 7 8|9
+hint: Lấy tất cả các số của hai tập (hợp), rồi bỏ đi những số thuộc cả hai (giao).
+hint: `(A | B) - (A & B)`. Cách khác: `(A - B) | (B - A)`.
+? Tập này gọi là hiệu đối xứng của `A` và `B`. Vẽ sơ đồ Ven sẽ thấy đó là hai phần "trăng khuyết" ở hai bên.
+
+@code
+Viết hàm `trung_diem(A, B)` nhận hai điểm, mỗi điểm là một bộ tọa độ `(x, y)`, và **trả về** bộ tọa độ của trung điểm đoạn thẳng `AB`.
+```starter
+def trung_diem(A, B):
+    pass
+
+print(trung_diem((0, 0), (4, 6)))
+```
+```solution
+def trung_diem(A, B):
+    x1, y1 = A
+    x2, y2 = B
+    return (x1 + x2) / 2, (y1 + y2) / 2
+
+print(trung_diem((0, 0), (4, 6)))
+```
+```post
+print(trung_diem((0, 0), (4, 6)))
+print(trung_diem((1, 2), (2, 5)))
+print(trung_diem((-3, 1), (3, -1)))
+```
+hint: Tách từng bộ: `x1, y1 = A` và `x2, y2 = B`.
+hint: Tọa độ trung điểm là trung bình cộng các tọa độ tương ứng. Trả về hai giá trị cách nhau bởi dấu phẩy.
+? Hàm trả về hai giá trị thì Python tự gói thành một bộ, đúng với cách ta viết tọa độ một điểm.
+
+#THEM c6l4
+
+@predict
+```py
+lop = [
+    {"ten": "An", "tuoi": 12},
+    {"ten": "Bình", "tuoi": 14},
+]
+print(lop[1]["ten"], lop[0]["tuoi"] + 1)
+```
+- An 13
+- Bình 15
+- Bình 12
+? `lop[1]` là học sinh thứ hai, tên là `Bình`. `lop[0]["tuoi"]` là tuổi của bạn đầu tiên, 12, cộng 1 thành 13.
+
+@predict
+```py
+sach = [{"ten": "Toán", "gia": 30}, {"ten": "Văn", "gia": 25}, {"ten": "Anh", "gia": 40}]
+
+def lay_gia(s):
+    return s["gia"]
+
+re = sorted(sach, key=lay_gia)
+print(re[0]["ten"], re[-1]["ten"])
+```
+- Toán Anh
+- Anh Văn
+- Văn Toán
+? Sắp theo giá tăng dần: Văn (25), Toán (30), Anh (40). Phần tử đầu là rẻ nhất, phần tử cuối là đắt nhất.
+
+@mcq
+`lop` là danh sách các từ điển, mỗi từ điển có khóa `"ten"`. Biểu thức nào cho danh sách tên của cả lớp?
++ `[hs["ten"] for hs in lop]`
+- `lop["ten"]`
+- `lop.ten`
+- `[lop["ten"] for hs in lop]`
+? Phải đi qua từng học sinh `hs` rồi lấy `hs["ten"]`. Bản thân `lop` là danh sách nên không tra theo khóa được.
+
+@fill
+Lấy tên những bạn có điểm từ 8 trở lên.
+```py
+lop = [{"ten": "An", "diem": 8}, {"ten": "Chi", "diem": 9.5}, {"ten": "Bình", "diem": 6}]
+gioi = [hs«["ten"]» for hs in lop «if» hs["diem"] >= 8]
+print(gioi)
+```
+bank: .ten ;; where ;; ["diem"]
+? List comprehension có điều kiện lọc: lấy `hs["ten"]` của những `hs` thỏa điều kiện.
+
+@code
+Viết hàm `tim_hs(lop, ten)` **trả về** từ điển của học sinh có tên `ten` trong danh sách `lop`. Nếu không có ai tên như vậy thì trả về `None`.
+```starter
+lop = [
+    {"ten": "An", "toan": 8},
+    {"ten": "Bình", "toan": 6},
+    {"ten": "Chi", "toan": 9.5},
+]
+
+def tim_hs(lop, ten):
+    pass
+
+print(tim_hs(lop, "Bình"))
+```
+```solution
+lop = [
+    {"ten": "An", "toan": 8},
+    {"ten": "Bình", "toan": 6},
+    {"ten": "Chi", "toan": 9.5},
+]
+
+def tim_hs(lop, ten):
+    for hs in lop:
+        if hs["ten"] == ten:
+            return hs
+    return None
+
+print(tim_hs(lop, "Bình"))
+```
+```post
+ds = [{"ten": "An", "toan": 8}, {"ten": "Chi", "toan": 9.5}]
+print(tim_hs(ds, "Chi"))
+print(tim_hs(ds, "An")["toan"])
+print(tim_hs(ds, "Dũng"))
+print(tim_hs([], "An"))
+```
+hint: Duyệt từng học sinh: `for hs in lop:`
+hint: Gặp `hs["ten"] == ten` thì `return hs`. Hết vòng lặp mà không gặp thì `return None`.
+? Hàm trả về cả từ điển của học sinh, nên nơi gọi lấy tiếp được bất kỳ cột nào, ví dụ `tim_hs(lop, "An")["toan"]`.
+
+@code
+Cho sẵn danh sách hàng trong kho, mỗi mặt hàng có tên, đơn giá và số lượng. In ra hai dòng: dòng đầu là `Tổng giá trị:` kèm tổng giá trị kho (tổng của đơn giá nhân số lượng), dòng sau là `Đắt nhất:` kèm tên mặt hàng có đơn giá cao nhất.
+```starter
+kho = [
+    {"ten": "vở", "gia": 12, "sl": 50},
+    {"ten": "bút", "gia": 5, "sl": 120},
+    {"ten": "cặp", "gia": 150, "sl": 4},
+    {"ten": "thước", "gia": 8, "sl": 30},
+]
+
+```
+```solution
+kho = [
+    {"ten": "vở", "gia": 12, "sl": 50},
+    {"ten": "bút", "gia": 5, "sl": 120},
+    {"ten": "cặp", "gia": 150, "sl": 4},
+    {"ten": "thước", "gia": 8, "sl": 30},
+]
+tong = 0
+for h in kho:
+    tong += h["gia"] * h["sl"]
+print("Tổng giá trị:", tong)
+
+def lay_gia(h):
+    return h["gia"]
+
+dat = sorted(kho, key=lay_gia, reverse=True)
+print("Đắt nhất:", dat[0]["ten"])
+```
+must: \bfor\b :: Hãy để vòng lặp đi qua từng mặt hàng trong kho, đừng tự tính rồi in thẳng kết quả.
+hint: Tổng giá trị: duyệt từng mặt hàng `h`, cộng dồn `h["gia"] * h["sl"]`.
+hint: Đắt nhất: sắp `kho` theo giá giảm dần bằng `sorted(kho, key=..., reverse=True)`, rồi lấy phần tử đầu.
+? Tìm lớn nhất bằng cách sắp xếp rồi lấy phần tử đầu là cách dễ nghĩ. Cũng có thể duyệt một lượt và nhớ lại mặt hàng đắt nhất đã gặp.
+
+@code
+Cho sẵn danh sách `lop`. Nhập tên và điểm (số thập phân) của một học sinh mới, thêm bạn đó vào `lop`, rồi in bảng xếp hạng theo điểm **giảm dần**, mỗi dòng theo mẫu `1. Chi: 9.5`.
+```starter
+lop = [
+    {"ten": "An", "diem": 8.0},
+    {"ten": "Chi", "diem": 9.5},
+    {"ten": "Bình", "diem": 6.0},
+]
+ten = input("Tên: ")
+diem = float(input("Điểm: "))
+
+```
+```solution
+lop = [
+    {"ten": "An", "diem": 8.0},
+    {"ten": "Chi", "diem": 9.5},
+    {"ten": "Bình", "diem": 6.0},
+]
+ten = input("Tên: ")
+diem = float(input("Điểm: "))
+lop.append({"ten": ten, "diem": diem})
+
+def lay_diem(hs):
+    return hs["diem"]
+
+xep = sorted(lop, key=lay_diem, reverse=True)
+for i, hs in enumerate(xep, start=1):
+    print(f"{i}. {hs['ten']}: {hs['diem']}")
+```
+test: Dũng|9
+test: Yến|10
+test: Tâm|5.5
+hint: Thêm học sinh mới: `lop.append({"ten": ten, "diem": diem})`.
+hint: Sắp bằng `sorted(lop, key=lay_diem, reverse=True)` với hàm `lay_diem` trả về `hs["diem"]`. Đánh số thứ hạng bằng `enumerate(..., start=1)`.
+? Trong f-string dùng ngoặc kép bên ngoài thì khóa bên trong viết bằng ngoặc đơn: `hs['ten']`. Cũng có thể in bằng dấu phẩy rồi tự ghép.

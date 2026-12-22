@@ -19,7 +19,7 @@ Mở app: https://vtthinh28.github.io/hoc-python/
 | `docs/` | App đã dựng xong. GitHub Pages phát từ nhánh `gh-pages`, là bản tách của thư mục này |
 | `docs/js/` | Mã của app; `harness.py` là bộ chạy và chấm bài dùng chung cho app và công cụ dựng |
 | `docs/pyodide/` | Pyodide tự lưu trữ, để app chạy được khi không có mạng |
-| `content/` | Bài học viết bằng văn bản thuần, xem `content/HUONG-DAN.md`. `caipython.txt` là mục đầu tiên: hướng dẫn cài Python và lưu ý khi dùng |
+| `content/` | Bài học viết bằng văn bản thuần, xem `content/HUONG-DAN.md`. `c1.txt` đến `c8.txt` là bài học, `x1.txt` đến `x8.txt` là bài tập luyện thêm của từng bài, `caipython.txt` là mục đầu tiên: hướng dẫn cài Python và lưu ý khi dùng |
 | `tools/build.py` | Dựng `content/` thành `docs/data/content.json`, chạy kiểm mọi đoạn mã |
 | `tools/t_*.cjs` | Chạy thử app trong Chrome không giao diện |
 | `trang-claude/` | Trang lối vào đặt trong Claude: nút mở app, mã QR, cách cài. Trang trong Claude không tải được Pyodide nên không chạy app ở đó |
@@ -37,6 +37,8 @@ Chạy thử app trên máy:
 ```
 cd docs && python3 -m http.server 8765
 NODE_PATH=$(npm root -g) node tools/t_app.cjs mobile     # đi hết 42 bài như người học
+EXTRA=1 NODE_PATH=$(npm root -g) node tools/t_app.cjs mobile   # đi hết phần luyện thêm của 42 bài
+NODE_PATH=$(npm root -g) node tools/t_nav.cjs            # thử nút quay lại, danh sách bước, xem lại bài, luyện thêm
 NODE_PATH=$(npm root -g) node tools/t_offline.cjs        # thử khi mất mạng
 ```
 

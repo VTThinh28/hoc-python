@@ -1,0 +1,716 @@
+// Bài tập luyện thêm cho chương 8.
+
+#THEM c8l1
+
+@predict
+```py
+ten = ["An", "Bình", "Chi"]
+diem = [8, 6.5, 9]
+for t, d in zip(ten, diem):
+    print(t, d)
+```
+- An Bình Chi\n8 6.5 9
+- ('An', 8)\n('Bình', 6.5)\n('Chi', 9)
+- An 8
+? `zip` ghép cặp phần tử cùng vị trí của hai danh sách: tên thứ nhất với điểm thứ nhất, và cứ thế tiếp tục.
+
+@predict
+```py
+phuong_an = ["12", "15", "18", "21"]
+dung = "18"
+vi_tri = phuong_an.index(dung)
+print(vi_tri, "ABCD"[vi_tri])
+```
+- 3 C
+- 2 B
+- 18 C
+? `index` cho vị trí của `"18"` trong danh sách, đếm từ 0, nên là 2. Ký tự ở chỉ số 2 của `"ABCD"` là `C`.
+
+@predict
+```py
+print("2026".isdigit(), "7.5".isdigit(), str(5) + str(3))
+```
+- True True 53
+- True False 8
+- False False 53
+? `isdigit()` chỉ đúng khi mọi ký tự đều là chữ số, nên dấu chấm trong `"7.5"` làm nó sai. `str` đổi số thành chuỗi, và cộng hai chuỗi là nối chúng lại.
+
+@mcq
+Muốn sinh phép trừ `a - b` có kết quả không âm cho học sinh lớp 1, cách nào chắc chắn nhất?
++ Sinh hai số ngẫu nhiên, nếu `a < b` thì đổi chỗ hai số cho nhau
+- Sinh hai số ngẫu nhiên rồi để nguyên
+- Luôn cho `b` bằng 0
+- Dùng `random.shuffle` trên hai số
+? Đổi chỗ khi `a < b` bảo đảm số bị trừ không nhỏ hơn số trừ, mà đề vẫn ngẫu nhiên. Cho `b = 0` thì đề nào cũng quá dễ.
+
+@fill
+Sinh một phép trừ có kết quả không âm: nếu số bị trừ nhỏ hơn số trừ thì đổi chỗ hai số.
+```py
+import random
+a = random.«randint»(10, 99)
+b = random.randint(10, 99)
+if a < b:
+    a, b = «b, a»
+print(a - b >= 0)
+```
+bank: choice ;; a, b ;; shuffle
+? Phép gán kép `a, b = b, a` đổi chỗ hai biến. Sau đó `a` luôn lớn hơn hoặc bằng `b`, nên dòng cuối lúc nào cũng in `True`.
+
+@code
+Viết hàm `cham(dap_an, bai_lam)` nhận hai danh sách cùng độ dài gồm các chữ `A`, `B`, `C`, `D`: đáp án đúng và bài làm của một học sinh. Hàm **trả về** số câu làm đúng.
+```starter
+def cham(dap_an, bai_lam):
+    pass
+
+print(cham(["A", "B", "C", "D"], ["A", "C", "C", "D"]))
+```
+```solution
+def cham(dap_an, bai_lam):
+    dung = 0
+    for d, b in zip(dap_an, bai_lam):
+        if d == b:
+            dung += 1
+    return dung
+
+print(cham(["A", "B", "C", "D"], ["A", "C", "C", "D"]))
+```
+```post
+print(cham(["A", "B", "C", "D"], ["A", "C", "C", "D"]))
+print(cham(["A", "B"], ["A", "B"]))
+print(cham(["A", "B", "C"], ["B", "C", "A"]))
+print(cham([], []))
+print(cham(list("ABCDABCDAB"), list("ABCDDCBAAB")))
+```
+hint: Ghép cặp từng câu bằng `zip(dap_an, bai_lam)`.
+hint: Cặp nào giống nhau thì tăng biến đếm. Cuối hàm `return` biến đếm.
+? Đây chính là lõi của một máy chấm trắc nghiệm: so từng cặp đáp án với bài làm.
+
+@code
+Viết hàm `la_diem_hop_le(s)` nhận một **chuỗi** và **trả về** `True` nếu chuỗi đó là một số nguyên từ 0 đến 10, ngược lại trả về `False`. Hàm không được để chương trình dừng vì lỗi, dù chuỗi là gì.
+```starter
+def la_diem_hop_le(s):
+    pass
+
+print(la_diem_hop_le("7"))
+```
+```solution
+def la_diem_hop_le(s):
+    if not s.isdigit():
+        return False
+    return 0 <= int(s) <= 10
+
+print(la_diem_hop_le("7"))
+```
+```post
+for s in ["7", "10", "11", "abc", "-1", "", "0", "7.5"]:
+    print(repr(s), la_diem_hop_le(s))
+```
+hint: Kiểm tra trước bằng `s.isdigit()`: nếu sai thì trả về `False` ngay.
+hint: Khi đã chắc là số, đổi bằng `int(s)` rồi kiểm tra `0 <= int(s) <= 10`.
+? Kiểm tra dữ liệu trước khi dùng là thói quen quan trọng khi làm sổ điểm: một ô gõ nhầm không được làm hỏng cả bảng.
+
+#THEM c8l2
+
+@predict
+Mỗi dấu chấm ở đầu hoặc giữa các ô dưới đây thay cho một dấu cách.
+```py
+x = f"{5:>4}|{'ab':<4}|{2.5:.2f}"
+print(x.replace(" ", "."))
+```
+- 5...|..ab|2.50
+- ...5|ab..|2.5
+- 5|ab|2.50
+? Số 5 căn phải trong 4 ô nên có 3 dấu cách phía trước. `'ab'` căn trái trong 4 ô nên có 2 dấu cách phía sau. `2.5` in với 2 chữ số thập phân thành `2.50`.
+
+@predict
+```py
+print(round(0.5), round(1.5), round(2.5), round(3.5))
+```
+- 1 2 3 4
+- 0 1 2 3
+- 0.5 1.5 2.5 3.5
+? Số đứng chính giữa được `round` đưa về số **chẵn** gần nhất: 0.5 về 0, 1.5 về 2, 2.5 về 2, 3.5 về 4.
+
+@mcq
+Trong f-string, `{ten:<12}` nghĩa là gì?
++ In `ten` căn trái trong 12 ô, thiếu thì thêm dấu cách vào bên phải
+- In `ten` căn phải trong 12 ô
+- Cắt `ten` cho còn đúng 12 ký tự
+- In `ten` 12 lần
+? Dấu `<` là căn trái, số 12 là độ rộng. Nếu tên dài hơn 12 ký tự thì vẫn được in đầy đủ, chỉ là làm lệch cột.
+
+@fill
+Hoàn thành hàm làm tròn kiểu sổ điểm. Chương trình in ra `7.3 7.2`: số đầu là làm tròn đúng quy tắc, số sau là kết quả của `round`.
+```py
+from decimal import Decimal, ROUND_HALF_UP
+
+def lam_tron(x, mau="0.1"):
+    return float(Decimal(str(x)).«quantize»(Decimal(mau), rounding=«ROUND_HALF_UP»))
+
+print(lam_tron(7.25), round(7.25, 1))
+```
+bank: round | ROUND_DOWN | format
+? `quantize` làm tròn theo khuôn mẫu cho trước, và `ROUND_HALF_UP` là quy tắc "từ 5 trở lên thì làm tròn lên" quen thuộc của sổ điểm.
+
+@code
+Nhập số nguyên dương `n` (không quá 99). In bảng nhân của `n` từ 1 đến 10 với các cột thẳng hàng: `n` căn phải 2 ô, số nhân căn phải 2 ô, tích căn phải 3 ô. Với `n = 7`, hai dòng đầu và dòng cuối là:
+```out
+ 7 x  1 =   7
+ 7 x  2 =  14
+ 7 x 10 =  70
+```
+```starter
+n = int(input("n = "))
+
+```
+```solution
+n = int(input("n = "))
+for i in range(1, 11):
+    print(f"{n:>2} x {i:>2} = {n * i:>3}")
+```
+test: 7
+test: 12
+test: 99
+hint: Trong f-string: `{n:>2}`, `{i:>2}` và `{n * i:>3}`.
+hint: Ghép lại: `print(f"{n:>2} x {i:>2} = {n * i:>3}")`.
+? Căn phải là cách trình bày tự nhiên cho cột số: hàng đơn vị thẳng với hàng đơn vị.
+
+@code
+Cho sẵn kết quả bài trắc nghiệm của các bạn: tên, số câu đúng và tổng số câu. In mỗi bạn một dòng: tên căn trái 8 ô, tiếp theo là tỉ lệ làm đúng ở dạng phần trăm với 1 chữ số thập phân, căn phải 7 ô. Dòng đầu tiên là:
+```out
+An        90.0%
+```
+```starter
+ket_qua = [("An", 18, 20), ("Bình", 13, 20), ("Chi", 20, 20), ("Dũng", 7, 20)]
+
+```
+```solution
+ket_qua = [("An", 18, 20), ("Bình", 13, 20), ("Chi", 20, 20), ("Dũng", 7, 20)]
+for ten, dung, tong in ket_qua:
+    print(f"{ten:<8}{dung / tong:>7.1%}")
+```
+must: \bfor\b :: Hãy dùng vòng lặp đi qua danh sách ket_qua.
+hint: Tách từng bộ ngay trong vòng lặp: `for ten, dung, tong in ket_qua:`
+hint: Ghép độ rộng với dạng phần trăm: `{dung / tong:>7.1%}`.
+? Trong phần định dạng, thứ tự là: căn lề, độ rộng, rồi tới dấu chấm kèm số chữ số thập phân và kiểu hiển thị.
+
+@code
+Điểm bài thi thường được làm tròn đến 0,5. Viết hàm `lam_tron_nua(x)` **trả về** điểm `x` làm tròn đến bội gần nhất của 0.5, số đứng chính giữa thì làm tròn lên. Ví dụ `7.2` thành `7.0`, `7.25` thành `7.5`, `7.75` thành `8.0`. Hàm `lam_tron` đã có sẵn, hãy gọi nó.
+```starter
+from decimal import Decimal, ROUND_HALF_UP
+
+def lam_tron(x, mau="0.1"):
+    return float(Decimal(str(x)).quantize(Decimal(mau), rounding=ROUND_HALF_UP))
+
+def lam_tron_nua(x):
+    pass
+
+print(lam_tron_nua(7.25))
+```
+```solution
+from decimal import Decimal, ROUND_HALF_UP
+
+def lam_tron(x, mau="0.1"):
+    return float(Decimal(str(x)).quantize(Decimal(mau), rounding=ROUND_HALF_UP))
+
+def lam_tron_nua(x):
+    return lam_tron(x * 2, "1") / 2
+
+print(lam_tron_nua(7.25))
+```
+```post
+for x in [7.2, 7.25, 7.74, 7.75, 9.9, 0.24, 5.0]:
+    print(x, lam_tron_nua(x))
+```
+hint: Mẹo: nhân đôi điểm, làm tròn đến hàng đơn vị, rồi chia đôi.
+hint: `return lam_tron(x * 2, "1") / 2`
+? Làm tròn đến 0,5 chính là làm tròn "số nửa điểm" đến số nguyên. Đổi đơn vị trước khi làm tròn là mẹo dùng được cho mọi bước làm tròn: 0,25 hay 0,2 cũng làm tương tự.
+
+#THEM c8l3
+
+@predict
+```py
+class QuyLop:
+    def __init__(self, so_du):
+        self.so_du = so_du
+
+    def thu(self, tien):
+        self.so_du += tien
+
+a = QuyLop(100)
+b = QuyLop(50)
+a.thu(30)
+print(a.so_du, b.so_du)
+```
+- 130 80
+- 100 50
+- 30 50
+? `a` và `b` là hai đối tượng riêng, mỗi đối tượng giữ `so_du` của mình. Gọi `a.thu(30)` chỉ thay đổi quỹ `a`.
+
+@predict
+```py
+class HocSinh:
+    def __init__(self, ten, lop):
+        self.ten = ten
+        self.lop = lop
+
+    def __str__(self):
+        return f"{self.ten} ({self.lop})"
+
+hs = HocSinh("An", "7A")
+print(hs)
+```
+- HocSinh("An", "7A")
+- An 7A
+- hs
+? Khi `print` một đối tượng, Python gọi phương thức `__str__` của nó và in chuỗi được trả về.
+
+@mcq
+Phương thức nào tự động chạy khi ta tạo đối tượng mới bằng `HocSinh("An", "7A")`?
++ `__init__`
+- `__str__`
+- `self`
+- `class`
+? `__init__` là hàm khởi tạo: nó nhận các giá trị trong ngoặc và cất vào đối tượng mới. `__str__` chỉ chạy khi cần đổi đối tượng thành chuỗi, ví dụ lúc `print`.
+
+@fill
+Hoàn thành lớp hình vuông rồi tạo một hình vuông cạnh 6.
+```py
+class HinhVuong:
+    def __init__(self, canh):
+        «self».canh = canh
+
+    def dien_tich(self):
+        «return» self.canh ** 2
+
+h = «HinhVuong»(6)
+print(h.dien_tich())
+```
+bank: this | print | class
+? Dữ liệu của đối tượng được cất qua `self`. Tạo đối tượng bằng cách gọi tên lớp như gọi một hàm.
+
+@code
+Viết lớp `QuyLop` quản lý quỹ lớp:
+- `QuyLop(so_du)` tạo quỹ với số dư ban đầu, cất vào thuộc tính `so_du`.
+- `thu(tien)` cộng `tien` vào quỹ.
+- `chi(tien)`: nếu quỹ còn đủ thì trừ `tien` và trả về `True`. Nếu không đủ thì giữ nguyên quỹ và trả về `False`.
+- `print` một quỹ thì hiện dạng `Quỹ lớp: 500`.
+```starter
+class QuyLop:
+    def __init__(self, so_du):
+        self.so_du = so_du
+
+    def thu(self, tien):
+        pass
+
+    def chi(self, tien):
+        pass
+
+    def __str__(self):
+        pass
+
+quy = QuyLop(500)
+quy.thu(200)
+print(quy.chi(300), quy)
+```
+```solution
+class QuyLop:
+    def __init__(self, so_du):
+        self.so_du = so_du
+
+    def thu(self, tien):
+        self.so_du += tien
+
+    def chi(self, tien):
+        if tien <= self.so_du:
+            self.so_du -= tien
+            return True
+        return False
+
+    def __str__(self):
+        return f"Quỹ lớp: {self.so_du}"
+
+quy = QuyLop(500)
+quy.thu(200)
+print(quy.chi(300), quy)
+```
+```post
+q = QuyLop(500)
+print(q)
+q.thu(200)
+print(q.so_du)
+print(q.chi(300), q)
+print(q.chi(1000), q)
+print(q.chi(400), q)
+```
+hint: `thu`: `self.so_du += tien`.
+hint: `chi`: kiểm tra `if tien <= self.so_du:` rồi mới trừ và `return True`. Ngược lại `return False`.
+hint: `__str__` trả về `f"Quỹ lớp: {self.so_du}"`.
+? Đối tượng tự giữ dữ liệu và tự bảo vệ quy tắc của nó: không ai chi quá số tiền đang có được.
+
+@code
+Lớp `HocSinh` đã có hàm khởi tạo và phương thức `trung_binh`. Hãy viết thêm:
+- `them_diem(d)`: thêm điểm `d` vào danh sách điểm của học sinh.
+- `xep_loai()`: trả về `Tốt` nếu trung bình từ 8, `Khá` nếu từ 6.5, `Đạt` nếu từ 5, còn lại `Chưa đạt`.
+- `__str__`: trả về chuỗi dạng `An: 8.0 (Tốt)`, trong đó trung bình có 1 chữ số thập phân.
+```starter
+class HocSinh:
+    def __init__(self, ten, diem):
+        self.ten = ten
+        self.diem = diem
+
+    def trung_binh(self):
+        return sum(self.diem) / len(self.diem)
+
+    def them_diem(self, d):
+        pass
+
+    def xep_loai(self):
+        pass
+
+    def __str__(self):
+        pass
+
+an = HocSinh("An", [8, 7])
+an.them_diem(9)
+print(an)
+```
+```solution
+class HocSinh:
+    def __init__(self, ten, diem):
+        self.ten = ten
+        self.diem = diem
+
+    def trung_binh(self):
+        return sum(self.diem) / len(self.diem)
+
+    def them_diem(self, d):
+        self.diem.append(d)
+
+    def xep_loai(self):
+        tb = self.trung_binh()
+        if tb >= 8:
+            return "Tốt"
+        elif tb >= 6.5:
+            return "Khá"
+        elif tb >= 5:
+            return "Đạt"
+        return "Chưa đạt"
+
+    def __str__(self):
+        return f"{self.ten}: {self.trung_binh():.1f} ({self.xep_loai()})"
+
+an = HocSinh("An", [8, 7])
+an.them_diem(9)
+print(an)
+```
+```post
+a = HocSinh("An", [8, 7])
+a.them_diem(9)
+print(len(a.diem), a.xep_loai())
+print(a)
+b = HocSinh("Bình", [6, 7])
+print(b)
+b.them_diem(2)
+print(b)
+print(HocSinh("Chi", [4, 3]))
+```
+hint: `them_diem`: `self.diem.append(d)`.
+hint: Trong `xep_loai`, gọi phương thức khác của chính đối tượng: `tb = self.trung_binh()`.
+hint: `__str__`: `f"{self.ten}: {self.trung_binh():.1f} ({self.xep_loai()})"`.
+? Phương thức này gọi phương thức kia qua `self`, giống như hàm gọi hàm ở chương 5.
+
+@code
+Lớp `Diem` biểu diễn một điểm trên mặt phẳng tọa độ. Hãy viết thêm phương thức `trung_diem(khac)` **trả về một đối tượng `Diem` mới** là trung điểm của đoạn thẳng nối điểm này với điểm `khac`.
+```starter
+class Diem:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}; {self.y})"
+
+    def trung_diem(self, khac):
+        pass
+
+A = Diem(0, 0)
+B = Diem(4, 6)
+print(A.trung_diem(B))
+```
+```solution
+class Diem:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}; {self.y})"
+
+    def trung_diem(self, khac):
+        return Diem((self.x + khac.x) / 2, (self.y + khac.y) / 2)
+
+A = Diem(0, 0)
+B = Diem(4, 6)
+print(A.trung_diem(B))
+```
+```post
+print(Diem(0, 0).trung_diem(Diem(4, 6)))
+M = Diem(1, 2).trung_diem(Diem(2, 5))
+print(M.x, M.y)
+print(Diem(-3, 1).trung_diem(Diem(3, -1)).trung_diem(Diem(2, 2)))
+```
+hint: Hoành độ trung điểm: `(self.x + khac.x) / 2`. Tung độ làm tương tự.
+hint: Trả về một đối tượng mới: `return Diem(..., ...)`.
+? Phương thức trả về một đối tượng cùng lớp thì gọi nối tiếp được: trung điểm của trung điểm.
+
+#THEM c8l4
+
+@mcq
+Trên máy Mac, lệnh nào chạy chương trình trong tệp `bai1.py`?
++ `python3 bai1.py`
+- `run bai1.py`
+- `open bai1.py`
+- `bai1.py python`
+? Trên macOS và Linux, lệnh gọi Python là `python3`. Trên Windows thì gõ `py bai1.py`.
+
+@mcq
+Gõ `py --version` trong Terminal của Windows và thấy hiện ra một số phiên bản. Điều đó có nghĩa gì?
++ Python đã được cài và sẵn sàng dùng
+- Python cần được cập nhật ngay
+- Máy đang chạy một chương trình Python
+- Thư viện `openpyxl` đã được cài
+? Lệnh này chỉ hỏi phiên bản Python đang có. Hiện ra số phiên bản tức là máy đã tìm thấy Python.
+
+@mcq
+Phần mềm nào được làm riêng cho người mới học, cho xem từng bước chạy và giá trị của các biến?
++ Thonny
+- VS Code
+- Excel
+- pip
+? Thonny đơn giản và có sẵn Python đi kèm. VS Code mạnh hơn nhưng hợp với người đã quen. `pip` là công cụ cài thư viện, không phải nơi viết mã.
+
+@mcq
+Muốn vẽ đồ thị hàm số `y = 2x + 1` bằng Python thì dùng thư viện nào?
++ `matplotlib`
+- `openpyxl`
+- `python-docx`
+- `statistics`
+? `matplotlib` là thư viện vẽ biểu đồ và đồ thị. `openpyxl` làm việc với Excel, `python-docx` làm việc với Word.
+
+@mcq
+Trong đoạn mã đọc bảng điểm Excel có `ws.iter_rows(min_row=2, values_only=True)`. Phần `min_row=2` để làm gì?
++ Bỏ qua hàng tiêu đề, bắt đầu đọc từ hàng thứ hai
+- Chỉ đọc đúng hai hàng
+- Bắt đầu đọc từ cột thứ hai
+- Đọc trang tính thứ hai
+? Hàng 1 của bảng thường là tiêu đề cột như "Họ tên", "Điểm". Dữ liệu thật bắt đầu từ hàng 2.
+
+@mcq
+Khi tạo tệp Word bằng `python-docx`, vì sao nên đặt `page_width` là 210 mm và `page_height` là 297 mm?
++ Vì mặc định của thư viện là khổ Letter của Mỹ, cần đổi sang A4 để in không bị lệch
+- Vì thiếu hai dòng đó thì tệp không mở được
+- Vì như vậy tệp nhẹ hơn
+- Vì Word chỉ đọc được tệp khổ A4
+? Giấy in ở Việt Nam là khổ A4 (210 × 297 mm). Tệp để khổ Letter khi in ra A4 dễ bị thu nhỏ hoặc lệch lề.
+
+@predict
+Đoạn mã đọc Excel lấy mỗi hàng thành một bộ rồi tách ra các biến. Ở đây ta giả lập một hàng như vậy.
+```py
+hang = ("Bình", 6, 5, 6.5, "ghi chú")
+ten, tx, gk, ck = hang[:4]
+print(ten, round((tx + gk * 2 + ck * 3) / 6, 1))
+```
+- Bình 5.8
+- Bình 17.5
+- Báo lỗi
+? `hang[:4]` lấy 4 giá trị đầu, vừa đủ cho 4 biến. Điểm trung bình là (6 + 10 + 19.5) : 6 ≈ 5.92, làm tròn 1 chữ số thành 5.9.
+
+#THEM c8l5
+
+@predict
+```py
+hs = {"ten": "An", "tx": 8.0, "gk": 7.0, "ck": 9.0}
+tb = round((hs["tx"] + hs["gk"] * 2 + hs["ck"] * 3) / 6, 1)
+print(hs["ten"], tb)
+```
+- An 8.0
+- An 8.17
+- An 49.0
+? Tổng có hệ số là 8 + 14 + 27 = 49. Chia cho tổng hệ số 6 được khoảng 8.17, làm tròn 1 chữ số thành 8.2.
+
+@code
+Mở rộng dự án. Danh sách `lop` đã được tổng kết: mỗi học sinh có `ten`, `tb` và `loai`. Viết hàm `dem_xep_loai(lop)` **trả về một từ điển** cho biết mỗi loại có bao nhiêu học sinh. Chỉ đưa vào từ điển những loại có ít nhất một học sinh.
+```starter
+lop = [
+    {"ten": "An", "tb": 8.2, "loai": "Tốt"},
+    {"ten": "Bình", "tb": 5.9, "loai": "Đạt"},
+    {"ten": "Chi", "tb": 9.6, "loai": "Tốt"},
+    {"ten": "Dũng", "tb": 4.4, "loai": "Chưa đạt"},
+]
+
+def dem_xep_loai(lop):
+    dem = {}
+
+    return dem
+
+print(dem_xep_loai(lop))
+```
+```solution
+lop = [
+    {"ten": "An", "tb": 8.2, "loai": "Tốt"},
+    {"ten": "Bình", "tb": 5.9, "loai": "Đạt"},
+    {"ten": "Chi", "tb": 9.6, "loai": "Tốt"},
+    {"ten": "Dũng", "tb": 4.4, "loai": "Chưa đạt"},
+]
+
+def dem_xep_loai(lop):
+    dem = {}
+    for hs in lop:
+        dem[hs["loai"]] = dem.get(hs["loai"], 0) + 1
+    return dem
+
+print(dem_xep_loai(lop))
+```
+```post
+ds = [{"ten": "A", "tb": 8.2, "loai": "Tốt"}, {"ten": "B", "tb": 5.9, "loai": "Đạt"}, {"ten": "C", "tb": 9.6, "loai": "Tốt"}, {"ten": "D", "tb": 8, "loai": "Tốt"}]
+print(sorted(dem_xep_loai(ds).items()))
+print(dem_xep_loai([]))
+print(sorted(dem_xep_loai([{"ten": "E", "tb": 3, "loai": "Chưa đạt"}]).items()))
+```
+hint: Đây là bài toán bảng tần số ở chương 6, với khóa là `hs["loai"]`.
+hint: `dem[hs["loai"]] = dem.get(hs["loai"], 0) + 1`
+? Một mẫu đã học, áp vào dữ liệu mới. Lập trình phần lớn là nhận ra mẫu quen trong bài toán lạ.
+
+@code
+Mở rộng dự án. Viết hàm `can_phu_dao(lop)` **trả về danh sách tên** những học sinh có `tb` dưới 5, xếp theo `tb` **tăng dần** (bạn yếu nhất đứng đầu).
+```starter
+lop = [
+    {"ten": "An", "tb": 8.2},
+    {"ten": "Bình", "tb": 4.9},
+    {"ten": "Chi", "tb": 9.6},
+    {"ten": "Dũng", "tb": 4.4},
+]
+
+def can_phu_dao(lop):
+    pass
+
+print(can_phu_dao(lop))
+```
+```solution
+lop = [
+    {"ten": "An", "tb": 8.2},
+    {"ten": "Bình", "tb": 4.9},
+    {"ten": "Chi", "tb": 9.6},
+    {"ten": "Dũng", "tb": 4.4},
+]
+
+def lay_tb(hs):
+    return hs["tb"]
+
+def can_phu_dao(lop):
+    yeu = [hs for hs in lop if hs["tb"] < 5]
+    return [hs["ten"] for hs in sorted(yeu, key=lay_tb)]
+
+print(can_phu_dao(lop))
+```
+```post
+ds = [{"ten": "A", "tb": 8.2}, {"ten": "B", "tb": 4.9}, {"ten": "C", "tb": 3.0}, {"ten": "D", "tb": 5.0}, {"ten": "E", "tb": 4.4}]
+print(can_phu_dao(ds))
+print(can_phu_dao([{"ten": "A", "tb": 9}]))
+print(can_phu_dao([]))
+```
+hint: Bước 1: lọc các học sinh có `hs["tb"] < 5`.
+hint: Bước 2: sắp danh sách vừa lọc bằng `sorted(..., key=...)` với hàm trả về `hs["tb"]`.
+hint: Bước 3: lấy tên của từng bạn bằng list comprehension.
+? Lọc, sắp xếp, rồi lấy một cột: ba thao tác cơ bản với mọi bảng dữ liệu, kể cả khi sau này bạn dùng Excel hay pandas.
+
+@code
+Mở rộng dự án. Viết hàm `ghi_ket_qua(lop, ten_tep)` ghi kết quả ra tệp CSV: mỗi học sinh một dòng gồm tên, điểm trung bình và xếp loại, cách nhau bởi dấu phẩy, ví dụ `An,8.2,Tốt`.
+```starter
+lop = [
+    {"ten": "An", "tb": 8.2, "loai": "Tốt"},
+    {"ten": "Bình", "tb": 5.9, "loai": "Đạt"},
+]
+
+def ghi_ket_qua(lop, ten_tep):
+    with open(ten_tep, "w", encoding="utf-8") as f:
+        pass
+
+ghi_ket_qua(lop, "ket_qua.csv")
+with open("ket_qua.csv", encoding="utf-8") as f:
+    print(f.read())
+```
+```solution
+lop = [
+    {"ten": "An", "tb": 8.2, "loai": "Tốt"},
+    {"ten": "Bình", "tb": 5.9, "loai": "Đạt"},
+]
+
+def ghi_ket_qua(lop, ten_tep):
+    with open(ten_tep, "w", encoding="utf-8") as f:
+        for hs in lop:
+            f.write(f"{hs['ten']},{hs['tb']},{hs['loai']}\n")
+
+ghi_ket_qua(lop, "ket_qua.csv")
+with open("ket_qua.csv", encoding="utf-8") as f:
+    print(f.read())
+```
+```post
+ds = [{"ten": "Chi", "tb": 9.6, "loai": "Tốt"}, {"ten": "Dũng", "tb": 4.4, "loai": "Chưa đạt"}, {"ten": "Hoa", "tb": 6.8, "loai": "Khá"}]
+ghi_ket_qua(ds, "thu.csv")
+with open("thu.csv", encoding="utf-8") as f:
+    cac_dong = f.read().strip().split("\n")
+print(len(cac_dong))
+for dong in cac_dong:
+    print("[" + dong + "]")
+```
+hint: Duyệt từng học sinh trong khối `with`, mỗi bạn ghi một dòng bằng `f.write(...)`.
+hint: Một dòng: `f"{hs['ten']},{hs['tb']},{hs['loai']}\n"`. Đừng quên `\n` ở cuối.
+? Tệp CSV vừa ghi mở được ngay bằng Excel hay Google Trang tính. Vòng đời dữ liệu đã khép kín: đọc tệp, xử lý, rồi ghi tệp.
+
+@code
+Mở rộng dự án. Viết hàm `thong_ke_lop(lop)` **trả về ba giá trị** theo thứ tự: tên bạn có `tb` cao nhất, tên bạn có `tb` thấp nhất, và điểm trung bình của cả lớp làm tròn 2 chữ số thập phân. Dữ liệu bảo đảm không có hai bạn bằng điểm nhau.
+```starter
+lop = [
+    {"ten": "An", "tb": 8.2},
+    {"ten": "Bình", "tb": 5.9},
+    {"ten": "Chi", "tb": 9.6},
+    {"ten": "Dũng", "tb": 4.4},
+]
+
+def thong_ke_lop(lop):
+    pass
+
+print(thong_ke_lop(lop))
+```
+```solution
+lop = [
+    {"ten": "An", "tb": 8.2},
+    {"ten": "Bình", "tb": 5.9},
+    {"ten": "Chi", "tb": 9.6},
+    {"ten": "Dũng", "tb": 4.4},
+]
+
+def lay_tb(hs):
+    return hs["tb"]
+
+def thong_ke_lop(lop):
+    xep = sorted(lop, key=lay_tb)
+    cac_tb = [hs["tb"] for hs in lop]
+    return xep[-1]["ten"], xep[0]["ten"], round(sum(cac_tb) / len(cac_tb), 2)
+
+print(thong_ke_lop(lop))
+```
+```post
+cao, thap, tb = thong_ke_lop([{"ten": "A", "tb": 8.2}, {"ten": "B", "tb": 5.9}, {"ten": "C", "tb": 9.6}, {"ten": "D", "tb": 4.5}])
+print(cao, thap, tb)
+cao, thap, tb = thong_ke_lop([{"ten": "X", "tb": 7.0}])
+print(cao, thap, tb)
+cao, thap, tb = thong_ke_lop([{"ten": "M", "tb": 6.5}, {"ten": "N", "tb": 7.0}, {"ten": "P", "tb": 9.0}])
+print(cao, thap, tb)
+```
+hint: Sắp `lop` theo `tb` tăng dần: phần tử đầu là bạn thấp nhất, phần tử cuối là bạn cao nhất.
+hint: Trung bình lớp: lấy danh sách các `tb`, rồi `round(sum(...) / len(...), 2)`.
+hint: `return` ba giá trị cách nhau bởi dấu phẩy.
+? Bạn vừa dùng trong một hàm: danh sách các từ điển, sắp xếp theo khóa, list comprehension và trả về nhiều giá trị. Đó là gần hết những gì khóa học này dạy.

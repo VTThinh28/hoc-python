@@ -48,6 +48,12 @@ Khối mã:
 
 Khi chấm, app không in lời mời của `input()`, nên người học đặt lời mời tùy ý.
 
+## Bài tập luyện thêm (`xN.txt`)
+
+Mỗi chương có thêm một tệp `content/xN.txt` chứa bài tập luyện thêm. Tệp này không có `#CHUONG` hay `#BAI`. Mỗi phần mở bằng dòng `#THEM mã_bài` (ví dụ `#THEM c3l2`), theo sau là các bước viết như trong bài học, thường không có `@card`. Trong app, phần này hiện thành dòng "Luyện thêm" dưới bài học, mở ra sau khi người học làm xong bài.
+
+Bài tập luyện thêm chỉ dùng kiến thức đã dạy tới bài đó. Kết quả phải cố định: tránh in số ngẫu nhiên, tránh phép làm tròn rơi đúng điểm giữa.
+
 ## Tệp khác
 
 - `sotay.txt`, `meohoc.txt`: các mục `## Tiêu đề`, nội dung viết như bước `@card`.

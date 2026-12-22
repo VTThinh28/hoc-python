@@ -1,0 +1,571 @@
+// Bài tập luyện thêm cho chương 2.
+
+#THEM c2l1
+
+@predict
+```py
+print(4 * 3 == 12, 7 != 7)
+```
+- True True
+- False False
+- 12 0
+? `4 * 3` đúng bằng 12 nên vế đầu là `True`. Còn 7 không khác 7 nên `7 != 7` là `False`.
+
+@predict
+```py
+x = 9
+print(x % 2 == 1)
+print(x >= 10)
+```
+- True\nTrue
+- 1\nFalse
+- False\nFalse
+? 9 chia 2 dư 1 nên dòng đầu là `True`. 9 không lớn hơn hoặc bằng 10 nên dòng sau là `False`.
+
+@mcq
+Sau lệnh `a = 5`, dòng nào in ra `False`?
++ `print(a != 5)`
+- `print(a == 5)`
+- `print(a <= 5)`
+- `print(a > 4)`
+? `a` đang bằng 5 nên "a khác 5" là sai. Ba phép so sánh còn lại đều đúng.
+
+@fill
+Học sinh đủ 16 tuổi thì được xét kết nạp Đoàn. Điền để chương trình in ra `True`.
+```py
+tuoi = 16
+du_tuoi = tuoi «>=» 16
+print(«du_tuoi»)
+```
+bank: > | = | "du_tuoi"
+? "Đủ 16 tuổi" là từ 16 trở lên, nên dùng `>=`. Khi in thì ghi tên biến, không đặt trong ngoặc kép.
+
+@fix
+Chương trình nhập hai số nguyên rồi cho biết tổng của chúng có bằng 10 hay không (in `True` hoặc `False`). Nó đang báo lỗi cú pháp. Hãy sửa lại.
+```starter
+a = int(input("a = "))
+b = int(input("b = "))
+print(a + b = 10)
+```
+```solution
+a = int(input("a = "))
+b = int(input("b = "))
+print(a + b == 10)
+```
+test: 3|7
+test: 4|5
+hint: Một dấu `=` là phép gán. So sánh bằng phải dùng hai dấu.
+? Nhầm `=` với `==` là lỗi rất hay gặp. Thông báo lỗi của Python cũng gợi ý luôn: "perhaps you meant ==".
+
+@code
+Nhập một số nguyên. In ra `True` nếu số đó chia hết cho 3, ngược lại in `False`. Bài này chưa cần dùng `if`.
+```starter
+n = int(input("n = "))
+
+```
+```solution
+n = int(input("n = "))
+print(n % 3 == 0)
+```
+test: 9
+test: 10
+test: 0
+ban: \bif\b :: Bài này chỉ cần in thẳng kết quả của phép so sánh, chưa cần if.
+hint: Chia hết cho 3 nghĩa là chia cho 3 dư 0.
+hint: In thẳng kết quả so sánh: `print(n % 3 == 0)`.
+? Phép so sánh tự nó đã cho `True` hoặc `False`, nên in thẳng ra được.
+
+#THEM c2l2
+
+@predict
+```py
+x = 7
+if x > 10:
+    print("Lớn")
+print("Xong")
+```
+- Lớn\nXong
+- Lớn
+? Điều kiện `7 > 10` sai nên dòng thụt vào bị bỏ qua. Lệnh `print("Xong")` không thụt vào, không thuộc khối `if`, nên luôn được chạy.
+
+@predict
+```py
+n = int(input())
+if n % 2 == 0:
+    print(n // 2)
+else:
+    print(n * 3 + 1)
+```
+in: 7
+- 3
+- 3.5
+- 21
+? 7 là số lẻ nên chương trình chạy khối `else`: 7 × 3 + 1 = 22.
+
+@fill
+Trẻ dưới 6 tuổi được miễn vé. Hãy điền cho đủ.
+```py
+tuoi = int(input("Tuổi: "))
+«if» tuoi < 6«:»
+    print("Miễn phí")
+«else»:
+    print("Mua vé")
+```
+in: 4
+bank: elif | ; | then
+? Dòng `if` và dòng `else` đều kết thúc bằng dấu hai chấm. Python không dùng chữ `then`.
+
+@parsons
+Xếp thành chương trình nhập nhiệt độ, đưa ra lời nhắc phù hợp, rồi luôn chúc một câu ở cuối.
+```py
+nhiet_do = float(input("Nhiệt độ: "))
+if nhiet_do < 20:
+    print("Trời lạnh, nhớ mặc áo ấm")
+else:
+    print("Trời ấm")
+print("Chúc một ngày tốt lành")
+```
+in: 18
+extra: if nhiet_do < 20
+? Lời chúc không thụt vào nên nằm ngoài cả `if` lẫn `else`, vì vậy lúc nào cũng được in. Dòng `if` thiếu dấu hai chấm là dòng sai.
+
+@fix
+Chương trình phải in `Số dương` khi `n` lớn hơn 0, còn lại thì in `Không phải số dương`. Hiện giờ nhập 5 thì nó in cả hai dòng. Hãy sửa lại.
+```starter
+n = int(input("n = "))
+if n > 0:
+    print("Số dương")
+print("Không phải số dương")
+```
+```solution
+n = int(input("n = "))
+if n > 0:
+    print("Số dương")
+else:
+    print("Không phải số dương")
+```
+test: 5
+test: -3
+test: 0
+hint: Dòng in thứ hai đang nằm ngoài `if` nên lúc nào cũng chạy.
+hint: Thêm `else:` rồi thụt dòng in thứ hai vào trong.
+? Lỗi này không làm chương trình dừng, nhưng kết quả sai. Đó là lỗi lô-gic, phải chạy thử nhiều trường hợp mới thấy.
+
+@code
+Cửa hàng giảm 50 nghìn đồng cho hóa đơn từ 500 nghìn đồng trở lên. Nhập số tiền mua hàng (số nguyên, đơn vị nghìn đồng) rồi in ra số tiền phải trả theo mẫu `Phải trả: 550`.
+```starter
+tien = int(input("Số tiền: "))
+
+```
+```solution
+tien = int(input("Số tiền: "))
+if tien >= 500:
+    tien = tien - 50
+print("Phải trả:", tien)
+```
+test: 600
+test: 500
+test: 499
+hint: Chỉ cần một lệnh `if` không có `else`: nếu đủ điều kiện thì bớt `tien` đi 50.
+hint: Lệnh `print` đặt ở ngoài `if` để trường hợp nào cũng in.
+? Không phải `if` nào cũng cần `else`. Ở đây ta chỉ sửa giá trị khi đủ điều kiện, còn việc in thì làm chung.
+
+@code
+Nhập một số nguyên. In ra giá trị tuyệt đối của số đó. Hãy tự xét bằng `if`, không dùng hàm có sẵn.
+```starter
+n = int(input("n = "))
+
+```
+```solution
+n = int(input("n = "))
+if n < 0:
+    print(-n)
+else:
+    print(n)
+```
+test: -7
+test: 4
+test: 0
+ban: abs\( :: Bài này luyện if và else, bạn hãy tự xét dấu của n nhé.
+hint: Số âm thì giá trị tuyệt đối là số đối của nó: `-n`.
+hint: Số không âm thì giá trị tuyệt đối là chính nó.
+? Đây đúng là định nghĩa giá trị tuyệt đối trong Toán 7: `|n| = n` nếu `n ≥ 0`, và `|n| = -n` nếu `n < 0`.
+
+#THEM c2l3
+
+@predict
+Chú ý thứ tự các điều kiện.
+```py
+diem = 8.5
+if diem >= 5:
+    print("Đạt")
+elif diem >= 8:
+    print("Tốt")
+else:
+    print("Chưa đạt")
+```
+- Tốt
+- Đạt\nTốt
+- Chưa đạt
+? Python xét từ trên xuống và dừng ở điều kiện đúng đầu tiên. `8.5 >= 5` đã đúng nên in `Đạt`, nhánh `elif` không được xét nữa. Muốn xếp loại đúng thì phải đặt điều kiện `>= 8` lên trước.
+
+@predict
+```py
+n = 15
+if n % 3 == 0:
+    print("Chia hết cho 3")
+if n % 5 == 0:
+    print("Chia hết cho 5")
+```
+- Chia hết cho 3
+- Chia hết cho 5
+? Đây là hai lệnh `if` riêng rẽ nên Python xét cả hai. 15 chia hết cho cả 3 và 5 nên cả hai dòng đều được in.
+
+@mcq
+Trong một chuỗi `if`, `elif`, `elif`, `else`, mỗi lần chạy có bao nhiêu khối lệnh được thực hiện?
++ Đúng một khối
+- Tất cả các khối có điều kiện đúng
+- Có thể không khối nào
+- Luôn là khối cuối cùng
+? Python chạy khối của điều kiện đúng đầu tiên rồi bỏ qua phần còn lại. Nếu không điều kiện nào đúng thì chạy khối `else`. Vậy luôn có đúng một khối được chạy.
+
+@parsons
+Xếp thành chương trình nhập hai số nguyên rồi so sánh chúng.
+```py
+a = int(input("a = "))
+b = int(input("b = "))
+if a > b:
+    print("a lớn hơn b")
+elif a < b:
+    print("a nhỏ hơn b")
+else:
+    print("Hai số bằng nhau")
+```
+in: 4|4
+extra: else a == b:
+? `else` không kèm điều kiện: nó nhận mọi trường hợp còn lại. Ở đây khi đã không lớn hơn, không nhỏ hơn thì chắc chắn là bằng nhau.
+
+@fix
+Giá vé xem phim: dưới 6 tuổi `Miễn phí`, từ 6 đến dưới 16 tuổi `Vé trẻ em`, từ 16 tuổi trở lên `Vé người lớn`. Chương trình dưới đây làm em bé 4 tuổi vẫn phải mua vé trẻ em. Hãy sửa lại.
+```starter
+tuoi = int(input("Tuổi: "))
+if tuoi < 16:
+    print("Vé trẻ em")
+elif tuoi < 6:
+    print("Miễn phí")
+else:
+    print("Vé người lớn")
+```
+```solution
+tuoi = int(input("Tuổi: "))
+if tuoi < 6:
+    print("Miễn phí")
+elif tuoi < 16:
+    print("Vé trẻ em")
+else:
+    print("Vé người lớn")
+```
+test: 4
+test: 10
+test: 16
+test: 6
+hint: 4 tuổi cũng nhỏ hơn 16, nên điều kiện đầu tiên đã "bắt" mất trường hợp này.
+hint: Đưa điều kiện hẹp `tuoi < 6` lên trước điều kiện rộng `tuoi < 16`.
+? Quy tắc cần nhớ: trong chuỗi `elif`, điều kiện hẹp đặt trước điều kiện rộng.
+
+@code
+Nhập số đo một góc (số nguyên từ 1 đến 180 độ). In ra `Góc nhọn`, `Góc vuông`, `Góc tù` hoặc `Góc bẹt`.
+```starter
+goc = int(input("Số đo góc: "))
+
+```
+```solution
+goc = int(input("Số đo góc: "))
+if goc < 90:
+    print("Góc nhọn")
+elif goc == 90:
+    print("Góc vuông")
+elif goc < 180:
+    print("Góc tù")
+else:
+    print("Góc bẹt")
+```
+test: 45
+test: 90
+test: 120
+test: 180
+test: 89
+hint: Có bốn trường hợp, nên dùng `if`, hai `elif` và một `else`.
+hint: Xét lần lượt: nhỏ hơn 90, bằng 90, nhỏ hơn 180, còn lại.
+? Nhờ xét từ trên xuống, tới nhánh `goc < 180` ta đã biết chắc góc lớn hơn 90, không cần viết lại điều kiện đó.
+
+@code
+Nhập một số nguyên. In ra `Số dương`, `Số âm` hoặc `Số không`.
+```starter
+n = int(input("n = "))
+
+```
+```solution
+n = int(input("n = "))
+if n > 0:
+    print("Số dương")
+elif n < 0:
+    print("Số âm")
+else:
+    print("Số không")
+```
+test: 5
+test: -2
+test: 0
+hint: Ba trường hợp: `n > 0`, `n < 0`, và còn lại.
+? Ba nhánh loại trừ nhau, nên dùng `if`, `elif`, `else` là gọn nhất.
+
+#THEM c2l4
+
+@predict
+```py
+x = 12
+print(x > 10 and x % 2 == 1)
+print(x < 0 or x > 10)
+print(not x == 12)
+```
+- True\nTrue\nFalse
+- False\nTrue\nTrue
+- False\nFalse\nFalse
+? Dòng 1: 12 lớn hơn 10 nhưng không lẻ, `and` cần cả hai nên `False`. Dòng 2: `or` chỉ cần một vế đúng nên `True`. Dòng 3: `x == 12` đúng, `not` đảo lại thành `False`.
+
+@predict
+```py
+diem = 10
+print(0 <= diem <= 10)
+print(0 < diem < 10)
+```
+- True\nTrue
+- False\nFalse
+- Báo lỗi
+? Python cho viết bất đẳng thức kép như trong Toán. Dòng đầu có dấu bằng nên 10 vẫn thỏa. Dòng sau đòi nhỏ hơn hẳn 10 nên sai.
+
+@mcq
+Điều kiện nào đúng khi và chỉ khi `n` là số có hai chữ số (từ 10 đến 99)?
++ `n >= 10 and n <= 99`
+- `n >= 10 or n <= 99`
+- `n > 10 and n < 99`
+- `not n >= 10`
+? Phải thỏa cả hai đầu mút nên dùng `and`. Nếu dùng `or` thì số nào cũng thỏa, vì số nào cũng hoặc từ 10 trở lên, hoặc không quá 99.
+
+@fill
+Điền các phép ghép điều kiện cho phù hợp với lời in ra.
+```py
+n = int(input("n = "))
+if n % 3 == 0 «or» n % 5 == 0:
+    print("Chia hết cho 3 hoặc cho 5")
+if «not» n > 0:
+    print("Không phải số dương")
+```
+in: -10
+bank: and | elif | else
+? "Hoặc" tương ứng với `or`. Còn `not n > 0` đúng khi `n > 0` sai, tức là `n` không dương.
+
+@fix
+Chương trình cần in `Đúng` khi `n` là số chẵn có hai chữ số, còn lại in `Sai`. Hiện giờ nhập 15 nó vẫn in `Đúng`. Hãy sửa lại.
+```starter
+n = int(input("n = "))
+if n % 2 == 0 or 10 <= n <= 99:
+    print("Đúng")
+else:
+    print("Sai")
+```
+```solution
+n = int(input("n = "))
+if n % 2 == 0 and 10 <= n <= 99:
+    print("Đúng")
+else:
+    print("Sai")
+```
+test: 15
+test: 24
+test: 8
+test: 100
+test: 10
+hint: Số cần tìm phải vừa chẵn, vừa có hai chữ số.
+hint: "Vừa ... vừa ..." là `and`, không phải `or`.
+? Với `or`, số 15 lọt vào vì nó có hai chữ số dù không chẵn. Đổi sang `and` thì cả hai điều kiện phải cùng đúng.
+
+@code
+Nhập một số nguyên. In `Hợp lệ` nếu số đó dùng làm điểm số được (từ 0 đến 10), ngược lại in `Không hợp lệ`.
+```starter
+diem = int(input("Điểm: "))
+
+```
+```solution
+diem = int(input("Điểm: "))
+if 0 <= diem <= 10:
+    print("Hợp lệ")
+else:
+    print("Không hợp lệ")
+```
+test: 0
+test: 10
+test: 11
+test: -1
+test: 5
+hint: Điều kiện: `diem >= 0 and diem <= 10`, hoặc viết gọn `0 <= diem <= 10`.
+? Kiểm tra dữ liệu nhập vào có nằm trong khoảng cho phép hay không là việc chương trình nào cũng cần làm.
+
+@code
+Nhập lần lượt điểm Toán, Văn, Anh (số thập phân). In `Học sinh giỏi` nếu cả ba môn đều từ 6.5 trở lên **và** có ít nhất một trong hai môn Toán, Văn từ 8 trở lên. Ngược lại in `Chưa đạt`.
+```starter
+toan = float(input("Toán: "))
+van = float(input("Văn: "))
+anh = float(input("Anh: "))
+
+```
+```solution
+toan = float(input("Toán: "))
+van = float(input("Văn: "))
+anh = float(input("Anh: "))
+if (toan >= 6.5 and van >= 6.5 and anh >= 6.5) and (toan >= 8 or van >= 8):
+    print("Học sinh giỏi")
+else:
+    print("Chưa đạt")
+```
+test: 8|7|7
+test: 7|8.5|6.5
+test: 7|7|9
+test: 9|9|6
+test: 6.5|8|6.5
+hint: Viết riêng hai điều kiện trong hai cặp ngoặc tròn rồi nối bằng `and`.
+hint: Điều kiện thứ hai: `(toan >= 8 or van >= 8)`.
+? Khi trộn `and` với `or`, hãy dùng ngoặc tròn để nhóm cho rõ, đừng trông vào thứ tự ưu tiên.
+
+#THEM c2l5
+
+@predict
+```py
+x = 8
+if x > 5:
+    if x % 2 == 0:
+        print("A")
+    else:
+        print("B")
+else:
+    print("C")
+```
+- B
+- C
+- A\nC
+? `8 > 5` đúng nên đi vào khối `if` bên ngoài. Trong đó, 8 là số chẵn nên in `A`. Khối `else` ngoài cùng không được chạy.
+
+@predict
+```py
+a = 3
+b = 3
+c = 5
+if a == b:
+    if b == c:
+        print("Ba số bằng nhau")
+    else:
+        print("Chỉ a bằng b")
+else:
+    print("a khác b")
+```
+- Ba số bằng nhau
+- a khác b
+- Chỉ a bằng b\na khác b
+? `a == b` đúng nên vào khối ngoài. Bên trong, `b == c` sai nên chạy `else` của khối trong.
+
+@mcq
+Trong chương trình dưới đây, dòng `print("Trong")` chạy khi nào?
+```py
+if a > 0:
+    if b > 0:
+        print("Trong")
+```
++ Khi cả `a` và `b` đều dương
+- Khi `a` dương, `b` thế nào cũng được
+- Khi ít nhất một trong hai số dương
+- Khi `b` dương, `a` thế nào cũng được
+? Phải qua được `if` ngoài rồi mới tới `if` trong, nên cả hai điều kiện phải đúng. Hai `if` lồng nhau như vậy tương đương `if a > 0 and b > 0:`.
+
+@parsons
+Xếp thành chương trình nhập một số nguyên: nếu là số dương thì cho biết chẵn hay lẻ, nếu không thì báo không phải số dương.
+```py
+n = int(input("n = "))
+if n > 0:
+    if n % 2 == 0:
+        print("Số dương chẵn")
+    else:
+        print("Số dương lẻ")
+else:
+    print("Không phải số dương")
+```
+in: 6
+? Mỗi `else` thẳng lề với `if` của nó. `else` thụt vào 4 dấu cách đi với `if` bên trong, `else` sát lề đi với `if` bên ngoài.
+
+@code
+Nhập tọa độ `x` rồi `y` của một điểm (hai số nguyên). Nếu điểm nằm trên trục tọa độ (tức `x` bằng 0 hoặc `y` bằng 0) thì in `Nằm trên trục tọa độ`. Nếu không, in ra góc phần tư chứa điểm đó: `Góc phần tư I`, `Góc phần tư II`, `Góc phần tư III` hoặc `Góc phần tư IV`.
+```starter
+x = int(input("x = "))
+y = int(input("y = "))
+
+```
+```solution
+x = int(input("x = "))
+y = int(input("y = "))
+if x == 0 or y == 0:
+    print("Nằm trên trục tọa độ")
+elif x > 0:
+    if y > 0:
+        print("Góc phần tư I")
+    else:
+        print("Góc phần tư IV")
+else:
+    if y > 0:
+        print("Góc phần tư II")
+    else:
+        print("Góc phần tư III")
+```
+test: 2|3
+test: -2|3
+test: -2|-3
+test: 2|-3
+test: 0|5
+test: 4|0
+hint: Xét trường hợp nằm trên trục trước. Sau đó chia theo dấu của `x`, trong mỗi nhánh lại chia theo dấu của `y`.
+hint: Góc I: x dương, y dương. Góc II: x âm, y dương. Góc III: x âm, y âm. Góc IV: x dương, y âm.
+? Đây là kiểu biện luận quen thuộc trong Toán: chia trường hợp lớn trước, rồi trong mỗi trường hợp lại chia nhỏ tiếp.
+
+@code
+Nhập hai số thập phân `a` rồi `b`. Xét bất phương trình `ax + b > 0` và in ra kết luận:
+- nếu `a` dương: `x > ` kèm giá trị `-b / a`
+- nếu `a` âm: `x < ` kèm giá trị `-b / a`
+- nếu `a` bằng 0 và `b` dương: `Nghiệm đúng với mọi x`
+- nếu `a` bằng 0 và `b` không dương: `Vô nghiệm`
+
+Ví dụ nhập `2` rồi `-6` thì in `x > 3.0`.
+```starter
+a = float(input("a = "))
+b = float(input("b = "))
+
+```
+```solution
+a = float(input("a = "))
+b = float(input("b = "))
+if a > 0:
+    print("x >", -b / a)
+elif a < 0:
+    print("x <", -b / a)
+else:
+    if b > 0:
+        print("Nghiệm đúng với mọi x")
+    else:
+        print("Vô nghiệm")
+```
+test: 2|-6
+test: -4|8
+test: 0|5
+test: 0|-1
+test: 0|0
+hint: Chia ba trường hợp theo `a`: dương, âm, bằng 0.
+hint: Khi `a` bằng 0, bất phương trình trở thành `b > 0`: đúng hay sai là tùy `b`, nên cần thêm một `if` bên trong.
+? Chia cho số âm thì bất đẳng thức đổi chiều: đó là lý do phải tách riêng trường hợp `a` âm.

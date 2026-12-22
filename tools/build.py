@@ -487,10 +487,13 @@ STEPS = {
 }
 
 
-def parse_lessons(path):
+def parse_lessons(path, extras_for=None):
+    """Tệp bài học (#CHUONG, #BAI). Khi có extras_for (id bài -> bài), tệp là bài tập luyện thêm:
+    dòng '#THEM id_bài' rồi các bước, được nối vào lesson["extra"] của bài đó."""
     chapters = []
     chapter = None
     lesson = None
+    target = None  # danh sách nhận các bước
     block = None  # [kind, title, lines, lineno]
     in_fence = False
 
@@ -507,13 +510,25 @@ def parse_lessons(path):
         else:
             st = STEPS[kind](lesson["id"], title, body)
             if st:
-                lesson["steps"].append(st)
+                target.append(st)
         block = None
 
     for lineno, ln in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
         if ln.startswith("```"):
             in_fence = not in_fence
-        if not in_fence and ln.startswith("#CHUONG "):
+        if extras_for is not None and not in_fence and ln.startswith("#THEM "):
+            close()
+            lid = ln[6:].strip()
+            lesson = extras_for.get(lid)
+            if lesson is None:
+                where[0] = f"{path.name}:{lineno}"
+                err(f"không có bài {lid} để gắn bài tập luyện thêm")
+            else:
+                target = lesson.setdefault("extra", [])
+        elif extras_for is not None and not in_fence and (ln.startswith("#CHUONG ") or ln.startswith("#BAI ")):
+            where[0] = f"{path.name}:{lineno}"
+            err("tệp luyện thêm chỉ dùng dòng #THEM")
+        elif not in_fence and ln.startswith("#CHUONG "):
             close()
             cid, title, desc = [x.strip() for x in ln[8:].split("|")]
             chapter = {"id": cid, "title": title, "desc": desc, "lessons": []}
@@ -523,6 +538,7 @@ def parse_lessons(path):
             close()
             lid, title, mins, desc = [x.strip() for x in ln[5:].split("|")]
             lesson = {"id": lid, "title": title, "mins": int(mins), "desc": desc, "steps": []}
+            target = lesson["steps"]
             chapter["lessons"].append(lesson)
         elif not in_fence and re.match(r"@[a-z]+( |$)", ln):
             close()
@@ -602,8 +618,12 @@ def main():
     chapters = []
     for p in sorted(SRC.glob("c[0-9]*.txt")):
         chapters += parse_lessons(p)
+    by_id = {le["id"]: le for ch in chapters for le in ch["lessons"]}
+    for p in sorted(SRC.glob("x[0-9]*.txt")):
+        parse_lessons(p, extras_for=by_id)
     seen = {}
     counts = {}
+    n_extra = 0
     for ch in chapters:
         for le in ch["lessons"]:
             where[0] = le["id"]
@@ -611,7 +631,8 @@ def main():
                 err("bài không có bước nào")
             if sum(1 for s in le["steps"] if s["k"] != "card") < 3:
                 warn("bài có dưới 3 bài tập")
-            for st in le["steps"]:
+            n_extra += sum(1 for s in le.get("extra", []) if s["k"] != "card")
+            for st in le["steps"] + le.get("extra", []):
                 counts[st["k"]] = counts.get(st["k"], 0) + 1
                 if "id" in st:
                     if st["id"] in seen:
@@ -626,8 +647,10 @@ def main():
     }
     n_lessons = sum(len(c["lessons"]) for c in chapters)
     for ch in chapters:
-        print(f"  {ch['id']}  {ch['title']}: " + ", ".join(f"{le['id']}({len(le['steps'])})" for le in ch["lessons"]))
+        print(f"  {ch['id']}  {ch['title']}: " + ", ".join(f"{le['id']}({len(le['steps'])}+{len(le.get('extra', []))})" for le in ch["lessons"]))
     print(f"{len(chapters)} chương, {n_lessons} bài, các bước: {counts}")
+    n_ex = sum(v for k, v in counts.items() if k != "card")
+    print(f"bài tập: {n_ex}, trong đó luyện thêm: {n_extra}")
     for w in warnings:
         print("LƯU Ý  ", w)
     for e in errors:

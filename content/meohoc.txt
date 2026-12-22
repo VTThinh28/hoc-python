@@ -68,8 +68,9 @@ Nút **Hỏi Claude** trong các bài tập đã soạn sẵn câu hỏi theo đ
 
 ## Một buổi học 15 phút với app này
 1. **Ôn tập** các câu đến hạn, khoảng 3 phút.
-2. **Học một bài mới**, khoảng 8 đến 10 phút. Đọc kĩ, đoán trước khi chạy, tự làm trước khi xem gợi ý.
-3. **Nghịch ở Sân chơi** vài phút: lấy một ví dụ vừa học, sửa nó theo ý mình.
+2. **Học một bài mới**, khoảng 8 đến 10 phút. Đọc kĩ, đoán trước khi chạy, tự làm trước khi xem gợi ý. Chưa hiểu thì bấm mũi tên trái để xem lại bước trước.
+3. **Luyện thêm** của bài hôm trước, vài bài tập mỗi buổi. Làm bài của hôm trước chứ không phải của bài vừa học, vì nhớ lại sau một quãng nghỉ thì nhớ lâu hơn.
+4. **Nghịch ở Sân chơi** vài phút: lấy một ví dụ vừa học, sửa nó theo ý mình.
 
 Mỗi tuần một lần, hãy tự viết một chương trình nhỏ không có trong bài. Sau khoảng 6 đến 8 tuần đều đặn, bạn sẽ đi hết 42 bài và viết được những chương trình thật cho công việc của mình.
 
