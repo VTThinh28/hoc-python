@@ -380,6 +380,7 @@ HP.steps.code = function (step, host, ctx) {
     minLines: 6, label: "Ô viết chương trình",
     onRun: run,
     onChange: function (v) {
+      if (ctx.changed) ctx.changed();
       if (ctx.review) return;
       st.drafts[step.id] = v;
       clearTimeout(saveTimer);
