@@ -1,7 +1,7 @@
 /* Học Python: các màn hình của app (Học, Ôn tập, Sân chơi, Sổ tay, Thêm) và màn hình làm bài. */
 "use strict";
 (function () {
-  var VERSION = "1.2 (22/12/2026)";
+  var VERSION = "1.3 (23/12/2026)";
   var C = null;
   var lessonById = {}, exById = {}, order = [];
   var player = null;
@@ -768,7 +768,7 @@
     $view.appendChild(el("section", "sheet prose",
       `<p><strong>Học Python</strong> là app tự học lập trình Python bằng tiếng Việt, đi từ con số 0. App có ${C.chapters.length} chương, ${order.length} bài học và ${ex} bài tập.</p>` +
       "<p>Mã Python chạy <strong>ngay trên máy của bạn</strong> bằng Pyodide, tức là bản Python 3.14 thật chạy trong trình duyệt. Mã bạn viết không gửi lên máy chủ nào; chỉ khi bạn bấm Hỏi Claude thì câu hỏi mới được chuyển cho Claude. Sau lần mở đầu tiên, app chạy được khi không có mạng.</p>" +
-      "<ul><li><strong>Học</strong>: lộ trình bài học ngắn, mỗi bài 6 đến 10 phút. Trong bài, bấm mũi tên trái để xem lại bước trước, hoặc bấm ô số bước ở góc trên để mở danh sách các bước. Bài đã học xong mở lại được để xem lý thuyết.</li><li><strong>Luyện thêm</strong>: mỗi bài học có thêm 5 đến 8 bài tập, mở ra sau khi học xong bài đó.</li><li><strong>Ôn tập</strong>: câu hỏi cũ quay lại theo lịch ngắt quãng.</li><li><strong>Sân chơi</strong>: viết và chạy chương trình tùy ý.</li><li><strong>Sổ tay</strong>: tra nhanh cú pháp.</li></ul>" +
+      "<ul><li><strong>Học</strong>: lộ trình bài học ngắn, mỗi bài 6 đến 10 phút. Trong bài, bấm mũi tên trái để xem lại bước trước, hoặc bấm ô số bước ở góc trên để mở danh sách các bước. Bài đã học xong mở lại được để xem lý thuyết. Ở bài viết chương trình, nút Xóa hết xóa sạch khung để gõ lại từ đầu; lỡ bấm thì bấm Lấy lại.</li><li><strong>Luyện thêm</strong>: mỗi bài học có thêm 5 đến 8 bài tập, mở ra sau khi học xong bài đó.</li><li><strong>Ôn tập</strong>: câu hỏi cũ quay lại theo lịch ngắt quãng.</li><li><strong>Sân chơi</strong>: viết và chạy chương trình tùy ý.</li><li><strong>Sổ tay</strong>: tra nhanh cú pháp.</li></ul>" +
       `<p class="sub">Phiên bản ${VERSION}. Chữ: Be Vietnam Pro, Patrick Hand, JetBrains Mono.</p>`));
   }
 

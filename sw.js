@@ -3,7 +3,7 @@
    - Phần còn lại (trang, mã, bài học): lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu. */
 "use strict";
 
-var SHELL = "hocpython-app-v4";
+var SHELL = "hocpython-app-v5";
 var HEAVY = "hocpython-python-314.0.8-v1";
 
 var SHELL_FILES = [

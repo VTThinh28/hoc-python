@@ -49,7 +49,8 @@ HP.paint = function (root) {
 HP.editor = function (host, opts) {
   opts = opts || {};
   host.innerHTML =
-    '<div class="keys" aria-label="Phím gõ nhanh"' + (opts.keys === false ? " hidden" : "") + "></div>" +
+    '<div class="edbar"><div class="keys" aria-label="Phím gõ nhanh"' + (opts.keys === false ? " hidden" : "") + "></div>" +
+    '<button type="button" class="btn small edclear">Xóa hết</button></div>' +
     '<div class="ed"><div class="ed-gutter" aria-hidden="true">1</div><div class="ed-scroll"><div class="ed-inner">' +
     '<pre class="ed-hl" aria-hidden="true"></pre>' +
     '<textarea class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="' +
@@ -58,7 +59,9 @@ HP.editor = function (host, opts) {
   var hl = host.querySelector(".ed-hl");
   var gutter = host.querySelector(".ed-gutter");
   var keys = host.querySelector(".keys");
+  var clearBtn = host.querySelector(".edclear");
   var badLine = 0;
+  var erased = "";
   if (opts.id) ta.id = opts.id;
   hl.style.setProperty("--min-lines", opts.minLines || 3);
 
@@ -69,6 +72,10 @@ HP.editor = function (host, opts) {
     var g = "";
     for (var i = 1; i <= n; i++) g += (i === badLine ? '<span class="bad">' + i + "</span>" : i) + "\n";
     gutter.innerHTML = g;
+    /* Ô trống vì vừa bấm Xóa hết thì nút đổi thành Lấy lại; gõ chữ mới vào là trở về Xóa hết. */
+    clearBtn.textContent = v === "" && erased ? "Lấy lại" : "Xóa hết";
+    clearBtn.title = v === "" && erased ? "Lấy lại phần mã vừa xóa" : "Xóa hết chữ trong khung để gõ lại từ đầu";
+    clearBtn.disabled = v === "" && !erased;
   }
 
   function insert(text) {
@@ -80,6 +87,26 @@ HP.editor = function (host, opts) {
       ta.setRangeText(text, s, ta.selectionEnd, "end");
       ta.dispatchEvent(new Event("input", { bubbles: true }));
     }
+  }
+
+  /* Xóa qua lệnh soạn thảo của trình duyệt để Ctrl+Z vẫn dùng được và bàn phím điện thoại không bị lệch chữ. */
+  function clearAll() {
+    var old = ta.value;
+    if (old === "") {
+      var back = erased;
+      erased = "";
+      insert(back);
+      return;
+    }
+    erased = old.trim() ? old : "";
+    ta.focus();
+    ta.select();
+    try { document.execCommand("delete"); } catch (e) { /* trình duyệt cũ */ }
+    if (ta.value !== "") {
+      ta.value = "";
+      ta.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    host.querySelector(".ed-scroll").scrollLeft = 0;
   }
 
   function lineStart(pos) { return ta.value.lastIndexOf("\n", pos - 1) + 1; }
@@ -137,8 +164,10 @@ HP.editor = function (host, opts) {
     if (opts.onChange) opts.onChange(ta.value);
   });
 
-  var KEYS = [["⇥", "    ", "Thụt lề"], ["⇤", "<", "Bớt lề"], ["(", "("], [")", ")"], [":", ":"], ['"', '"'], ["=", "="], ["[", "["], ["]", "]"],
-    ["#", "#"], ["_", "_"], ["+", "+"], ["-", "-"], ["*", "*"], ["/", "/"], ["%", "%"], ["<", "<"], [">", ">"], ["{", "{"], ["}", "}"], ["'", "'"], [",", ","], [".", "."]];
+  /* Ba hàng, mỗi hàng 9 ô: ngoặc và thụt lề; phép tính và so sánh; dấu câu. Nút Xóa hết chiếm 4 ô cuối. */
+  var KEYS = [["⇥", "    ", "Thụt lề"], ["⇤", "", "Bớt lề"], ["(", "("], [")", ")"], ["[", "["], ["]", "]"], ["{", "{"], ["}", "}"], [":", ":"],
+    ["=", "="], ["+", "+"], ["-", "-"], ["*", "*"], ["/", "/"], ["%", "%"], ["<", "<"], [">", ">"], ["#", "#"],
+    ['"', '"'], ["'", "'"], [",", ","], [".", "."], ["_", "_"]];
   KEYS.forEach(function (k, i) {
     var b = document.createElement("button");
     b.type = "button";
@@ -149,13 +178,17 @@ HP.editor = function (host, opts) {
     keys.appendChild(b);
   });
 
+  clearBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+  clearBtn.addEventListener("click", clearAll);
+
   ta.value = opts.value || "";
   render();
 
   return {
     el: ta,
+    clearBtn: clearBtn,
     get: function () { return ta.value; },
-    set: function (v) { ta.value = v; badLine = 0; render(); if (opts.onChange) opts.onChange(v); },
+    set: function (v) { ta.value = v; badLine = 0; erased = ""; render(); if (opts.onChange) opts.onChange(v); },
     mark: function (line) { badLine = line || 0; render(); },
     focus: function () { ta.focus(); }
   };
