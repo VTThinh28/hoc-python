@@ -38,7 +38,7 @@ Chạy thử app trên máy:
 cd docs && python3 -m http.server 8765
 NODE_PATH=$(npm root -g) node tools/t_app.cjs mobile     # đi hết 42 bài như người học
 EXTRA=1 NODE_PATH=$(npm root -g) node tools/t_app.cjs mobile   # đi hết phần luyện thêm của 42 bài
-NODE_PATH=$(npm root -g) node tools/t_nav.cjs            # thử nút quay lại, danh sách bước, xem lại bài, luyện thêm
+NODE_PATH=$(npm root -g) node tools/t_nav.cjs            # thử nút quay lại, danh sách bước, xem lại bài, luyện thêm, nút Xóa hết
 NODE_PATH=$(npm root -g) node tools/t_offline.cjs        # thử khi mất mạng
 ```
 

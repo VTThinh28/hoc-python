@@ -1,5 +1,6 @@
 // Chạy thử các phần mới của bản 1.2 trong Chrome không giao diện:
-// nút quay lại bước trước, danh sách các bước, xem lại bài đã học, làm lại để tính điểm, phần luyện thêm.
+// nút quay lại bước trước, danh sách các bước, xem lại bài đã học, làm lại để tính điểm, phần luyện thêm,
+// và nút Xóa hết trong khung nhập mã (bản 1.3).
 // Dùng: NODE_PATH=... node tools/t_nav.cjs [mobile|desktop] [shots-dir]
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -32,6 +33,8 @@ fs.mkdirSync(shots, { recursive: true });
       grade: q('.grade') ? q('.grade').textContent : '',
     };
   });
+  // Thoát bài: chờ màn hình làm bài đóng hẳn, vì trang Học cũ vẫn nằm phía dưới cho tới khi app vẽ lại.
+  const leave = async () => { await p.click('.ptop .iconbtn'); await p.waitForSelector('.player', { state: 'detached' }); };
   const stepOf = (id, key, i) => p.evaluate(([id, key, i]) => JSON.parse(JSON.stringify(HP.debug.lessons().find(l => l.id === id)[key][i])), [id, key, i]);
 
   // Trả lời đúng bước đang hiện (không bấm Kiểm tra).
@@ -121,7 +124,7 @@ fs.mkdirSync(shots, { recursive: true });
   check((await p.locator('.psteps').count()) === 0, 'bấm lại ô số bước thì đóng danh sách');
 
   console.log('4. Thoát giữa chừng rồi vào lại');
-  await p.click('.ptop .iconbtn');
+  await leave();
   await p.waitForSelector('.chapter');
   await go('#bai-' + L.id);
   await p.waitForSelector('.player');
@@ -183,7 +186,7 @@ fs.mkdirSync(shots, { recursive: true });
   await p.waitForSelector('#main-action');
   s = await state();
   check(s.count === `1/${L.n}` && !s.review && s.nextHidden === true, 'làm lại từ đầu: trở về chế độ làm bài tính điểm');
-  await p.click('.ptop .iconbtn');
+  await leave();
   await p.waitForSelector('.chapter');
   const rec1 = await p.evaluate(id => JSON.stringify(HP.store.get().lessons[id]), L.id);
   check(rec0 === rec1, 'bỏ dở lượt làm lại thì điểm cũ của bài vẫn giữ nguyên');
@@ -196,7 +199,7 @@ fs.mkdirSync(shots, { recursive: true });
   check(s.count === `1/${L.x}`, 'mở phần luyện thêm ở bài tập 1');
   await shot('06-luyen-them');
   await solve(L.id, 'extra', 0, 2);
-  await p.click('.ptop .iconbtn');
+  await leave();
   await p.waitForSelector('.chapter');
   s = await p.evaluate(id => (document.querySelector(`a.extra[href="#luyen-${id}"]`) || {}).textContent || '', L.id);
   check(new RegExp(`làm 2/${L.x}`).test(s), `trang Học ghi "làm 2/${L.x}"`);
@@ -219,12 +222,82 @@ fs.mkdirSync(shots, { recursive: true });
   await p.waitForSelector('.player');
   s = await state();
   check(s.review && s.count === `1/${L.x}`, 'mở lại phần luyện thêm đã xong: chế độ xem lại');
-  await p.click('.ptop .iconbtn');
+  await leave();
 
   console.log('9. Mã chuyển máy mang theo phần luyện thêm');
   await p.waitForSelector('.chapter');
   s = await p.evaluate(id => !!(HP.store.shareable().extras || {})[id], L.id);
   check(s, 'tiến độ luyện thêm nằm trong dữ liệu chuyển máy');
+
+  console.log('10. Nút Xóa hết trong khung nhập mã');
+  const at = await p.evaluate(() => { for (const l of HP.debug.lessons()) { const i = l.steps.findIndex(x => (x.k === 'fix' || x.k === 'code') && x.starter.trim().split('\n').length >= 3); if (i >= 0) return { id: l.id, i, k: l.steps[i].k, sid: l.steps[i].id }; } });
+  await p.evaluate(at => { HP.store.get().pos = null; HP.store.get().lessons[at.id] = HP.store.get().lessons[at.id] || { score: 8, best: 8, n: 1, t: Date.now() }; }, at);
+  await go('#bai-' + at.id);
+  await p.waitForSelector('.player');
+  await p.click('.pcount');
+  await p.locator('.psteps li button').nth(at.i).click();
+  await p.waitForSelector('.pstep .edclear');
+  const ed = () => p.evaluate(() => { const c = document.querySelector('.pstep .edclear'), t = document.querySelector('.pstep .ed-ta'), r = c.getBoundingClientRect(); return { v: t.value, hl: document.querySelector('.pstep .ed-hl').textContent, label: c.textContent, off: c.disabled, focus: document.activeElement === t, seen: r.width > 0 && r.left >= 0 && r.right <= innerWidth, main: document.querySelector('#main-action').disabled }; });
+  const e0 = await ed();
+  check(e0.v.split('\n').length >= 3 && e0.label === 'Xóa hết' && !e0.off && e0.seen, `khung có sẵn ${e0.v.trim().split('\n').length} dòng mã, nút "Xóa hết" hiện trọn trên màn hình`);
+  await p.locator('.pstep .edclear').scrollIntoViewIfNeeded();
+  await shot('09-nut-xoa-het');
+  if (mode === 'mobile') {
+    for (const w of [320, 360, 412]) {
+      await p.setViewportSize({ width: w, height: 780 });
+      s = await p.evaluate(() => { const r = [...document.querySelectorAll('.pstep .edbar button')].map(b => b.getBoundingClientRect()); return { n: r.length, rows: new Set(r.map(x => Math.round(x.top))).size, fit: r.every(x => x.left >= 0 && x.right <= innerWidth), w: Math.round(r[0].width), h: Math.round(r[0].height), over: document.querySelector('.pbody').scrollWidth > innerWidth }; });
+      check(s.n === 24 && s.rows === 3 && s.fit && !s.over, `màn hình rộng ${w}: ${s.n - 1} ký tự và nút Xóa hết nằm gọn trong ${s.rows} hàng, mỗi phím ${s.w} x ${s.h}`);
+    }
+    await p.setViewportSize({ width: 360, height: 780 });
+    await p.click('.pstep .edclear');
+    const n = await p.locator('.pstep .keys button').count();
+    let want = '';
+    for (let i = 2; i < n; i++) { const k = p.locator('.pstep .keys button').nth(i); want += await k.textContent(); await k.click(); }
+    let g = await ed();
+    check(g.v === want && want.length === 21, 'bấm lần lượt từng phím: ra đúng ký tự ' + want);
+    await p.click('.pstep .edclear');
+    await p.locator('.pstep .keys button').nth(0).click();
+    g = await ed();
+    const in4 = g.v;
+    await p.locator('.pstep .keys button').nth(1).click();
+    g = await ed();
+    check(in4 === '    ' && g.v === '', 'phím thụt lề thêm 4 dấu cách, phím bớt lề bỏ đi 4 dấu cách');
+    await p.locator('.pstep .runbar button', { hasText: 'Đặt lại' }).click();
+  }
+  await p.click('.pstep .edclear');
+  let e = await ed();
+  check(e.v === '' && e.hl.trim() === '' && e.focus && e.label === 'Lấy lại', 'bấm một lần: khung trống, con trỏ nằm sẵn trong khung, nút đổi thành "Lấy lại"');
+  await shot('10-da-xoa-het');
+  await p.click('.pstep .edclear');
+  e = await ed();
+  check(e.v === e0.v && e.label === 'Xóa hết', 'bấm Lấy lại: mã cũ trở về đúng từng chữ');
+  await p.click('.pstep .edclear');
+  await p.keyboard.type('x = 1');
+  e = await ed();
+  check(e.v === 'x = 1' && e.label === 'Xóa hết' && !e.main, 'xóa hết rồi gõ mã mới ngay được');
+  await p.click('.pstep .edclear');
+  await p.locator('.pstep .runbar button', { hasText: 'Đặt lại' }).click();
+  e = await ed();
+  check(e.v === e0.v && e.label === 'Xóa hết', 'xóa hết rồi bấm Đặt lại: về mã ban đầu của đề');
+  await leave();
+  await p.waitForSelector('.chapter');
+  await go('#san-choi');
+  await p.waitForSelector('#play-code');
+  await p.click('.play .edclear');
+  s = await p.evaluate(() => ({ v: document.querySelector('#play-code').value, d: HP.store.get().drafts.__play }));
+  check(s.v === '' && s.d === '', 'Sân chơi: Xóa hết cũng chạy, bản nháp trống theo');
+  await shot('11-san-choi-xoa-het');
+  await go('#bai-' + L.id);
+  await p.waitForSelector('.pstep');
+  const cardAt = await p.evaluate(id => HP.debug.lessons().find(l => l.id === id).steps.findIndex(x => x.k === 'card' && /runbox/.test(x.html)), L.id);
+  await p.click('.pcount');
+  await p.locator('.psteps li button').nth(cardAt).click();
+  await p.waitForSelector('.runbox .edclear');
+  await p.locator('.runbox .edclear').first().click();
+  s = await p.evaluate(() => ({ v: document.querySelector('.runbox .ed-ta').value, bar: document.querySelector('.runbox .edbar').offsetHeight }));
+  check(s.v === '' && s.bar === 0, 'ô chạy thử trong bài giảng: có nút Xóa hết nằm cạnh Đặt lại');
+  await p.locator('.runbox').first().scrollIntoViewIfNeeded();
+  await shot('12-o-chay-thu');
 
   console.log(problems.length ? '\nVẤN ĐỀ:\n' + problems.join('\n') : '\nKhông có lỗi.');
   await b.close();

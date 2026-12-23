@@ -156,7 +156,10 @@ HP.runbox = function (host, code) {
     onRun: run
   });
   function run() { return HP.runInto(out, ed.get(), { errHost: host, onLine: ed.mark, focusInput: true }); }
-  var btns = host.querySelectorAll("button.btn");
+  var btns = host.querySelectorAll(".runbar button");
+  ed.clearBtn.classList.add("ghost");
+  host.querySelector(".runbar").appendChild(ed.clearBtn);
+  host.querySelector(".edbar").hidden = true;
   btns[0].addEventListener("click", run);
   btns[1].addEventListener("click", function () { ed.set(code); out.textContent = ""; var e = host.querySelector(".errbox"); if (e) e.remove(); });
   return { run: run };
